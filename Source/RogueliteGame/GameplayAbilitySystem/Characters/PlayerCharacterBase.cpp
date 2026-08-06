@@ -1,11 +1,12 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
+#include "PlayerCharacterBase.h"
 
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Components/CapsuleComponent.h"
-#include "PlayerCharacterBase.h"
 
 #include "AbilitySystemBlueprintLibrary.h"
+#include "RogueliteGame/GameplayAbilitySystem/AttributeSet/CharacterBaseAttribute.h"
 
 // Sets default values
 APlayerCharacterBase::APlayerCharacterBase()
@@ -20,8 +21,8 @@ APlayerCharacterBase::APlayerCharacterBase()
 	bUseControllerRotationYaw = false;
 	bUseControllerRotationRoll = false;
 
-	//GetCharacterMovement() -> bOrientRotationToMovement = true;
-	GetCharacterMovement() -> RotationRate = FRotator(0.0f, 500.0f, 0.0f);
+	GetCharacterMovement() -> bOrientRotationToMovement = true;
+	GetCharacterMovement() -> RotationRate = FRotator(0.0f, 50.0f, 0.0f);
 	
 	GetCharacterMovement() -> JumpZVelocity = 500.f;
 	GetCharacterMovement() -> AirControl = 0.35f;
@@ -29,6 +30,8 @@ APlayerCharacterBase::APlayerCharacterBase()
 	GetCharacterMovement() -> MinAnalogWalkSpeed = 20.0f;
 	GetCharacterMovement() -> BrakingDecelerationWalking = 2000.0f;
 	GetCharacterMovement() -> BrakingDecelerationFalling = 1500.0f;
+	
+	BaseAttributeSet = CreateDefaultSubobject<UCharacterBaseAttribute>(TEXT("BaseAttributeSet"));
 }
 
 // Called when the game starts or when spawned

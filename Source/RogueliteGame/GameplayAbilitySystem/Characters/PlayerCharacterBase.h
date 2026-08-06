@@ -20,8 +20,8 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "AbilitySystem")
 	UAbilitySystemComponent* AbilitySystemComponent;
 
-	// UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "AbilitySystem")
-	// class UBasicAttributeSet* BasicAttributeSet;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "AbilitySystem")
+	class UCharacterBaseAttribute* BaseAttributeSet;
 
 protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "AbilitySystem")
