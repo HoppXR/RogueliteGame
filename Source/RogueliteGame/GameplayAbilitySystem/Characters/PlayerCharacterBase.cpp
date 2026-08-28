@@ -7,6 +7,7 @@
 
 #include "AbilitySystemBlueprintLibrary.h"
 #include "RogueliteGame/GameplayAbilitySystem/AttributeSet/CharacterBaseAttribute.h"
+#include "RogueliteGame/GameplayAbilitySystem/AttributeSet/WeaponAttributeSet.h"
 
 // Sets default values
 APlayerCharacterBase::APlayerCharacterBase()
@@ -32,6 +33,7 @@ APlayerCharacterBase::APlayerCharacterBase()
 	GetCharacterMovement() -> BrakingDecelerationFalling = 1500.0f;
 	
 	BaseAttributeSet = CreateDefaultSubobject<UCharacterBaseAttribute>(TEXT("BaseAttributeSet"));
+	WeaponsModsAttributeSet = CreateDefaultSubobject<UWeaponAttributeSet>("WeaponsModsAttributeSet");
 }
 
 // Called when the game starts or when spawned
@@ -40,6 +42,7 @@ void APlayerCharacterBase::BeginPlay()
 	Super::BeginPlay();
 	
 }
+
 
 // Called every frame
 void APlayerCharacterBase::Tick(float DeltaTime)
