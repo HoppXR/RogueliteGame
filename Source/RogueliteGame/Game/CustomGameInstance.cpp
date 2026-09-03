@@ -5,9 +5,14 @@
 
 UCustomGameInstance::UCustomGameInstance() 
 {
+	CustomGameInstance = this;
 }
 
-UCustomGameInstance* UCustomGameInstance::Return()
+UCustomGameInstance* UCustomGameInstance::GetCustomGameInstance()
 {
-	return this ;
+	return CustomGameInstance;
 }
+
+
+
+

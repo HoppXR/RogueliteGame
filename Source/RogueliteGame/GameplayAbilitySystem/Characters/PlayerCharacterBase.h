@@ -6,8 +6,21 @@
 #include "AbilitySystemComponent.h"
 #include "AbilitySystemInterface.h"
 #include "GameFramework/Character.h"
-#include "PlayerCharacterBase.generated.h"
+#include "AbilitySystemBlueprintLibrary.h"
+#include "EnhancedInputSubsystems.h"
+#include "RogueliteGame/GameplayAbilitySystem/AttributeSet/WeaponAttributeSet.h"
+#include "EnhancedInputComponent.h"
+#include "Components/CapsuleComponent.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "RogueliteGame/GameplayAbilitySystem/AttributeSet/CharacterBaseAttribute.h"
+#include "RogueliteGame/Weapons/Controller/WeaponManager.h"
 
+#include "PlayerCharacterBase.generated.h"
+class FCharacterBaseAttribute;
+struct FInputActionValue;
+class UInputMappingContext;
+class UInputAction;
+class UInputDataConfig;
 UCLASS()
 class ROGUELITEGAME_API APlayerCharacterBase : public ACharacter, public IAbilitySystemInterface
 {
@@ -16,15 +29,27 @@ class ROGUELITEGAME_API APlayerCharacterBase : public ACharacter, public IAbilit
 public:
 	// Sets default values for this character's properties
 	APlayerCharacterBase();
-
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Enchanced Input System")
+	UInputMappingContext* InputMappingContext;
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Enchanced Input System")
+	UInputDataConfig* InputActions;
+	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "AbilitySystem")
 	UAbilitySystemComponent* AbilitySystemComponent;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "AbilitySystem")
-	class UCharacterBaseAttribute* BaseAttributeSet;
+	UCharacterBaseAttribute* BaseAttributeSet;
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "AbilitySystem")
-	class UWeaponAttributeSet* WeaponsModsAttributeSet;
+	UWeaponAttributeSet* WeaponsModsAttributeSet;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapons")
+	UWeaponManager* WeaponsManager;
+	
+	
+	
 
 protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "AbilitySystem")
@@ -47,7 +72,7 @@ public:
 
 	// Called to bind functionality to input
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
-
+	
 	virtual UAbilitySystemComponent* GetAbilitySystemComponent() const override;
 	
 	UFUNCTION(BlueprintCallable, Category = "AbilitySystem")
@@ -58,4 +83,16 @@ public:
 	
 	UFUNCTION(BlueprintCallable, Category = "AbilitySystem")
 	void SendAbilitesChangedEvent ();
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	void Attack(const FInputActionValue& Value);
+	void Equip(const FInputActionValue& Value);
 };

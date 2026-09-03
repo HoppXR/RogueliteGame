@@ -4,37 +4,49 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
-#include "RogueliteGame/GameplayAbilitySystem/Characters/PlayerCharacterBase.h"
 #include "BaseWeaponComp.generated.h"
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnExpGained, int, ExpGained);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnLevelGained);
 
-UCLASS()
+UENUM(BlueprintType) 
+enum EWeaponType : uint8
+{
+	Primary,
+	Secondary,
+	Melee,
+};
+UCLASS(meta = (PrioritizeCategories = "WeaponBase"))
 class ROGUELITEGAME_API ABaseWeaponComp : public AActor
 {
-	enum EWeaponType
-	{
-		Primary,
-		Secondary,
-		Melee,
-	};
+	
 	GENERATED_BODY()
 
 public:
-	
-	
 	// Sets default values for this actor's properties
 	ABaseWeaponComp();
-	UStaticMesh* WeaponTempMesh;
+	
+	UPROPERTY(BlueprintAssignable, Category = "Events")
+	FOnExpGained FOnExpGained;
+	
+	UPROPERTY(BlueprintAssignable, Category = "Events")
+	FOnLevelGained FOnLevelGained;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
+	UStaticMeshComponent* WeaponTempMesh;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
+	USkeletalMeshComponent* WeaponMesh;
 	
 	EWeaponType WeaponType;
-	
+
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
 	bool IsRanged; 
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
 	FName WeaponSocket;
-
+	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
-	APlayerCharacterBase* WeaponOwner;
+	AActor* WeaponOwner;
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
 	int WeaponLevel;
@@ -45,10 +57,12 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
 	int ExpForNextLevel;
 	
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Weapon Base")
 	FCurveTableRowHandle LevelUpCurve;
 	
 protected:
+	UFUNCTION()
+	void OnExpGained(int ExpGained);
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
 
@@ -57,7 +71,7 @@ public:
 	virtual void Tick(float DeltaTime) override;
 	
 	UFUNCTION(BlueprintCallable, Category = "Weapon Base")
-	virtual void HasLevel(bool GainedLevel);
+	virtual bool HasLeveled();
 	
-	
+	virtual void SetExpForCurrentLevel();
 };

@@ -2,12 +2,9 @@
 
 #include "PlayerCharacterBase.h"
 
-#include "GameFramework/CharacterMovementComponent.h"
-#include "Components/CapsuleComponent.h"
-
-#include "AbilitySystemBlueprintLibrary.h"
-#include "RogueliteGame/GameplayAbilitySystem/AttributeSet/CharacterBaseAttribute.h"
-#include "RogueliteGame/GameplayAbilitySystem/AttributeSet/WeaponAttributeSet.h"
+#include "RogueliteGame/Game/CustomGameInstance.h"
+#include "RogueliteGame/Input/InputDataConfig.h"
+#include "RogueliteGame/Interfaces/RangedWeapon.h"
 
 // Sets default values
 APlayerCharacterBase::APlayerCharacterBase()
@@ -16,6 +13,7 @@ APlayerCharacterBase::APlayerCharacterBase()
 	PrimaryActorTick.bCanEverTick = true;
 	
 	AbilitySystemComponent =  CreateDefaultSubobject<UAbilitySystemComponent>(TEXT("AbilitySystemComponent"));
+	WeaponsManager = CreateDefaultSubobject<UWeaponManager>(TEXT("WeaponsManager"));
 	
 	GetCapsuleComponent() -> InitCapsuleSize(35.0f, 90.0f);
 	bUseControllerRotationPitch = false;
@@ -40,6 +38,11 @@ APlayerCharacterBase::APlayerCharacterBase()
 void APlayerCharacterBase::BeginPlay()
 {
 	Super::BeginPlay();
+	if (UCustomGameInstance* GameInstance = Cast<UCustomGameInstance>(GetGameInstance()) )
+	{
+		GameInstance-> MainPlayer = this;
+	}
+	
 	
 }
 
@@ -48,7 +51,6 @@ void APlayerCharacterBase::BeginPlay()
 void APlayerCharacterBase::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
-
 }
 
 void APlayerCharacterBase::PossessedBy(AController* NewController)
@@ -65,6 +67,8 @@ void APlayerCharacterBase::OnRep_PlayerState()
 	Super::OnRep_PlayerState();
 	if(AbilitySystemComponent) AbilitySystemComponent -> InitAbilityActorInfo(this, this);
 }
+
+// Abilities 
 
 UAbilitySystemComponent* APlayerCharacterBase::GetAbilitySystemComponent() const
 {
@@ -110,11 +114,72 @@ void APlayerCharacterBase::SendAbilitesChangedEvent()
 	
 	UAbilitySystemBlueprintLibrary :: SendGameplayEventToActor(this, EventData.EventTag, EventData);
 }
+
+
+// Enchanced Inputs
 // Called to bind functionality to input
 void APlayerCharacterBase::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
 
+	const APlayerController* PlayerController = Cast<APlayerController>(GetController());
+	UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PlayerController -> GetLocalPlayer());
+	Subsystem->ClearAllMappings();
+	Subsystem -> AddMappingContext(InputMappingContext, 1);
+
+	UEnhancedInputComponent* EnhancedInputComponent = Cast<UEnhancedInputComponent>(PlayerInputComponent);
+	
+	if (!InputActions) return;
+	
+	//
+	//EnhancedInputComponent -> BindAction(InputActions -> Attack, ETriggerEvent::Triggered, this , &APlayerCharacterBase::Attack);
+	EnhancedInputComponent -> BindAction(InputActions -> EquipWeapon, ETriggerEvent::Triggered, this , &APlayerCharacterBase::Equip);
+	
+	
+	PlayerController -> bShowMouseCursor == true;
 }
+
+
+
+
+
+
+void APlayerCharacterBase::Attack(const FInputActionValue& Value)
+{
+	if (const auto CurWeapon = WeaponsManager -> CurWeapon )
+	{
+		//change to ? : type if statment after false AKA Melee is implented 
+		if (CurWeapon -> IsRanged)
+		{
+			if (CurWeapon -> Implements<URangedWeapon>())
+			{
+				IRangedWeapon::Execute_Fire(CurWeapon);
+			}
+		}
+		else
+		{
+			//Note these for future Debugging
+			UE_LOG(LogTemp,Warning, TEXT("This is a melee Weapoan"));
+			GEngine -> AddOnScreenDebugMessage(-1, 0.5f,FColor::Cyan,"This is a melee Weapon");
+		}
+	}
+}
+
+
+
+void APlayerCharacterBase::Equip(const FInputActionValue& Value)
+{
+	float SlotToEquip = Value.Get<float>() - 1 ;
+
+	GEngine -> AddOnScreenDebugMessage(-1, 0.5f,FColor::Cyan,FString::Printf(TEXT("Slot: %f"), SlotToEquip));
+
+	FGameplayEventData EventData;
+	EventData.EventTag = FGameplayTag::RequestGameplayTag(FName("Event.Weapons.Equip"));
+	EventData.EventMagnitude = SlotToEquip;
+	
+	GetAbilitySystemComponent() -> HandleGameplayEvent(EventData.EventTag, &EventData);
+	
+}
+
 
 

@@ -20,18 +20,15 @@ class ROGUELITEGAME_API UCustomGameInstance : public UGameInstance
 	UCustomGameInstance();
 	
 public:
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Player")
-	APlayerCharacterBase* MainPlayer; 
-	
-	
+ 	APlayerCharacterBase* MainPlayer;
+	static inline UCustomGameInstance* CustomGameInstance;
+
 protected:
 	
 	
 	
-public:	
-	UFUNCTION(BlueprintCallable, Category = "Game Instance")
-	UCustomGameInstance* Return();
-	 
+public:
+	static UCustomGameInstance* GetCustomGameInstance();
 };
 
  
