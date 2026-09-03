@@ -1,13 +1,13 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "BehaviorTree/BTTaskNode.h"
-#include "Enemy/AI/PatrolRoute.h"
+#include "BTT_BaseTask.h"
 #include "Navigation/PathFollowingComponent.h"
+#include "RogueliteGame/Enemy/AI/PatrolRoute.h"
 #include "BTT_MoveAlongPatrolRoute.generated.h"
 
 UCLASS()
-class ROGUELITEGAME_API UBTT_MoveAlongPatrolRoute : public UBTTaskNode
+class ROGUELITEGAME_API UBTT_MoveAlongPatrolRoute : public UBTT_BaseTask
 {
 	GENERATED_BODY()
 	
