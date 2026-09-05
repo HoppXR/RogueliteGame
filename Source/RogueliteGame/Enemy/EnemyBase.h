@@ -5,6 +5,8 @@
 #include "GameFramework/Character.h"
 #include "EnemyBase.generated.h"
 
+DECLARE_MULTICAST_DELEGATE(FOnAttackEnd);
+
 UCLASS()
 class ROGUELITEGAME_API AEnemyBase : public ACharacter, public IEnemyAIInterface
 {
@@ -12,6 +14,10 @@ class ROGUELITEGAME_API AEnemyBase : public ACharacter, public IEnemyAIInterface
 
 public:
 	AEnemyBase();
+
+	FOnAttackEnd OnAttackEnd;
+	
+	virtual void DefaultAttack();
 	
 protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)

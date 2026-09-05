@@ -15,6 +15,11 @@ void AEnemyBaseAIC::OnPossess(APawn* Enemy)
 {
 	Super::OnPossess(Enemy);
 
+	if (AIPerception)
+	{
+		AIPerception->OnPerceptionUpdated.AddDynamic(this, &AEnemyBaseAIC::HandleOnPerceptionUpdated);
+	}
+	
 	if (BTAsset)
 	{
 		RunBehaviorTree(BTAsset);

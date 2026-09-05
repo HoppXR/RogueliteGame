@@ -17,14 +17,14 @@ EBTNodeResult::Type UBTT_MoveToIdealRange::ExecuteTask(UBehaviorTreeComponent& O
 	if (!BlackboardComp || !SanityCheck(OwnerComp, AIController, PawnController)) return EBTNodeResult::Failed;
 
 	UObject* AttackTargetKeyValue = BlackboardComp->GetValueAsObject(AttackTarget.SelectedKeyName);
-	AActor* AttackTarget = Cast<AActor>(AttackTargetKeyValue);
+	AActor* Target = Cast<AActor>(AttackTargetKeyValue);
 	
 	float Range = BlackboardComp->GetValueAsFloat(IdealRange.SelectedKeyName);
 	
-	if (!AttackTarget) return EBTNodeResult::Failed;
+	if (!Target) return EBTNodeResult::Failed;
 	
 	FAIMoveRequest MoveRequest;
-	MoveRequest.SetGoalActor(AttackTarget);
+	MoveRequest.SetGoalActor(Target);
 	MoveRequest.SetAcceptanceRadius(Range);
 	MoveRequest.SetUsePathfinding(true);
 	
@@ -33,4 +33,6 @@ EBTNodeResult::Type UBTT_MoveToIdealRange::ExecuteTask(UBehaviorTreeComponent& O
 	if (MoveResult.Code == EPathFollowingRequestResult::Failed) return EBTNodeResult::Failed;
 	
 	if (MoveResult.Code == EPathFollowingRequestResult::RequestSuccessful) return EBTNodeResult::Succeeded;
+	
+	return EBTNodeResult::Failed;
 }
