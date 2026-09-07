@@ -25,7 +25,7 @@ public:
 	// Sets default values for this actor's properties
 	ARangedWeaponComp();
 	
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon Base")
 	FName MuzzleSocket;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "WeaponController")
@@ -38,10 +38,10 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly)
 	URangedWeaponDataAsset* WeaponData;
 	
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite)
 	int CurAmmo;
 	
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite)
 	int CurReserveAmmo;
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)

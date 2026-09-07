@@ -20,8 +20,8 @@ public:
 UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	UProjectileMovementComponent* ProjectileMovement;
 	
-UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
-	float ProjectileSpeed;
+UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Bullet")
+	float BulletSpeed;
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;

@@ -1,7 +1,9 @@
 // Fill out your copyright notice in the Description page of Project Settings.
 
 #include "PlayerCharacterBase.h"
+#include <tuple>
 
+#include "Kismet/KismetMathLibrary.h"
 #include "RogueliteGame/Game/CustomGameInstance.h"
 #include "RogueliteGame/Input/InputDataConfig.h"
 #include "RogueliteGame/Interfaces/RangedWeapon.h"
@@ -13,7 +15,6 @@ APlayerCharacterBase::APlayerCharacterBase()
 	PrimaryActorTick.bCanEverTick = true;
 	
 	AbilitySystemComponent =  CreateDefaultSubobject<UAbilitySystemComponent>(TEXT("AbilitySystemComponent"));
-	WeaponsManager = CreateDefaultSubobject<UWeaponManager>(TEXT("WeaponsManager"));
 	
 	GetCapsuleComponent() -> InitCapsuleSize(35.0f, 90.0f);
 	bUseControllerRotationPitch = false;
@@ -34,16 +35,39 @@ APlayerCharacterBase::APlayerCharacterBase()
 	WeaponsModsAttributeSet = CreateDefaultSubobject<UWeaponAttributeSet>("WeaponsModsAttributeSet");
 }
 
+void APlayerCharacterBase::PostInitializeComponents()
+{
+	Super::PostInitializeComponents();
+	
+	if (UCustomGameInstance* GameInstance = UCustomGameInstance::GetCustomGameInstance())
+	{
+		GameInstance -> SetMainPlayer(this);
+	}
+}
+
 // Called when the game starts or when spawned
 void APlayerCharacterBase::BeginPlay()
 {
 	Super::BeginPlay();
-	if (UCustomGameInstance* GameInstance = Cast<UCustomGameInstance>(GetGameInstance()) )
+	if (UCustomGameInstance* GameInstance = UCustomGameInstance::GetCustomGameInstance())
 	{
-		GameInstance-> MainPlayer = this;
+		GameInstance -> SetMainPlayer(this);
 	}
-	
-	
+	WeaponsManager = FindComponentByClass<UWeaponManager>();
+	InteractionComponent = FindComponentByClass<UInteractionCompoment>();
+	LevelUpHandler = FindComponentByClass<ULevelUpHandler>();
+	/*if (WeaponsManager)
+	{
+		GEngine -> AddOnScreenDebugMessage(-1, 1.0f,FColor::Cyan,"WeaponsManager");
+	}
+	if (InteractionComponent)
+	{
+		GEngine -> AddOnScreenDebugMessage(-1, 1.0f,FColor::Cyan,"InteractionComponent");
+	}
+	if (LevelUpHandler)
+	{
+		GEngine -> AddOnScreenDebugMessage(-1, 1.0f,FColor::Cyan,"LevelUpHandler");
+	}*/
 }
 
 
@@ -51,7 +75,61 @@ void APlayerCharacterBase::BeginPlay()
 void APlayerCharacterBase::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+	if (WeaponsManager->CurWeapon)
+	{
+	  auto WeaponPos = 	WeaponsManager -> CurWeapon -> GetActorLocation() ;
+		WeaponPos.Z = 0; 
+	  auto CursorPos = 	ReturnCursorPosition();
+		WeaponsManager -> LookAtDir = UKismetMathLibrary :: FindLookAtRotation(WeaponPos, CursorPos);
+		SetActorRotation(WeaponsManager -> LookAtDir);
+	}
 }
+
+
+void APlayerCharacterBase::NotifyActorBeginOverlap(AActor* OtherActor)
+{
+	Super::NotifyActorBeginOverlap(OtherActor);
+
+	GEngine -> AddOnScreenDebugMessage(-1, 1.0f,FColor::Cyan,"Overlapping");
+
+	if (UKismetSystemLibrary :: DoesImplementInterface(OtherActor,InteractClass) && Cast<AInteractableBase>(OtherActor))
+	{
+		auto Interactable = Cast<AInteractableBase>(OtherActor);
+	    InteractionComponent -> AddInteractable(Interactable);
+		if (InteractionComponent ->HasMultipleInteractables() && !GetWorldTimerManager().IsTimerActive(ClosestCheckTimer))
+		{
+			GetWorldTimerManager().SetTimer(ClosestCheckTimer, this , &APlayerCharacterBase::AlertCheckForClosest, 0.2f, true );
+		}
+		else
+		{
+			AlertCheckForClosest();
+		}
+	}
+}
+
+void APlayerCharacterBase::AlertCheckForClosest()
+{
+	InteractionComponent -> CheckForClosestInteractableDelegate.Broadcast();
+	GEngine -> AddOnScreenDebugMessage(-1, 1.0f,FColor::Cyan,"Checking for closest");
+
+}
+
+void APlayerCharacterBase::NotifyActorEndOverlap(AActor* OtherActor)
+{
+	GEngine -> AddOnScreenDebugMessage(-1, 1.0f,FColor::Cyan,"Stopped Overlapping");
+	Super::NotifyActorEndOverlap(OtherActor);
+	if (UKismetSystemLibrary :: DoesImplementInterface(OtherActor,InteractClass) && Cast<AInteractableBase>(OtherActor))
+	{
+		auto Interactable = Cast<AInteractableBase>(OtherActor);
+		InteractionComponent -> RemoveInteractable(Interactable);
+		if (!InteractionComponent -> HasInteractables())
+		{
+			GetWorldTimerManager().ClearTimer(ClosestCheckTimer);
+		}
+	}
+}
+
+
 
 void APlayerCharacterBase::PossessedBy(AController* NewController)
 {
@@ -116,13 +194,15 @@ void APlayerCharacterBase::SendAbilitesChangedEvent()
 }
 
 
+
+
 // Enchanced Inputs
 // Called to bind functionality to input
 void APlayerCharacterBase::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
 
-	const APlayerController* PlayerController = Cast<APlayerController>(GetController());
+	PlayerController = Cast<APlayerController>(GetController());
 	UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PlayerController -> GetLocalPlayer());
 	Subsystem->ClearAllMappings();
 	Subsystem -> AddMappingContext(InputMappingContext, 1);
@@ -131,15 +211,25 @@ void APlayerCharacterBase::SetupPlayerInputComponent(UInputComponent* PlayerInpu
 	
 	if (!InputActions) return;
 	
-	//
-	//EnhancedInputComponent -> BindAction(InputActions -> Attack, ETriggerEvent::Triggered, this , &APlayerCharacterBase::Attack);
+	
+	EnhancedInputComponent -> BindAction(InputActions -> Attack, ETriggerEvent::Triggered, this , &APlayerCharacterBase::Attack);
 	EnhancedInputComponent -> BindAction(InputActions -> EquipWeapon, ETriggerEvent::Triggered, this , &APlayerCharacterBase::Equip);
-	
-	
-	PlayerController -> bShowMouseCursor == true;
+	EnhancedInputComponent ->BindAction(InputActions ->Reload, ETriggerEvent::Triggered, this , &APlayerCharacterBase::Reload);
+	EnhancedInputComponent ->BindAction(InputActions -> Interact, ETriggerEvent::Triggered, this , &APlayerCharacterBase::Interact);
+	PlayerController -> bShowMouseCursor = true;
 }
 
-
+FVector APlayerCharacterBase::ReturnCursorPosition()
+{
+	FHitResult result;
+	auto HasHit = PlayerController -> GetHitResultUnderCursorByChannel(UEngineTypes::ConvertToTraceType(ECC_Visibility), true ,result);
+	if (HasHit)
+	{
+		return  FVector(result.Location.X, result.Location.Y, 0);
+	}
+	// GEngine -> AddOnScreenDebugMessage(-1, 1,FColor::Cyan,"No Hits");
+	return FVector::ZeroVector;
+}
 
 
 
@@ -159,8 +249,8 @@ void APlayerCharacterBase::Attack(const FInputActionValue& Value)
 		else
 		{
 			//Note these for future Debugging
-			UE_LOG(LogTemp,Warning, TEXT("This is a melee Weapoan"));
-			GEngine -> AddOnScreenDebugMessage(-1, 0.5f,FColor::Cyan,"This is a melee Weapon");
+		
+			GEngine -> AddOnScreenDebugMessage(-1, 1,FColor::Cyan,"This is a melee Weapon");
 		}
 	}
 }
@@ -180,6 +270,36 @@ void APlayerCharacterBase::Equip(const FInputActionValue& Value)
 	GetAbilitySystemComponent() -> HandleGameplayEvent(EventData.EventTag, &EventData);
 	
 }
+
+void APlayerCharacterBase::Reload(const FInputActionValue& InputActionValue)
+{
+	if (const auto CurWeapon = WeaponsManager -> CurWeapon )
+	{
+		//change to ? : type if statment after false AKA Melee is implented 
+		if (CurWeapon -> IsRanged)
+		{
+			if (CurWeapon -> Implements<URangedWeapon>())
+			{
+				IRangedWeapon::Execute_Reload(CurWeapon);
+			}
+		}
+		else
+		{
+		
+			GEngine -> AddOnScreenDebugMessage(-1, 1,FColor::Cyan,"This is a melee Weapon");
+		}
+	}
+}
+
+void APlayerCharacterBase::Interact(const FInputActionValue& InputActionValue)
+{
+	if (auto Closest = InteractionComponent->ClosestInteractable)
+	{
+		Closest -> Interact_Implementation (this);
+	}
+}
+
+
 
 
 

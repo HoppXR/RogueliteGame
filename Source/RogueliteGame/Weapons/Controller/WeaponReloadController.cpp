@@ -44,11 +44,11 @@ void UWeaponReloadController::SetUpController(APlayerCharacterBase* Owner, USkel
 void UWeaponReloadController::TriggerComponent()
 {
 	FGameplayEventData Data;
-	if (UWeaponManager* WeaponManager =  OwnerMesh -> GetComponentByClass<UWeaponManager>(); OwnerMesh -> GetAbilitySystemComponent() && WeaponManager )
+	if (UWeaponManager* WeaponManager =  OwnerPlayer -> GetComponentByClass<UWeaponManager>(); OwnerPlayer -> GetAbilitySystemComponent() && WeaponManager )
 	{
 		Data.Target = WeaponManager -> CurWeapon ;
 		Data.EventTag =  FGameplayTag::RequestGameplayTag(FName("Event.Weapons.Reload")) ;
-		OwnerMesh -> AbilitySystemComponent -> HandleGameplayEvent(Data.EventTag, &Data);
+		OwnerPlayer -> GetAbilitySystemComponent() -> HandleGameplayEvent(Data.EventTag, &Data);
 	}
 }
 

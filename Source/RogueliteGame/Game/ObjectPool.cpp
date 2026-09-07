@@ -22,7 +22,7 @@ void UObjectPool::BeginPlay()
 {
 	Super::BeginPlay();
 
-	// ...
+	InitPool();
 	
 }
 
@@ -44,6 +44,34 @@ void UObjectPool::InitPool()
 		Object -> LifeSpan = TimeToLive ;
 		ObjectPool.AddUnique(Object);
 		Object ->SetInUse(false);
+	}
+}
+
+APooledActor* UObjectPool::FindFirstAvailableActor()
+{
+	for (auto Element : ObjectPool)
+	{
+		if (!Element->InUse) return Element;
+	}
+	GEngine -> AddOnScreenDebugMessage(-1, 1.0f,FColor::Cyan,"Failed to find any Actors");
+	return nullptr;
+}
+
+APooledActor* UObjectPool::SpawnFromPool(FTransform SpawnTransform)
+{
+	auto found = FindFirstAvailableActor();
+	
+	if (found)
+	{
+		GEngine -> AddOnScreenDebugMessage(-1, 1.0f,FColor::Cyan,"Spawned Actor");
+		found -> SetActorTransform(SpawnTransform);
+		found -> SetInUse(true);
+		return found;
+	}
+	else
+	{
+		GEngine -> AddOnScreenDebugMessage(-1, 1.0f,FColor::Cyan,"FailedToSpawn");
+		return nullptr;
 	}
 }
 

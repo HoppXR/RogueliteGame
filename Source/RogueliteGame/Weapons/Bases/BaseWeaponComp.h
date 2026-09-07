@@ -25,10 +25,10 @@ public:
 	// Sets default values for this actor's properties
 	ABaseWeaponComp();
 	
-	UPROPERTY(BlueprintAssignable, Category = "Events")
+	UPROPERTY(BlueprintAssignable, Category = "Events", BlueprintCallable)
 	FOnExpGained FOnExpGained;
 	
-	UPROPERTY(BlueprintAssignable, Category = "Events")
+	UPROPERTY(BlueprintAssignable, Category = "Events", BlueprintCallable)
 	FOnLevelGained FOnLevelGained;
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")

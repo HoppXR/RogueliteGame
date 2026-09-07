@@ -3,6 +3,8 @@
 
 #include "PooledActor.h"
 
+#include "Kismet/KismetSystemLibrary.h"
+
 
 // Sets default values
 APooledActor::APooledActor()
@@ -15,8 +17,7 @@ APooledActor::APooledActor()
 void APooledActor::BeginPlay()
 {
 	Super::BeginPlay();
-	
-	
+	SetInUse(false);
 }
 
 // Called every frame

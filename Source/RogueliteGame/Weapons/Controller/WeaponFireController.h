@@ -16,8 +16,6 @@ public:
 	// Sets default values for this component's properties
 	UWeaponFireController();
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	FGameplayEventData Payload;
 
 protected:
 	// Called when the game starts

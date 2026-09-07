@@ -41,9 +41,41 @@ void UWeaponFireController::SetUpController(APlayerCharacterBase* Owner, USkelet
 
 void UWeaponFireController::TriggerComponent()
 {
-	if (OwnerMesh && OwnerMesh -> GetAbilitySystemComponent())
+	FGameplayEventData Data;
+	if (UWeaponManager* WeaponManager =  OwnerPlayer -> GetComponentByClass<UWeaponManager>(); OwnerPlayer -> GetAbilitySystemComponent() && WeaponManager )
 	{
-		OwnerMesh -> GetAbilitySystemComponent()-> HandleGameplayEvent(Payload.EventTag, &Payload);
+		Data.Target = WeaponManager -> CurWeapon ;
+		Data.EventTag =  FGameplayTag::RequestGameplayTag(FName("Event.Weapons.Fire")) ;
+		Data.OptionalObject = WeaponManager;
+
+		OwnerPlayer -> GetAbilitySystemComponent() -> HandleGameplayEvent(Data.EventTag, &Data);
 	}
+	
+	/*
+	if (!OwnerPlayer)
+	{
+		GEngine -> AddOnScreenDebugMessage(-1, 1.0f, FColor::Green,"Owner  inval ");
+		return;
+	}
+
+	if (OwnerPlayer)
+	{
+		if (OwnerPlayer->GetAbilitySystemComponent())
+		{
+			FGameplayEventData Payload;
+			Payload.EventTag = FGameplayTag::RequestGameplayTag(FName("Event.Weapons.Fire"));
+	
+			auto WeaponManger = OwnerPlayer -> GetComponentByClass<UWeaponManager>();
+			Payload.Target = WeaponManger -> CurWeapon;
+			Payload.OptionalObject = WeaponManger;
+			if (OwnerPlayer && OwnerPlayer -> GetAbilitySystemComponent())
+			{
+				OwnerPlayer -> GetAbilitySystemComponent()-> HandleGameplayEvent(Payload.EventTag, &Payload);
+			}
+		}
+	//	GEngine -> AddOnScreenDebugMessage(-1, 1.0f, FColor::Green,"Ability sys comp  inval ");
+	}*/
+//	GEngine -> AddOnScreenDebugMessage(-1, 1.0f, FColor::Green,"Owner or Ability System Component inval ");
+	
 }
 

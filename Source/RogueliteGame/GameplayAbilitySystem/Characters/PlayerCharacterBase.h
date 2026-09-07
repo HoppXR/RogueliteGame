@@ -10,9 +10,12 @@
 #include "EnhancedInputSubsystems.h"
 #include "RogueliteGame/GameplayAbilitySystem/AttributeSet/WeaponAttributeSet.h"
 #include "EnhancedInputComponent.h"
+#include "InteractionCompoment.h"
+#include "LevelUpHandler.h"
 #include "Components/CapsuleComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "RogueliteGame/GameplayAbilitySystem/AttributeSet/CharacterBaseAttribute.h"
+#include "RogueliteGame/Interfaces/Interact.h"
 #include "RogueliteGame/Weapons/Controller/WeaponManager.h"
 
 #include "PlayerCharacterBase.generated.h"
@@ -48,8 +51,16 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapons")
 	UWeaponManager* WeaponsManager;
 	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Level Up")
+	ULevelUpHandler* LevelUpHandler;
 	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Interaction")
+	UInteractionCompoment* InteractionComponent;
 	
+	FTimerHandle ClosestCheckTimer;
+	
+	UPROPERTY()
+	APlayerController* PlayerController ;
 
 protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "AbilitySystem")
@@ -57,6 +68,11 @@ protected:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "AbilitySystem")
 	TArray<TSubclassOf<UGameplayAbility>> StartingAbilities;
+	
+	
+private:
+	const TSubclassOf<UInterface> InteractClass = UInteract::StaticClass();
+
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
@@ -65,7 +81,7 @@ protected:
 
 	virtual void OnRep_PlayerState() override;
 
-
+	
 public:	
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
@@ -84,15 +100,22 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "AbilitySystem")
 	void SendAbilitesChangedEvent ();
 	
+
+	UFUNCTION(BlueprintCallable, Category = "Cursor")
+	FVector ReturnCursorPosition();
+
 	
+	void AlertCheckForClosest();
+	void NotifyActorBeginOverlap(AActor* OtherActor) override;
 	
+	void NotifyActorEndOverlap(AActor* OtherActor) override;
 	
-	
-	
-	
+	void PostInitializeComponents() override;
 	
 	
 	
 	void Attack(const FInputActionValue& Value);
 	void Equip(const FInputActionValue& Value);
+	void Reload(const FInputActionValue& InputActionValue);
+	void Interact(const FInputActionValue& InputActionValue);
 };

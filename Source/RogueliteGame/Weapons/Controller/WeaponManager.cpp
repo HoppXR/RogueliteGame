@@ -9,6 +9,8 @@
 #include "RogueliteGame/Game/CustomGameInstance.h"
 #include "RogueliteGame/Weapons/Bases/RangedWeaponComp.h"
 #include "RogueliteGame/Weapons/Completed/Pistol.h"
+#include "Kismet/GameplayStatics.h"
+#include "RogueliteGame/Game/ObjectPoolManager.h"
 
 
 // Sets default values for this component's properties
@@ -105,23 +107,18 @@ void UWeaponManager::SetCurWeaponData(ABaseWeaponComp* Weapon)
 {
 	CurWeapon = Weapon;
 	CurWeaponMesh = CurWeapon -> WeaponTempMesh;
-	if (CurWeaponMesh)
+	if (CurWeapon)
 	{
-		if (CurWeapon)
-		{
-			CheckWeaponType(CurWeapon);
-		}
-		else
-		{
-			GEngine -> AddOnScreenDebugMessage(-1, 1.0f,FColor::Cyan,"CurWeapon inval");
-		}
+		
+		CurOwner -> LevelUpHandler ->LinkCurWeapon.Broadcast(CurWeapon);
+		
+		CheckWeaponType(CurWeapon);
 	}
 	else
 	{
 		GEngine -> AddOnScreenDebugMessage(-1, 1.0f,FColor::Cyan,"CurWeaponMesh inval");
-	}	
-	
-	CheckWeaponType(CurWeapon);
+	}
+
 	
 	//Missing LinkCur Weapon and BPACLevelUPHandler 
 
@@ -145,6 +142,10 @@ void UWeaponManager::Delay()
 	{
 		CurOwner = CustomGameInstance -> MainPlayer;
 		AddWeapon(PistolClass);
+		if (auto FoundObjectPoolManager = Cast <AObjectPoolManager>(UGameplayStatics::GetActorOfClass(this,ObjectPoolManager )))
+		{
+			BulletPool = FoundObjectPoolManager;
+		}
 	}
 }
 

@@ -28,7 +28,14 @@ protected:
 	
 	
 public:
+	UFUNCTION( BlueprintCallable )
 	static UCustomGameInstance* GetCustomGameInstance();
+	
+	UFUNCTION( BlueprintCallable )
+	static APlayerCharacterBase* GetMainPlayer();
+	
+	UFUNCTION()
+	void SetMainPlayer(APlayerCharacterBase* TargetCharacter);
 };
 
  

@@ -16,7 +16,6 @@ AProjectile::AProjectile()
 void AProjectile::BeginPlay()
 {
 	Super::BeginPlay();
-	
 }
 
 // Called every frame
@@ -27,18 +26,23 @@ void AProjectile::Tick(float DeltaTime)
 
 void AProjectile::SetInUse(bool bInUse)
 {
-	/*Super::SetInUse(bInUse);
+	//GEngine -> AddOnScreenDebugMessage(-1, 1.0f ,FColor::Blue, FString::Printf(TEXT("ProjSpeed: %hhd"), bInUse));
+
+	Super::SetInUse(bInUse);
 	if (bInUse)
 	{
-		auto speed = GetActorForwardVector() * ProjectileSpeed;
-		speed = Cast<FVector>(speed);
+	//	GEngine -> AddOnScreenDebugMessage(-1, 1.0f ,FColor::Blue, FString::Printf(TEXT("ProjSpeed: %f"), BulletSpeed));
 
-		ProjectileMovement->Velocity =;
+	//	GEngine -> AddOnScreenDebugMessage(-1, 1.0f , FColor::Blue, "SetVelo");
+		ProjectileMovement->Velocity = this -> GetActorForwardVector() * BulletSpeed;;
+	
+
 	}
 	else
 	{
-		ProjectileMovement->Velocity = new FVector->ZeroVector;
-	}*/
+		 ProjectileMovement->Velocity =  FVector::ZeroVector;
+
+	}
 	
 }
 

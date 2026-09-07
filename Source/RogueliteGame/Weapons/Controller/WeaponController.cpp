@@ -34,10 +34,10 @@ void UWeaponController::TickComponent(float DeltaTime, ELevelTick TickType,
 	// ...
 }
 
-void UWeaponController::SetUpController(APlayerCharacterBase* Owner, USkeletalMeshComponent* OwnerSkeletalMesh)
+void UWeaponController::SetUpController(APlayerCharacterBase* OwnerBase, USkeletalMeshComponent* OwnerSkeletalMesh)
 {
 	OSkeletalMesh = OwnerSkeletalMesh; 
-	OwnerMesh = Owner;
+	OwnerPlayer = OwnerBase;
 }
 
 

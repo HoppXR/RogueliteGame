@@ -22,20 +22,25 @@ void ABaseWeaponComp::BeginPlay()
 {
 	Super::BeginPlay();
 	FOnExpGained.AddUniqueDynamic(this, &ABaseWeaponComp::OnExpGained);
+	
 	SetExpForCurrentLevel();	
-	if (const auto GameInstance = Cast<UCustomGameInstance>(GetWorld()->GetGameInstance()))
+	
+	if (const auto MainPlayer = UCustomGameInstance::GetMainPlayer())
 	{
-		WeaponOwner = GameInstance ->MainPlayer;
+		WeaponOwner = MainPlayer;
 	}
-	if (const auto PlayerBase = Cast<APlayerCharacterBase>(WeaponOwner))
+	if (WeaponOwner)
 	{
-		for (TArray<UWeaponController*> WeaponControllers; const auto Controller : WeaponControllers)
+		TArray<UWeaponController*> Controllers;
+		GetComponents(Controllers);
+		for (auto PlayerBase =  Cast<APlayerCharacterBase>(WeaponOwner); auto Controller : Controllers)
 		{
-			if (Controller)
-			{
-				Controller->SetUpController(PlayerBase,WeaponMesh);
-			}
+			Controller -> SetUpController(PlayerBase,WeaponMesh);
 		}
+	}
+	else
+	{
+		GEngine->AddOnScreenDebugMessage(-1,1.0f,FColor::Blue, "Weapon owner inval");
 	}
 	
 }

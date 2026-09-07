@@ -8,9 +8,12 @@
 #include "RogueliteGame/Weapons/Bases/RangedWeaponComp.h"
 #include "RogueliteGame/Weapons/Data/MeleeWeaponDataAsset.h"
 #include "RogueliteGame/Weapons/Data/RangedWeaponDataAsset.h"
+#include "Kismet/GameplayStatics.h"
+#include "RogueliteGame/Game/ObjectPoolManager.h"
 #include "WeaponManager.generated.h"
 
 
+class AObjectPoolManager;
 class APlayerCharacterBase;
 
 UCLASS(BlueprintType, Blueprintable)
@@ -27,6 +30,10 @@ public:
 	TSubclassOf<ABaseWeaponComp> PistolClass;
 	
 	
+	UPROPERTY(BlueprintReadOnly,VisibleAnywhere)
+	AObjectPoolManager* BulletPool;
+		
+	
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
 	TArray<ABaseWeaponComp*> CurrentEquippedWeapons;
 	
@@ -39,6 +46,9 @@ public:
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
 	APlayerCharacterBase* CurOwner;
 	
+	UPROPERTY(BlueprintReadOnly, BlueprintReadOnly)
+	TSubclassOf<AActor> ObjectPoolManager = AObjectPoolManager :: StaticClass();
+
 	
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
 	ABaseWeaponComp* CurWeapon;

@@ -18,13 +18,11 @@ public:
 	UWeaponController();
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category= "Weapon Controller")
-	APlayerCharacterBase* OwnerMesh;
+	APlayerCharacterBase* OwnerPlayer;
+
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category= "Weapon Controller")
 	USkeletalMeshComponent* OSkeletalMesh;
-	
-	
-
 protected:
 	// Called when the game starts
 
@@ -35,7 +33,7 @@ public:
 	                           FActorComponentTickFunction* ThisTickFunction) override;
 	
 	UFUNCTION(BlueprintCallable)
-	virtual void SetUpController(APlayerCharacterBase* Owner, USkeletalMeshComponent* OwnerSkeletalMesh);
+	virtual void SetUpController(APlayerCharacterBase* OwnerBase, USkeletalMeshComponent* OwnerSkeletalMesh);
 
 	UFUNCTION(BlueprintCallable)
 	virtual  void TriggerComponent () PURE_VIRTUAL(TriggerController,);

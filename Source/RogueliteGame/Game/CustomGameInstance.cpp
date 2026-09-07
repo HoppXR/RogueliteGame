@@ -13,6 +13,16 @@ UCustomGameInstance* UCustomGameInstance::GetCustomGameInstance()
 	return CustomGameInstance;
 }
 
+APlayerCharacterBase* UCustomGameInstance::GetMainPlayer()
+{
+	return CustomGameInstance -> MainPlayer;
+}
+
+void UCustomGameInstance::SetMainPlayer(APlayerCharacterBase* TargetCharacter)
+{
+	MainPlayer = TargetCharacter;
+}
+
 
 
 

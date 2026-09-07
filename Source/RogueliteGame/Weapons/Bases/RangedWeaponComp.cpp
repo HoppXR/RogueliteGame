@@ -7,7 +7,6 @@
 #include "RogueliteGame/Weapons/Controller/WeaponReloadController.h"
 #include "RogueliteGame/Weapons/Data/RangedWeaponDataAsset.h"
 
-
 // Sets default values
 ARangedWeaponComp::ARangedWeaponComp()
 {
@@ -21,7 +20,7 @@ ARangedWeaponComp::ARangedWeaponComp()
 void ARangedWeaponComp::BeginPlay()
 {
 	Super::BeginPlay();
-	
+	SetUpData();
 }
 
 // Called every frame
