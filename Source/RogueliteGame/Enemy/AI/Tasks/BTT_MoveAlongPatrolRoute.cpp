@@ -5,6 +5,7 @@
 UBTT_MoveAlongPatrolRoute::UBTT_MoveAlongPatrolRoute()
 {
 	NodeName = "Move Along Patrol Route";
+	bNotifyTaskFinished = true;
 }
 
 EBTNodeResult::Type UBTT_MoveAlongPatrolRoute::ExecuteTask(UBehaviorTreeComponent& OwnerComp, uint8* NodeMemory)
@@ -39,7 +40,7 @@ EBTNodeResult::Type UBTT_MoveAlongPatrolRoute::ExecuteTask(UBehaviorTreeComponen
 	if (MoveResult.Code != EPathFollowingRequestResult::RequestSuccessful) return EBTNodeResult::Failed;
 			
 	UPathFollowingComponent* PathComponent = AIController->GetPathFollowingComponent();
-	if (!PathComponent) return EBTNodeResult::InProgress;
+	if (!PathComponent) return EBTNodeResult::Failed;
 		
 	PathComponent->OnRequestFinished.RemoveAll(this);
 	PathComponent->OnRequestFinished.AddUObject(

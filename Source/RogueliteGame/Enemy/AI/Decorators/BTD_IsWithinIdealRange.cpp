@@ -5,6 +5,7 @@
 UBTD_IsWithinIdealRange::UBTD_IsWithinIdealRange()
 {
 	NodeName = "Is Within Ideal Range";
+	bNotifyTick = true;
 }
 
 bool UBTD_IsWithinIdealRange::CalculateRawConditionValue(UBehaviorTreeComponent& OwnerComp, uint8* NodeMemory) const
@@ -29,4 +30,11 @@ bool UBTD_IsWithinIdealRange::CalculateRawConditionValue(UBehaviorTreeComponent&
 		return Distance - ErrorMargin <= Range;
 	}
 	return false;
+}
+
+void UBTD_IsWithinIdealRange::TickNode(UBehaviorTreeComponent& OwnerComp, uint8* NodeMemory, float DeltaSeconds)
+{
+	Super::TickNode(OwnerComp, NodeMemory, DeltaSeconds);
+	
+	ConditionalFlowAbort(OwnerComp, EBTDecoratorAbortRequest::ConditionResultChanged);
 }

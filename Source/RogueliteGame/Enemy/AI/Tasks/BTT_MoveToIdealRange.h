@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "BTT_BaseTask.h"
+#include "Navigation/PathFollowingComponent.h"
 #include "BTT_MoveToIdealRange.generated.h"
 
 UCLASS()
@@ -20,4 +21,9 @@ protected:
 	FBlackboardKeySelector IdealRange;
 	
 	virtual EBTNodeResult::Type ExecuteTask(UBehaviorTreeComponent& OwnerComp, uint8* NodeMemory) override;
+	
+	virtual EBTNodeResult::Type AbortTask(UBehaviorTreeComponent& OwnerComp, uint8* NodeMemory) override;
+	
+private:
+	void OnMoveCompleted(FAIRequestID RequestID, const FPathFollowingResult& Result, UBehaviorTreeComponent* OwnerComp);
 };

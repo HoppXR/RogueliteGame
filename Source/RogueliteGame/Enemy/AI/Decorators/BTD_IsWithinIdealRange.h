@@ -4,6 +4,8 @@
 #include "BehaviorTree/BTDecorator.h"
 #include "BTD_IsWithinIdealRange.generated.h"
 
+struct FPathFollowingResult;
+
 UCLASS()
 class ROGUELITEGAME_API UBTD_IsWithinIdealRange : public UBTDecorator
 {
@@ -21,6 +23,8 @@ public:
 protected:
 	virtual bool CalculateRawConditionValue(UBehaviorTreeComponent& OwnerComp, uint8* NodeMemory) const override;
 	
+	virtual void TickNode(UBehaviorTreeComponent& OwnerComp, uint8* NodeMemory, float DeltaSeconds) override;
+	
 private:
-	float ErrorMargin = 50.f;
+	float ErrorMargin = 100.f;
 };
