@@ -81,7 +81,9 @@ void APlayerCharacterBase::Tick(float DeltaTime)
 		WeaponPos.Z = 0; 
 	  auto CursorPos = 	ReturnCursorPosition();
 		WeaponsManager -> LookAtDir = UKismetMathLibrary :: FindLookAtRotation(WeaponPos, CursorPos);
-		SetActorRotation(WeaponsManager -> LookAtDir);
+		float POP = WeaponsManager -> LookAtDir.Pitch;
+		GEngine -> AddOnScreenDebugMessage(-1,1.0f,FColor::Black , FString::Printf(TEXT("Look at X: %f" ), POP));
+		GetMesh() -> SetRelativeRotation(WeaponsManager -> LookAtDir -  FRotator(0,90,0) ) ;
 	}
 }
 
@@ -225,7 +227,9 @@ FVector APlayerCharacterBase::ReturnCursorPosition()
 	auto HasHit = PlayerController -> GetHitResultUnderCursorByChannel(UEngineTypes::ConvertToTraceType(ECC_Visibility), true ,result);
 	if (HasHit)
 	{
-		return  FVector(result.Location.X, result.Location.Y, 0);
+		auto Debug = FVector(result.Location.X, result.Location.Y, 0);
+		GEngine -> AddOnScreenDebugMessage(-1, 1.0f ,FColor::Cyan, FString::Printf(TEXT("ProjSpeed: %f" ),Debug.X));
+		return Debug ;
 	}
 	// GEngine -> AddOnScreenDebugMessage(-1, 1,FColor::Cyan,"No Hits");
 	return FVector::ZeroVector;

@@ -10,9 +10,8 @@
 
 UWeaponAttributeSet::UWeaponAttributeSet()
 {
-	FireRateModifer = 0; 
+	
 }
-
 
 void UWeaponAttributeSet::GetLifetimeReplicatedProps(TArray<FLifetimeProperty>& OutLifetimeProps) const
 {

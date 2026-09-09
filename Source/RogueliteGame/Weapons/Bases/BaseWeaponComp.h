@@ -9,7 +9,7 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnExpGained, int, ExpGained);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnLevelGained);
 
 UENUM(BlueprintType) 
-enum EWeaponType : uint8
+enum class EWeaponType : uint8
 {
 	Primary,
 	Secondary,
@@ -37,12 +37,13 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
 	USkeletalMeshComponent* WeaponMesh;
 	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon Base")
 	EWeaponType WeaponType;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
 	bool IsRanged; 
 	
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon Base")
 	FName WeaponSocket;
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
