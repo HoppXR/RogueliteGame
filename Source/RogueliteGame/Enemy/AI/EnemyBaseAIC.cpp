@@ -5,6 +5,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "Perception/AIPerceptionComponent.h"
 #include "GameFramework/Character.h"
+#include "RogueliteGame/Enemy/EnemyBase.h"
 
 AEnemyBaseAIC::AEnemyBaseAIC()
 {
@@ -20,9 +21,9 @@ void AEnemyBaseAIC::OnPossess(APawn* Enemy)
 		AIPerception->OnPerceptionUpdated.AddDynamic(this, &AEnemyBaseAIC::HandleOnPerceptionUpdated);
 	}
 	
-	if (BTAsset)
+	if (AEnemyBase* EnemyBase = Cast<AEnemyBase>(Enemy))
 	{
-		RunBehaviorTree(BTAsset);
+		RunBehaviorTree(EnemyBase->BTAsset);
 		SetStateAsPassive();
 	}
 	

@@ -22,9 +22,6 @@ protected:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	UAIPerceptionComponent* AIPerception;
 	
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	UBehaviorTree* BTAsset;
-	
 	UFUNCTION()
 	void HandleOnPerceptionUpdated(const TArray<AActor*>& UpdatedActors);
 	

@@ -6,7 +6,6 @@
 #include "UObject/Interface.h"
 #include "EnemyAIInterface.generated.h"
 
-// This class does not need to be modified.
 UINTERFACE(MinimalAPI)
 class UEnemyAIInterface : public UInterface
 {
@@ -17,7 +16,6 @@ class ROGUELITEGAME_API IEnemyAIInterface
 {
 	GENERATED_BODY()
 
-	// Add interface functions to this class. This is the class that will be inherited to implement this interface.
 public:
 	UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
 	APatrolRoute* GetPatrolRoute();

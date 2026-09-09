@@ -5,7 +5,6 @@
 UBTT_MoveAlongPatrolRoute::UBTT_MoveAlongPatrolRoute()
 {
 	NodeName = "Move Along Patrol Route";
-	bNotifyTaskFinished = true;
 }
 
 EBTNodeResult::Type UBTT_MoveAlongPatrolRoute::ExecuteTask(UBehaviorTreeComponent& OwnerComp, uint8* NodeMemory)
