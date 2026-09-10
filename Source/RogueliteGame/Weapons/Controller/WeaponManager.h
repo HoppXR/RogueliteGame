@@ -22,17 +22,13 @@ class ROGUELITEGAME_API UWeaponManager : public UActorComponent
 	GENERATED_BODY()
 
 public:
-	// Sets default values for this component's properties
 	UWeaponManager();
 	
-	//This is temp, remove this when the DataBase is created
 	UPROPERTY(EditDefaultsOnly, Category = "Weapons")
 	TSubclassOf<ABaseWeaponComp> PistolClass;
 	
-	
 	UPROPERTY(BlueprintReadOnly,VisibleAnywhere)
 	AObjectPoolManager* BulletPool;
-		
 	
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
 	TArray<ABaseWeaponComp*> CurrentEquippedWeapons;
@@ -65,17 +61,11 @@ public:
 	UPROPERTY(BlueprintReadWrite, VisibleAnywhere)
 	FRotator LookAtDir; 
 	
-	//If weapons are skeletal meshes, switch this 
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
 	UStaticMeshComponent* CurWeaponMesh; 
 	
 	virtual void BeginPlay() override;
 
-protected:
-	// Called when the game starts
-
-public:
-	// Called every frame
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType,
 	                           FActorComponentTickFunction* ThisTickFunction) override;
 	
@@ -94,6 +84,7 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Weapons")
 	void UnequipWeapon();
 	
+	UFUNCTION()
 	void Delay();
 	
 	UFUNCTION(BlueprintCallable, Category = "Weapons")

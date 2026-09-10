@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "BaseWeaponComp.generated.h"
+
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnExpGained, int, ExpGained);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnLevelGained);
 
@@ -22,7 +23,6 @@ class ROGUELITEGAME_API ABaseWeaponComp : public AActor
 	GENERATED_BODY()
 
 public:
-	// Sets default values for this actor's properties
 	ABaseWeaponComp();
 	
 	UPROPERTY(BlueprintAssignable, Category = "Events", BlueprintCallable)
@@ -31,17 +31,16 @@ public:
 	UPROPERTY(BlueprintAssignable, Category = "Events", BlueprintCallable)
 	FOnLevelGained FOnLevelGained;
 	
+	
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon Base")
+	EWeaponType WeaponType;
+	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
 	UStaticMeshComponent* WeaponTempMesh;
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
 	USkeletalMeshComponent* WeaponMesh;
-	
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon Base")
-	EWeaponType WeaponType;
-
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
-	bool IsRanged; 
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon Base")
 	FName WeaponSocket;

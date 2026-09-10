@@ -5,37 +5,28 @@
 #include "CoreMinimal.h"
 #include "Engine/GameInstance.h"
 #include "CustomGameInstance.generated.h"
-
-/**
- * 
- */
-
-
 class APlayerCharacterBase;
 
+/** wads */
 UCLASS()
 class ROGUELITEGAME_API UCustomGameInstance : public UGameInstance
 {
 	GENERATED_BODY()
 	UCustomGameInstance();
-	
+
 public:
 	UPROPERTY()
- 	APlayerCharacterBase* MainPlayer;
-	
-	static inline UCustomGameInstance* CustomGameInstance;
+	APlayerCharacterBase* MainPlayer;
 
-protected:
+	static inline UCustomGameInstance* CustomGameInstance;
 	
 	
-	
-public:
-	UFUNCTION( BlueprintCallable )
+	UFUNCTION(BlueprintCallable)
 	static UCustomGameInstance* GetCustomGameInstance();
-	
-	UFUNCTION( BlueprintCallable )
+
+	UFUNCTION(BlueprintCallable)
 	static APlayerCharacterBase* GetMainPlayer();
-	
+
 	UFUNCTION()
 	void SetMainPlayer(APlayerCharacterBase* TargetCharacter);
 };

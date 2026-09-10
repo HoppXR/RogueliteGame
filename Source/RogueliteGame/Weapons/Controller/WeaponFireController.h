@@ -13,18 +13,14 @@ class ROGUELITEGAME_API UWeaponFireController : public UWeaponController
 	GENERATED_BODY()
 
 public:
-	// Sets default values for this component's properties
 	UWeaponFireController();
 
 
 protected:
-	// Called when the game starts
 	virtual void BeginPlay() override;
 
 public:
-	// Called every frame
-	virtual void TickComponent(float DeltaTime, ELevelTick TickType,
-	                           FActorComponentTickFunction* ThisTickFunction) override;
+	virtual void TickComponent(float DeltaTime, ELevelTick TickType,FActorComponentTickFunction* ThisTickFunction) override;
 	
 	virtual void SetUpController(APlayerCharacterBase* Owner, USkeletalMeshComponent* OwnerSkeletalMesh) override;
 	virtual void TriggerComponent() override;
