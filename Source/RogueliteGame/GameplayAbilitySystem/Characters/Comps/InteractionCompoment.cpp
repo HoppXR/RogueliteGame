@@ -3,6 +3,7 @@
 
 #include "InteractionCompoment.h"
 
+#include "../PlayerCharacterBase.h"
 #include "RogueliteGame/Game/CustomGameInstance.h"
 
 

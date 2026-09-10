@@ -10,13 +10,16 @@
 #include "EnhancedInputSubsystems.h"
 #include "RogueliteGame/GameplayAbilitySystem/AttributeSet/WeaponAttributeSet.h"
 #include "EnhancedInputComponent.h"
-#include "InteractionCompoment.h"
-#include "LevelUpHandler.h"
+#include "Comps/InteractionCompoment.h"
+#include "Comps/LevelUpHandler.h"
 #include "Components/CapsuleComponent.h"
+#include "Comps/UILink.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "RogueliteGame/GameplayAbilitySystem/AttributeSet/CharacterBaseAttribute.h"
 #include "RogueliteGame/Interfaces/Interact.h"
 #include "RogueliteGame/Weapons/Controller/WeaponManager.h"
+#include "RogueliteGame/UI/LevelUpUI.h"
+
 
 #include "PlayerCharacterBase.generated.h"
 class FCharacterBaseAttribute;
@@ -53,6 +56,9 @@ public:
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Level Up")
 	ULevelUpHandler* LevelUpHandler;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "UI")
+	UUILink* UILink;
+	
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Interaction")
 	UInteractionCompoment* InteractionComponent;
@@ -69,9 +75,7 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "AbilitySystem")
 	TArray<TSubclassOf<UGameplayAbility>> StartingAbilities;
 	
-	
-private:
-	const TSubclassOf<UInterface> InteractClass = UInteract::StaticClass();
+
 
 protected:
 	// Called when the game starts or when spawned

@@ -17,8 +17,9 @@ class ROGUELITEGAME_API UObjectPool : public UActorComponent
 public:
 	// Sets default values for this component's properties
 	UObjectPool();
-
-public:
+	
+	//Variables Begin  
+	
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pool" )
 	TSubclassOf<APooledActor> PooledActor;
 	
@@ -31,14 +32,15 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Pool")
 	float TimeToLive;
 	 
+	//Function Begin
+	
 protected:
 	// Called when the game starts
 	virtual void BeginPlay() override;
 
 public:
 	// Called every frame
-	virtual void TickComponent(float DeltaTime, ELevelTick TickType,
-	                           FActorComponentTickFunction* ThisTickFunction) override;
+	virtual void TickComponent(float DeltaTime, ELevelTick TickType,FActorComponentTickFunction* ThisTickFunction) override;
 	void InitPool();
 
 	APooledActor* FindFirstAvailableActor();

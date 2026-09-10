@@ -3,6 +3,7 @@
 #include "PlayerCharacterBase.h"
 #include <tuple>
 
+#include "Comps/UILink.h"
 #include "Kismet/KismetMathLibrary.h"
 #include "RogueliteGame/Game/CustomGameInstance.h"
 #include "RogueliteGame/Input/InputDataConfig.h"
@@ -38,7 +39,6 @@ APlayerCharacterBase::APlayerCharacterBase()
 void APlayerCharacterBase::PostInitializeComponents()
 {
 	Super::PostInitializeComponents();
-	
 	if (UCustomGameInstance* GameInstance = UCustomGameInstance::GetCustomGameInstance())
 	{
 		GameInstance -> SetMainPlayer(this);
@@ -49,13 +49,14 @@ void APlayerCharacterBase::PostInitializeComponents()
 void APlayerCharacterBase::BeginPlay()
 {
 	Super::BeginPlay();
-	if (UCustomGameInstance* GameInstance = UCustomGameInstance::GetCustomGameInstance())
-	{
-		GameInstance -> SetMainPlayer(this);
-	}
+	// if (UCustomGameInstance* GameInstance = UCustomGameInstance::GetCustomGameInstance())
+	// {
+	// 	GameInstance -> SetMainPlayer(this);
+	// }
 	WeaponsManager = FindComponentByClass<UWeaponManager>();
 	InteractionComponent = FindComponentByClass<UInteractionCompoment>();
 	LevelUpHandler = FindComponentByClass<ULevelUpHandler>();
+	UILink = FindComponentByClass<UUILink>();
 	/*if (WeaponsManager)
 	{
 		GEngine -> AddOnScreenDebugMessage(-1, 1.0f,FColor::Cyan,"WeaponsManager");
@@ -94,10 +95,10 @@ void APlayerCharacterBase::NotifyActorBeginOverlap(AActor* OtherActor)
 
 	GEngine -> AddOnScreenDebugMessage(-1, 1.0f,FColor::Cyan,"Overlapping");
 
-	if (UKismetSystemLibrary :: DoesImplementInterface(OtherActor,InteractClass) && Cast<AInteractableBase>(OtherActor))
+	if (AInteractableBase* Interactable = Cast<AInteractableBase>(OtherActor))
 	{
-		auto Interactable = Cast<AInteractableBase>(OtherActor);
 	    InteractionComponent -> AddInteractable(Interactable);
+		
 		if (InteractionComponent ->HasMultipleInteractables() && !GetWorldTimerManager().IsTimerActive(ClosestCheckTimer))
 		{
 			GetWorldTimerManager().SetTimer(ClosestCheckTimer, this , &APlayerCharacterBase::AlertCheckForClosest, 0.2f, true );
@@ -120,14 +121,14 @@ void APlayerCharacterBase::NotifyActorEndOverlap(AActor* OtherActor)
 {
 	GEngine -> AddOnScreenDebugMessage(-1, 1.0f,FColor::Cyan,"Stopped Overlapping");
 	Super::NotifyActorEndOverlap(OtherActor);
-	if (UKismetSystemLibrary :: DoesImplementInterface(OtherActor,InteractClass) && Cast<AInteractableBase>(OtherActor))
+	if (AInteractableBase* Interactable = Cast<AInteractableBase>(OtherActor))
 	{
-		auto Interactable = Cast<AInteractableBase>(OtherActor);
 		InteractionComponent -> RemoveInteractable(Interactable);
 		if (!InteractionComponent -> HasInteractables())
 		{
 			GetWorldTimerManager().ClearTimer(ClosestCheckTimer);
 		}
+		
 	}
 }
 
@@ -163,7 +164,7 @@ TArray<FGameplayAbilitySpecHandle> APlayerCharacterBase::GrantAbilites(TArray<TS
 	}
 
 	TArray<FGameplayAbilitySpecHandle> AbilitiesHandles;
-	for (auto Ability  : AbilitiesToGrant)
+	for (TSubclassOf Ability  : AbilitiesToGrant)
 	{
 		auto SpecHandle =  AbilitySystemComponent->GiveAbility(FGameplayAbilitySpec(Ability, 1, -1, this));
 		AbilitiesHandles.Add(SpecHandle);
@@ -175,10 +176,9 @@ TArray<FGameplayAbilitySpecHandle> APlayerCharacterBase::GrantAbilites(TArray<TS
 void APlayerCharacterBase::RemoveAbilites(TArray<FGameplayAbilitySpecHandle> AbilitiesToRemove)
 {
 	if (!AbilitySystemComponent)
-	{
 		return;
-	}
-	for (auto AbilityHandle : AbilitiesToRemove)
+	
+	for (FGameplayAbilitySpecHandle AbilityHandle : AbilitiesToRemove)
 	{
 		AbilitySystemComponent->ClearAbility(AbilityHandle);
 	}
@@ -218,16 +218,16 @@ void APlayerCharacterBase::SetupPlayerInputComponent(UInputComponent* PlayerInpu
 	EnhancedInputComponent -> BindAction(InputActions -> EquipWeapon, ETriggerEvent::Triggered, this , &APlayerCharacterBase::Equip);
 	EnhancedInputComponent ->BindAction(InputActions ->Reload, ETriggerEvent::Triggered, this , &APlayerCharacterBase::Reload);
 	EnhancedInputComponent ->BindAction(InputActions -> Interact, ETriggerEvent::Triggered, this , &APlayerCharacterBase::Interact);
-	PlayerController -> bShowMouseCursor = true;
+	PlayerController -> SetShowMouseCursor(true);
 }
 
 FVector APlayerCharacterBase::ReturnCursorPosition()
 {
-	FHitResult result;
-	auto HasHit = PlayerController -> GetHitResultUnderCursorByChannel(UEngineTypes::ConvertToTraceType(ECC_Visibility), true ,result);
+	FHitResult Result;
+	bool HasHit = PlayerController -> GetHitResultUnderCursorByChannel(UEngineTypes::ConvertToTraceType(ECC_Visibility), true ,Result);
 	if (HasHit)
 	{
-		auto Debug = FVector(result.Location.X, result.Location.Y, 0);
+		FVector Debug = FVector(Result.Location.X, Result.Location.Y, 0);
 		GEngine -> AddOnScreenDebugMessage(-1, 1.0f ,FColor::Cyan, FString::Printf(TEXT("ProjSpeed: %f" ),Debug.X));
 		return Debug ;
 	}
@@ -236,25 +236,19 @@ FVector APlayerCharacterBase::ReturnCursorPosition()
 }
 
 
-
-
 void APlayerCharacterBase::Attack(const FInputActionValue& Value)
 {
-	if (const auto CurWeapon = WeaponsManager -> CurWeapon )
+	if (ABaseWeaponComp* CurWeapon = WeaponsManager->CurWeapon)
 	{
-		//change to ? : type if statment after false AKA Melee is implented 
-		if (CurWeapon -> IsRanged)
+		if (CurWeapon->Implements<URangedWeapon>())
 		{
-			if (CurWeapon -> Implements<URangedWeapon>())
-			{
-				IRangedWeapon::Execute_Fire(CurWeapon);
-			}
+			IRangedWeapon::Execute_Fire(CurWeapon);
 		}
 		else
 		{
 			//Note these for future Debugging
-		
-			GEngine -> AddOnScreenDebugMessage(-1, 1,FColor::Cyan,"This is a melee Weapon");
+
+			GEngine->AddOnScreenDebugMessage(-1, 1, FColor::Cyan, "This is a melee Weapon");
 		}
 	}
 }
@@ -263,13 +257,12 @@ void APlayerCharacterBase::Attack(const FInputActionValue& Value)
 
 void APlayerCharacterBase::Equip(const FInputActionValue& Value)
 {
-	float SlotToEquip = Value.Get<float>() - 1 ;
 
-	GEngine -> AddOnScreenDebugMessage(-1, 0.5f,FColor::Cyan,FString::Printf(TEXT("Slot: %f"), SlotToEquip));
+	GEngine -> AddOnScreenDebugMessage(-1, 0.5f,FColor::Cyan,FString::Printf(TEXT("Slot: %f"), Value.Get<float>() - 1));
 
 	FGameplayEventData EventData;
 	EventData.EventTag = FGameplayTag::RequestGameplayTag(FName("Event.Weapons.Equip"));
-	EventData.EventMagnitude = SlotToEquip;
+	EventData.EventMagnitude = Value.Get<float>() - 1 ;
 	
 	GetAbilitySystemComponent() -> HandleGameplayEvent(EventData.EventTag, &EventData);
 	
@@ -297,7 +290,7 @@ void APlayerCharacterBase::Reload(const FInputActionValue& InputActionValue)
 
 void APlayerCharacterBase::Interact(const FInputActionValue& InputActionValue)
 {
-	if (auto Closest = InteractionComponent->ClosestInteractable)
+	if (AInteractableBase* Closest = InteractionComponent->ClosestInteractable)
 	{
 		Closest -> Interact_Implementation (this);
 	}

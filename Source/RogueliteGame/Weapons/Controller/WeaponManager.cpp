@@ -11,6 +11,7 @@
 #include "RogueliteGame/Weapons/Completed/Pistol.h"
 #include "Kismet/GameplayStatics.h"
 #include "RogueliteGame/Game/ObjectPoolManager.h"
+#include "RogueliteGame/GameplayAbilitySystem/Characters/PlayerCharacterBase.h"
 
 
 // Sets default values for this component's properties

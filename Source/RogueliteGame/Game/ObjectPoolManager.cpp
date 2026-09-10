@@ -28,7 +28,7 @@ UObjectPool* AObjectPoolManager::FindObjectPool(TSubclassOf<APooledActor> Target
 {
 	TArray<UObjectPool*> Pools;
 	this -> GetComponents<UObjectPool>(Pools);
-	for (auto Pool : Pools)
+	for (UObjectPool* Pool : Pools)
 	{
 		if (Pool && Pool -> PooledActor == TargetClass)
 		{

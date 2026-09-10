@@ -4,7 +4,6 @@
 
 #include "CoreMinimal.h"
 #include "Engine/GameInstance.h"
-#include "RogueliteGame/GameplayAbilitySystem/Characters/PlayerCharacterBase.h"
 #include "CustomGameInstance.generated.h"
 
 /**
@@ -12,6 +11,7 @@
  */
 
 
+class APlayerCharacterBase;
 
 UCLASS()
 class ROGUELITEGAME_API UCustomGameInstance : public UGameInstance
@@ -20,7 +20,9 @@ class ROGUELITEGAME_API UCustomGameInstance : public UGameInstance
 	UCustomGameInstance();
 	
 public:
+	UPROPERTY()
  	APlayerCharacterBase* MainPlayer;
+	
 	static inline UCustomGameInstance* CustomGameInstance;
 
 protected:

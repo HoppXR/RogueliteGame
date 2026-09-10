@@ -4,24 +4,25 @@
 
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
-#include "RogueliteGame/Weapons/Bases/BaseWeaponComp.h"
-#include "LevelUpHandler.generated.h"
+#include "RogueliteGame/UI/LevelUpUI.h"
+#include "UILink.generated.h"
 
 
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FLinkCurWeapon, ABaseWeaponComp* , Weapon);
 
-UCLASS(Blueprintable, BlueprintType )
-class ROGUELITEGAME_API ULevelUpHandler : public UActorComponent
+UCLASS(Blueprintable)
+class ROGUELITEGAME_API UUILink : public UActorComponent
 {
 	GENERATED_BODY()
 
 public:
 	// Sets default values for this component's properties
-	ULevelUpHandler();
-	
-	UPROPERTY(BlueprintAssignable, BlueprintCallable, VisibleAnywhere, BlueprintReadOnly, Category = "Events")
-	FLinkCurWeapon LinkCurWeapon;
+	UUILink();
 
+	UPROPERTY(Blueprintable, VisibleAnywhere,BlueprintReadWrite)
+	ULevelUpUI* LevelUpUI;
+	
+	
+	
 protected:
 	// Called when the game starts
 	virtual void BeginPlay() override;
