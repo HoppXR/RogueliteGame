@@ -5,7 +5,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "Perception/AIPerceptionComponent.h"
 #include "GameFramework/Character.h"
-#include "RogueliteGame/Enemy/EnemyBase.h"
+#include "RogueliteGame/Enemy/EnemyTypes/EnemyBase.h"
 
 AEnemyBaseAIC::AEnemyBaseAIC()
 {

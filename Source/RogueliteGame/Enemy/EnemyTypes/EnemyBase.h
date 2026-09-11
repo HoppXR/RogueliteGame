@@ -1,14 +1,14 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "AI/EnemyAIInterface.h"
 #include "GameFramework/Character.h"
+#include "RogueliteGame/Enemy/AI/EnemyAIInterface.h"
 #include "EnemyBase.generated.h"
 
 DECLARE_MULTICAST_DELEGATE(FOnAttackEnd);
 class UBehaviorTree;
 
-UCLASS()
+UCLASS(Abstract)
 class ROGUELITEGAME_API AEnemyBase : public ACharacter, public IEnemyAIInterface
 {
 	GENERATED_BODY()

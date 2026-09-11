@@ -1,0 +1,35 @@
+#include "EnemyRanged.h"
+
+AEnemyRanged::AEnemyRanged()
+{
+	AttackRadius = 600.f;
+	DefendRadius = 600.f;
+	WalkingSpeed = 150.f;
+	JoggingSpeed = 250.f;
+	SprintingSpeed = 400.f;
+}
+
+void AEnemyRanged::DefaultAttack()
+{
+	UWorld* World = GetWorld();
+	if (World && ProjectileClass)
+	{
+		FVector SpawnLocation = GetActorLocation();
+		FRotator SpawnRotation = GetActorRotation();
+		
+		FActorSpawnParameters SpawnParams;
+		
+		AEnemyProjectileBase* SpawnedProjectile = World->SpawnActor<AEnemyProjectileBase>(
+			ProjectileClass,
+			SpawnLocation, 
+			SpawnRotation, 
+			SpawnParams
+		);
+		
+		if (SpawnedProjectile)
+		{
+			GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Yellow, TEXT("Ranged Enemy Attack"));
+			OnAttackEnd.Broadcast();
+		}
+	}
+}

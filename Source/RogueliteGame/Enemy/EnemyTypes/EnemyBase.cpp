@@ -3,6 +3,7 @@
 AEnemyBase::AEnemyBase()
 {
 	PrimaryActorTick.bCanEverTick = false;
+	
 }
 
 void AEnemyBase::DefaultAttack()

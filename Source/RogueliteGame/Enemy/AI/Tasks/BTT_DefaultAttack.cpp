@@ -1,6 +1,6 @@
 #include "BTT_DefaultAttack.h"
 #include "AIController.h"
-#include "RogueliteGame/Enemy/EnemyBase.h"
+#include "RogueliteGame/Enemy/EnemyTypes/EnemyBase.h"
 
 UBTT_DefaultAttack::UBTT_DefaultAttack()
 {
