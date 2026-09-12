@@ -6,14 +6,12 @@ APooledActor::APooledActor()
 	PrimaryActorTick.bCanEverTick = true;
 }
 
-// Called when the game starts or when spawned
 void APooledActor::BeginPlay()
 {
 	Super::BeginPlay();
 	SetInUse(false);
 }
 
-// Called every frame
 void APooledActor::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);

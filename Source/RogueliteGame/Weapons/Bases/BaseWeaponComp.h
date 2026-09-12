@@ -1,9 +1,9 @@
-﻿// Fill out your copyright notice in the Description page of Project Settings.
-
+﻿
 #pragma once
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "RogueliteGame/Weapons/Data/Base/BaseWeaponDataAsset.h"
 #include "BaseWeaponComp.generated.h"
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnExpGained, int, ExpGained);
@@ -12,9 +12,9 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnLevelGained);
 UENUM(BlueprintType) 
 enum class EWeaponType : uint8
 {
-	Primary,
-	Secondary,
-	Melee,
+	Primary UMETA(DisplayName = "Primary"),
+	Secondary UMETA(DisplayName = "Secondary"),
+	Melee UMETA(DisplayName = "Melee"),
 };
 UCLASS(meta = (PrioritizeCategories = "WeaponBase"))
 class ROGUELITEGAME_API ABaseWeaponComp : public AActor
@@ -31,22 +31,36 @@ public:
 	UPROPERTY(BlueprintAssignable, Category = "Events", BlueprintCallable)
 	FOnLevelGained FOnLevelGained;
 	
-	
-	
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon Base")
-	EWeaponType WeaponType;
-	
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
+	//Temp Static Mesh,Set in Editor (TO DO : SWITCH TO SKELETAL WHEN CREATED)
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon Data")
 	UStaticMeshComponent* WeaponTempMesh;
 	
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon Data")
 	USkeletalMeshComponent* WeaponMesh;
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon Base")
-	FName WeaponSocket;
+	UBaseWeaponDataAsset* WeaponData;
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
-	AActor* WeaponOwner;
+	EWeaponType CurWeaponType;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	float CurDamage;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	float CurAttackRate;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
+	UStaticMeshComponent* CurWeaponTempMesh;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
+	USkeletalMeshComponent* CurWeaponMesh;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
+	FName CurWeaponSocket;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
+	AActor* CurWeaponOwner;
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
 	int WeaponLevel;
@@ -57,21 +71,25 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
 	int ExpForNextLevel;
 	
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Weapon Base")
-	FCurveTableRowHandle LevelUpCurve;
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Weapon Base")
+	FCurveTableRowHandle CurLevelUpCurve;
 	
 protected:
+	
+	virtual void BeginPlay() override;
+	
+public:
+
+	virtual void Tick(float DeltaTime) override;
+	
 	UFUNCTION()
 	void OnExpGained(int ExpGained);
-	// Called when the game starts or when spawned
-	virtual void BeginPlay() override;
-
-public:
-	// Called every frame
-	virtual void Tick(float DeltaTime) override;
 	
 	UFUNCTION(BlueprintCallable, Category = "Weapon Base")
 	virtual bool HasLeveled();
 	
 	virtual void SetExpForCurrentLevel();
+	
+	UFUNCTION(BlueprintCallable, Category = "Weapon Base")
+	virtual void SetUpData();
 };

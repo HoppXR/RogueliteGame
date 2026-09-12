@@ -1,5 +1,4 @@
-﻿// Fill out your copyright notice in the Description page of Project Settings.
-
+﻿
 #pragma once
 
 #include "CoreMinimal.h"
@@ -7,7 +6,7 @@
 #include "RogueliteGame/Weapons/Bases/BaseWeaponComp.h"
 #include "LevelUpHandler.generated.h"
 
-
+//THis class handles all the code behind level ups
 class APlayerCharacterBase;
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FLinkCurWeapon, ABaseWeaponComp*, Weapon);
 
@@ -17,7 +16,6 @@ class ROGUELITEGAME_API ULevelUpHandler : public UActorComponent
 	GENERATED_BODY()
 
 public:
-	// Sets default values for this component's properties
 	ULevelUpHandler();
 	
 	UPROPERTY(BlueprintAssignable, BlueprintCallable, VisibleAnywhere, BlueprintReadOnly, Category = "Events")
@@ -30,11 +28,9 @@ public:
 	bool bLevelUpComplete;
 	
 protected:
-	// Called when the game starts
 	virtual void BeginPlay() override;
 
 public:
-	// Called every frame
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType,
 	                           FActorComponentTickFunction* ThisTickFunction) override;
 	

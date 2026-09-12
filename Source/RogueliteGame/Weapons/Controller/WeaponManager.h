@@ -6,13 +6,14 @@
 #include "Components/ActorComponent.h"
 #include "RogueliteGame/Weapons/Bases/BaseWeaponComp.h"
 #include "RogueliteGame/Weapons/Bases/RangedWeaponComp.h"
-#include "RogueliteGame/Weapons/Data/MeleeWeaponDataAsset.h"
-#include "RogueliteGame/Weapons/Data/RangedWeaponDataAsset.h"
+#include "RogueliteGame/Weapons/Data/Base/MeleeWeaponDataAsset.h"
+#include "RogueliteGame/Weapons/Data/Base/RangedWeaponDataAsset.h"
 #include "Kismet/GameplayStatics.h"
 #include "RogueliteGame/Game/ObjectPoolManager.h"
 #include "WeaponManager.generated.h"
 
 
+struct FGameplayAbilitySpecHandle;
 class AObjectPoolManager;
 class APlayerCharacterBase;
 
@@ -31,7 +32,13 @@ public:
 	AObjectPoolManager* BulletPool;
 	
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
-	TArray<ABaseWeaponComp*> CurrentEquippedWeapons;
+	ABaseWeaponComp* PrimarySlot ;
+	
+	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
+	ABaseWeaponComp* SecondarySlot ;
+	
+	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
+	ABaseWeaponComp* MeleeSlot; 
 	
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
 	URangedWeaponDataAsset* CurRangedWeaponData;
@@ -44,13 +51,13 @@ public:
 	
 	UPROPERTY(BlueprintReadOnly, BlueprintReadOnly)
 	TSubclassOf<AActor> ObjectPoolManager = AObjectPoolManager :: StaticClass();
-
+	
+	UPROPERTY()
+	FTimerHandle DelayTimerHandle;
 	
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
 	ABaseWeaponComp* CurWeapon;
 	
-	UPROPERTY(BlueprintReadWrite, VisibleAnywhere)
-	ABaseWeaponComp* TempWeapon;
 	
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
 	TMap<ABaseWeaponComp*, UStaticMesh*> WeaponMeshMap;
@@ -73,7 +80,7 @@ public:
 	void EquipSelectedWeapon(ABaseWeaponComp* SelectedWeapon);
 	
 	UFUNCTION(BlueprintCallable, Category = "Weapons")
-	void EquipWeapon(int SelectedWeapon);
+	void EquipWeaponFromInv(int SelectedWeapon);
 	
 	UFUNCTION(BlueprintCallable, Category = "Weapons")
 	void AddWeapon(TSubclassOf<ABaseWeaponComp> WeaponToAdd);
@@ -87,7 +94,11 @@ public:
 	UFUNCTION()
 	void Delay();
 	
+	UFUNCTION()
+	void CheckSlotForWeapon(ABaseWeaponComp* SlotToCheck);
+	
+	//Note that the optional bool output dictates if the current weapon is ranged 
 	UFUNCTION(BlueprintCallable, Category = "Weapons")
-	void CheckWeaponType(ABaseWeaponComp* SelectedWeapon);
+	bool CheckWeaponType(ABaseWeaponComp* SelectedWeapon);
 	
 };

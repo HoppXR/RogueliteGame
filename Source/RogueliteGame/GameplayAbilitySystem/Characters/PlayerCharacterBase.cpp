@@ -10,9 +10,7 @@ APlayerCharacterBase::APlayerCharacterBase()
 	
 	GetCapsuleComponent()->InitCapsuleSize(35.0f, 90.0f);
 	
-	bUseControllerRotationPitch = false;
-	bUseControllerRotationYaw = false;
-	bUseControllerRotationRoll = false;
+	
 	GetCharacterMovement()->bUseControllerDesiredRotation = true;
 	GetCharacterMovement()->RotationRate = FRotator(0.0f, 0.0f, 1000.0f);
 	
@@ -72,8 +70,8 @@ void APlayerCharacterBase::Tick(float DeltaTime)
 		GetMesh()->SetRelativeRotation(WeaponsManager->LookAtDir - FRotator(0, 90, 0));
 		
 		// debug
-		float Yaw = WeaponsManager->LookAtDir.Yaw;
-		GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Black, FString::Printf(TEXT("Yaw: %f"), Yaw));
+	//	float Yaw = WeaponsManager->LookAtDir.Yaw;
+	//	GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Black, FString::Printf(TEXT("Yaw: %f"), Yaw));
 	}
 }
 
@@ -98,12 +96,6 @@ void APlayerCharacterBase::NotifyActorBeginOverlap(AActor* OtherActor)
 	}
 }
 
-void APlayerCharacterBase::AlertCheckForClosest()
-{
-	InteractionComponent->CheckForClosestInteractableDelegate.Broadcast();
-	GEngine->AddOnScreenDebugMessage(-1, 1.0f,FColor::Cyan,"Checking for closest");
-}
-
 void APlayerCharacterBase::NotifyActorEndOverlap(AActor* OtherActor)
 {
 	Super::NotifyActorEndOverlap(OtherActor);
@@ -119,6 +111,13 @@ void APlayerCharacterBase::NotifyActorEndOverlap(AActor* OtherActor)
 		}
 	}
 }
+
+void APlayerCharacterBase::AlertCheckForClosest()
+{
+	InteractionComponent->CheckForClosestInteractableDelegate.Broadcast();
+	GEngine->AddOnScreenDebugMessage(-1, 1.0f,FColor::Cyan,"Checking for closest");
+}
+
 
 void APlayerCharacterBase::PossessedBy(AController* NewController)
 {
@@ -202,11 +201,22 @@ FVector APlayerCharacterBase::ReturnCursorPosition()
 	if (HasHit)
 	{
 		FVector CursorPos = FVector(Result.Location.X, Result.Location.Y, 0);
-		GEngine->AddOnScreenDebugMessage(-1, 1.0f ,FColor::Cyan, FString::Printf(TEXT("X: %f | Y: %f"), CursorPos.X, CursorPos.Y));
+//		GEngine->AddOnScreenDebugMessage(-1, 1.0f ,FColor::Cyan, FString::Printf(TEXT("X: %f  Y: %f"), CursorPos.X, CursorPos.Y));
 		return CursorPos;
 	}
 	// GEngine -> AddOnScreenDebugMessage(-1, 1,FColor::Cyan,"No Hits");
 	return FVector::ZeroVector;
+}
+
+void APlayerCharacterBase::Equip(const FInputActionValue& Value)
+{
+//	GEngine->AddOnScreenDebugMessage(-1, 0.5f, FColor::Cyan, FString::Printf(TEXT("Slot: %f"), Value.Get<float>() - 1));
+
+	FGameplayEventData EventData;
+	EventData.EventTag = FGameplayTag::RequestGameplayTag(FName("Event.Weapons.Equip"));
+	EventData.EventMagnitude = Value.Get<float>() - 1;
+	
+	GetAbilitySystemComponent()->HandleGameplayEvent(EventData.EventTag, &EventData);
 }
 
 void APlayerCharacterBase::Attack(const FInputActionValue& Value)
@@ -219,21 +229,9 @@ void APlayerCharacterBase::Attack(const FInputActionValue& Value)
 		}
 		else
 		{
-			//Note these for future Debugging
 			GEngine->AddOnScreenDebugMessage(-1, 1, FColor::Cyan, "This is a melee Weapon");
 		}
 	}
-}
-
-void APlayerCharacterBase::Equip(const FInputActionValue& Value)
-{
-	GEngine->AddOnScreenDebugMessage(-1, 0.5f,FColor::Cyan,FString::Printf(TEXT("Slot: %f"), Value.Get<float>() - 1));
-
-	FGameplayEventData EventData;
-	EventData.EventTag = FGameplayTag::RequestGameplayTag(FName("Event.Weapons.Equip"));
-	EventData.EventMagnitude = Value.Get<float>() - 1;
-	
-	GetAbilitySystemComponent()->HandleGameplayEvent(EventData.EventTag, &EventData);
 }
 
 void APlayerCharacterBase::Reload(const FInputActionValue& InputActionValue)

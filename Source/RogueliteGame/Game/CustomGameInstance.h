@@ -1,13 +1,12 @@
-﻿// Fill out your copyright notice in the Description page of Project Settings.
-
+﻿
 #pragma once
 
 #include "CoreMinimal.h"
 #include "Engine/GameInstance.h"
 #include "CustomGameInstance.generated.h"
+class UBaseWeaponDataAsset;
 class APlayerCharacterBase;
 
-/** wads */
 UCLASS()
 class ROGUELITEGAME_API UCustomGameInstance : public UGameInstance
 {
@@ -15,11 +14,19 @@ class ROGUELITEGAME_API UCustomGameInstance : public UGameInstance
 	UCustomGameInstance();
 
 public:
-	UPROPERTY()
+	
+	
+	
+	UPROPERTY(VisibleAnywhere,BlueprintReadOnly)
 	APlayerCharacterBase* MainPlayer;
 
 	static inline UCustomGameInstance* CustomGameInstance;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	TArray<UBaseWeaponDataAsset*> WeaponDataAssetsToAdd;
 	
+	UPROPERTY(VisibleAnywhere,BlueprintReadOnly)
+	TMap<int, UBaseWeaponDataAsset*> WeaponsDataBase;
 	
 	UFUNCTION(BlueprintCallable)
 	static UCustomGameInstance* GetCustomGameInstance();
@@ -29,6 +36,11 @@ public:
 
 	UFUNCTION()
 	void SetMainPlayer(APlayerCharacterBase* TargetCharacter);
-};
+	
+	virtual void Init() override;
 
- 
+private:
+	
+	UFUNCTION()
+	void SetUpDataBaseAssets();
+};

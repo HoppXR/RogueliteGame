@@ -10,14 +10,11 @@ UObjectPool::UObjectPool()
 	PrimaryComponentTick.bCanEverTick = true;
 }
 
-
-// Called when the game starts
 void UObjectPool::BeginPlay()
 {
 	Super::BeginPlay();
 	InitPool();
 }
-
 
 void UObjectPool::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
 {

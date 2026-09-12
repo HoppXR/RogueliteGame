@@ -7,7 +7,7 @@
 #include "UILink.generated.h"
 
 
-
+//This class is to link UI to the player, all UI connected to the player should be found here 
 UCLASS(Blueprintable)
 class ROGUELITEGAME_API UUILink : public UActorComponent
 {
@@ -18,9 +18,7 @@ public:
 
 	UPROPERTY(Blueprintable, VisibleAnywhere,BlueprintReadWrite)
 	ULevelUpUI* LevelUpUI;
-	
-	
-	
+
 protected:
 	virtual void BeginPlay() override;
 

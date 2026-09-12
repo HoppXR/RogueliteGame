@@ -1,5 +1,4 @@
-﻿// Fill out your copyright notice in the Description page of Project Settings.
-
+﻿
 
 #include "WeaponManager.h"
 
@@ -20,11 +19,10 @@ UWeaponManager::UWeaponManager()
 }
 
 
-// Called when the game starts
 void UWeaponManager::BeginPlay()
 {
 	Super::BeginPlay();
-	GetWorld()->GetTimerManager().SetTimerForNextTick(this, &UWeaponManager::Delay);
+	GetWorld()->GetTimerManager().SetTimer(DelayTimerHandle, this, &UWeaponManager::Delay, 5.0f, false, 0.0f);
 }
 
 
@@ -48,17 +46,39 @@ void UWeaponManager::EquipSelectedWeapon(ABaseWeaponComp* SelectedWeapon)
 	}
 }
 
-void UWeaponManager::EquipWeapon(int SelectedWeapon)
+void UWeaponManager::CheckSlotForWeapon(ABaseWeaponComp* SlotToCheck)
 {
-	//	GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Cyan,FString::Printf(TEXT("Weapons Equipped: %d"), CurrentEquippedWeapons.Num()));
-	//	GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Cyan, Weapon->GetDebugName(Weapon));
-	if (ABaseWeaponComp* Weapon = CurrentEquippedWeapons[SelectedWeapon])
+	if (SlotToCheck == nullptr)
 	{
-		EquipSelectedWeapon(Weapon);
+		UnequipWeapon();
 	}
 	else
 	{
-		UnequipWeapon();
+		EquipSelectedWeapon(SlotToCheck);
+	}
+}
+
+void UWeaponManager::EquipWeaponFromInv(int SelectedWeapon)
+{
+	// GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Cyan,
+	//                                 FString::Printf(TEXT("Weapons Equipped: %d"), CurrentEquippedWeapons.Num()));
+
+	switch (SelectedWeapon)
+	{
+	case 0:
+		CheckSlotForWeapon(PrimarySlot);
+		break;
+
+	case 1:
+		CheckSlotForWeapon(SecondarySlot);
+		break;
+
+	case 2:
+		CheckSlotForWeapon(MeleeSlot);
+		break;
+
+	default:
+		GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Cyan, "Error out of bounds, selected weapon");
 	}
 }
 
@@ -67,36 +87,70 @@ void UWeaponManager::AddWeapon(TSubclassOf<ABaseWeaponComp> WeaponToAdd)
 	if (!WeaponToAdd)
 	{
 		UE_LOG(LogTemp, Warning, TEXT("Invaild Weapon to add"));
+		return;
 	}
 
 	FActorSpawnParameters SpawnParams;
 	SpawnParams.Owner = CurOwner;
+	bool bIsRanged = false;
 
-	TempWeapon = GetWorld()->SpawnActor<ABaseWeaponComp>(WeaponToAdd, FVector::ZeroVector, FRotator::ZeroRotator,
-	                                                     SpawnParams);
-	
+
+	ABaseWeaponComp* TempWeapon = GetWorld()->SpawnActor<ABaseWeaponComp>(
+		WeaponToAdd, FVector::ZeroVector, FRotator::ZeroRotator,
+		SpawnParams);
+
 	if (TempWeapon)
 	{
-		CheckWeaponType(TempWeapon);
-	}
-	else
-	{
-		UE_LOG(LogTemp, Warning, TEXT("Invaild Temp Weapon"));
+		bIsRanged = CheckWeaponType(TempWeapon);
 	}
 
-	TempWeapon->WeaponTempMesh->SetVisibility(false, true);
+	;
+
+
+
+	TempWeapon->CurWeaponTempMesh->SetVisibility(false, true);
 
 	FAttachmentTransformRules Rules(EAttachmentRule::SnapToTarget, EAttachmentRule::SnapToTarget,
 	                                EAttachmentRule::SnapToTarget, true);
-	TempWeapon->AttachToComponent(CurOwner->GetMesh(), Rules, TempWeapon->WeaponSocket);
+	EWeaponType TempType = {};
 
-	CurrentEquippedWeapons.AddUnique(TempWeapon);
+	if (bIsRanged)
+	{
+		ARangedWeaponComp* TempRangedComp = Cast<ARangedWeaponComp>(TempWeapon);
+		TempWeapon->AttachToComponent(CurOwner->GetMesh(), Rules, TempRangedComp->CurWeaponSocket);
+		TempType = TempRangedComp->CurWeaponType;
+	}
+
+
+	GEngine->AddOnScreenDebugMessage(-1, 100.0f, FColor::Cyan, TempWeapon->GetName());
+
+	GEngine->AddOnScreenDebugMessage(-1, 100.0f, FColor::Cyan,FString::Printf(TEXT("Weapon Type %hhd"), TempWeapon->CurWeaponType));
+	
+	
+	/** Note: if more weapons are added, a replacement system to swap a new item with the old must be added 
+	 *  This is only possible here 
+	 */
+	switch (TempType)
+	{
+	case EWeaponType::Primary:
+		PrimarySlot = TempWeapon;
+		break;
+	case EWeaponType::Secondary:
+		SecondarySlot = TempWeapon;
+		break;
+	case EWeaponType::Melee:
+		MeleeSlot = TempWeapon;
+		break;
+	default:
+		GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Cyan,
+		                                 "Weapon Type is null on this weapon, check the data asset");
+	}
 }
 
 void UWeaponManager::SetCurWeaponData(ABaseWeaponComp* Weapon)
 {
 	CurWeapon = Weapon;
-	CurWeaponMesh = CurWeapon->WeaponTempMesh;
+	CurWeaponMesh = CurWeapon->CurWeaponTempMesh;
 	if (CurWeapon)
 	{
 		CurOwner->LevelUpHandler->LinkCurWeapon.Broadcast(CurWeapon);
@@ -135,21 +189,22 @@ void UWeaponManager::Delay()
 	}
 }
 
-void UWeaponManager::CheckWeaponType(ABaseWeaponComp* SelectedWeapon)
+bool UWeaponManager::CheckWeaponType(ABaseWeaponComp* SelectedWeapon)
 {
-	if (SelectedWeapon)
+	if (!SelectedWeapon)
 	{
 		GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Cyan, "SelectedWeapon inval");
-		return;
+		return false;
 	}
 	if (SelectedWeapon->Implements<URangedWeapon>())
 	{
-		CurRangedWeaponData = Cast<ARangedWeaponComp>(SelectedWeapon)->WeaponData;
-
+		CurRangedWeaponData = Cast<ARangedWeaponComp>(SelectedWeapon)->RangedWeaponData;
 		if (CurWeapon)
 		{
 			CurWeaponMesh->SetVisibility(true, true);
 			CurGrantedAbilities = CurOwner->GrantAbilites(CurRangedWeaponData->AbilitiesToGrant);
 		}
+		return true;
 	}
+	return false;
 }

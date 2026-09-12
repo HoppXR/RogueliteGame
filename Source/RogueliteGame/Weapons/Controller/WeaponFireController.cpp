@@ -9,7 +9,6 @@ UWeaponFireController::UWeaponFireController()
 }
 
 
-// Called when the game starts
 void UWeaponFireController::BeginPlay()
 {
 	Super::BeginPlay();

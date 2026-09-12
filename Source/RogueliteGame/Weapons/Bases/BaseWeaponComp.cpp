@@ -1,5 +1,4 @@
-﻿// Fill out your copyright notice in the Description page of Project Settings.
-
+﻿
 
 #include "BaseWeaponComp.h"
 
@@ -10,8 +9,8 @@
 ABaseWeaponComp::ABaseWeaponComp()
 {
 	PrimaryActorTick.bCanEverTick = false;
-	WeaponTempMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("TempWeaponMesh"));
-	WeaponMesh = CreateDefaultSubobject<USkeletalMeshComponent>(TEXT("WeaponMesh"));
+	CurWeaponTempMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("TempWeaponMesh"));
+	CurWeaponMesh = CreateDefaultSubobject<USkeletalMeshComponent>(TEXT("WeaponMesh"));
 }
 
 void ABaseWeaponComp::BeginPlay()
@@ -19,21 +18,22 @@ void ABaseWeaponComp::BeginPlay()
 	Super::BeginPlay();
 
 	FOnExpGained.AddUniqueDynamic(this, &ABaseWeaponComp::OnExpGained);
+	SetUpData();
 	SetExpForCurrentLevel();
 
 	if (APlayerCharacterBase* MainPlayer = UCustomGameInstance::GetMainPlayer())
 	{
-		WeaponOwner = MainPlayer;
+		CurWeaponOwner = MainPlayer;
 	}
 
-	if (WeaponOwner)
+	if (CurWeaponOwner)
 	{
 		TArray<UWeaponController*> Controllers;
 		GetComponents(Controllers);
-		for (APlayerCharacterBase* PlayerBase = Cast<APlayerCharacterBase>(WeaponOwner); UWeaponController* Controller :
+		for (APlayerCharacterBase* PlayerBase = Cast<APlayerCharacterBase>(CurWeaponOwner); UWeaponController* Controller :
 		     Controllers)
 		{
-			Controller->SetUpController(PlayerBase, WeaponMesh);
+			Controller->SetUpController(PlayerBase, CurWeaponMesh);
 		}
 	}
 	else
@@ -59,7 +59,14 @@ bool ABaseWeaponComp::HasLeveled()
 
 void ABaseWeaponComp::SetExpForCurrentLevel()
 {
-	ExpForNextLevel = LevelUpCurve.Eval(WeaponLevel, "");
+	ExpForNextLevel = CurLevelUpCurve.Eval(WeaponLevel, "");
+}
+
+void ABaseWeaponComp::SetUpData()
+{
+	CurWeaponType = WeaponData -> WeaponType;
+	CurDamage = WeaponData ->Damage;
+	CurAttackRate = WeaponData -> AttackSpeed;
 }
 
 void ABaseWeaponComp::OnExpGained(int ExpGained)

@@ -1,5 +1,4 @@
-﻿// Fill out your copyright notice in the Description page of Project Settings.
-
+﻿
 #pragma once
 
 #include "CoreMinimal.h"
@@ -20,7 +19,13 @@ public:
 	UInputAction* Move;
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
-	UInputAction* Attack;
+	UInputAction* Look;
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	UInputAction* Dash;
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	UInputAction* Interact;
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	UInputAction* EquipWeapon;
@@ -29,11 +34,6 @@ public:
 	UInputAction* Reload;
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
-	UInputAction* Dash;
+	UInputAction* Attack;
 	
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
-	UInputAction* Look;
-	
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
-	UInputAction* Interact;
 };
