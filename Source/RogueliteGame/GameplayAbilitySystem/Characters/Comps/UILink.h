@@ -4,6 +4,7 @@
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
 #include "RogueliteGame/UI/LevelUpUI.h"
+#include "RogueliteGame/UI/PlayerHudUI.h"
 #include "UILink.generated.h"
 
 
@@ -19,6 +20,9 @@ public:
 	UPROPERTY(Blueprintable, VisibleAnywhere,BlueprintReadWrite)
 	ULevelUpUI* LevelUpUI;
 
+	UPROPERTY(Blueprintable, VisibleAnywhere,BlueprintReadWrite)
+	UPlayerHudUI* PlayerHudUi;
+	
 protected:
 	virtual void BeginPlay() override;
 
