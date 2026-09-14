@@ -18,7 +18,7 @@ public:
 	UProjectileMovementComponent* ProjectileMovement;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="Bullet")
-	float BulletSpeed;
+	float ProjectileSpeed;
 	
 	
 protected:
@@ -26,5 +26,4 @@ protected:
 
 public:
 	virtual void Tick(float DeltaTime) override;
-	virtual void SetInUse(bool bInUse) override;
 };

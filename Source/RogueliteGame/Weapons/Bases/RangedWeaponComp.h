@@ -3,9 +3,11 @@
 #include "RogueliteGame/Interfaces/RangedWeapon.h"
 #include "CoreMinimal.h"
 #include "BaseWeaponComp.h"
+#include "RogueliteGame/Game/PooledActor.h"
 #include "RangedWeaponComp.generated.h"
 
 
+class ABullet;
 class URangedWeaponDataAsset;
 class UWeaponFireController;
 class UWeaponReloadController;
@@ -46,6 +48,9 @@ public:
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	int CurMagSize;
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	TSubclassOf<APooledActor> CurNormalBullet;
 
 protected:
 	virtual void BeginPlay() override;
@@ -60,5 +65,8 @@ public:
 	
 	UFUNCTION()
 	virtual void Reload_Implementation() override;
+	
+	UFUNCTION()
+	void SpendAmmo();
 
 };

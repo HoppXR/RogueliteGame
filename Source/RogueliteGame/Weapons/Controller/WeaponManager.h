@@ -49,15 +49,11 @@ public:
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
 	APlayerCharacterBase* CurOwner;
 	
-	UPROPERTY(BlueprintReadOnly, BlueprintReadOnly)
-	TSubclassOf<AActor> ObjectPoolManager = AObjectPoolManager :: StaticClass();
-	
 	UPROPERTY()
 	FTimerHandle DelayTimerHandle;
 	
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
 	ABaseWeaponComp* CurWeapon;
-	
 	
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
 	TMap<ABaseWeaponComp*, UStaticMesh*> WeaponMeshMap;

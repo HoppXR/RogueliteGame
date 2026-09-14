@@ -23,10 +23,10 @@ public:
 	static inline UCustomGameInstance* CustomGameInstance;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
-	TArray<UBaseWeaponDataAsset*> WeaponDataAssetsToAdd;
+	int FlatDamageModifer;
 	
-	UPROPERTY(VisibleAnywhere,BlueprintReadOnly)
-	TMap<int, UBaseWeaponDataAsset*> WeaponsDataBase;
+	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly)
+	int MultiplicativeDamageModifer;
 	
 	UFUNCTION(BlueprintCallable)
 	static UCustomGameInstance* GetCustomGameInstance();
@@ -37,10 +37,7 @@ public:
 	UFUNCTION()
 	void SetMainPlayer(APlayerCharacterBase* TargetCharacter);
 	
-	virtual void Init() override;
 
 private:
 	
-	UFUNCTION()
-	void SetUpDataBaseAssets();
 };

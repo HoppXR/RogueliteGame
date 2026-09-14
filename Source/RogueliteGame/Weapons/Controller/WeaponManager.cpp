@@ -36,13 +36,12 @@ void UWeaponManager::EquipSelectedWeapon(ABaseWeaponComp* SelectedWeapon)
 	if (SelectedWeapon == CurWeapon)
 	{
 		UnequipWeapon();
-		//CurOwner->GetCharacterMovement()->bOrientRotationToMovement = true;
 	}
 	else
 	{
 		UnequipWeapon();
 		SetCurWeaponData(SelectedWeapon);
-		//CurOwner->GetCharacterMovement() ->bOrientRotationToMovement = false;
+
 	}
 }
 
@@ -182,7 +181,7 @@ void UWeaponManager::Delay()
 		AddWeapon(PistolClass);
 
 		if (AObjectPoolManager* FoundObjectPoolManager = Cast<AObjectPoolManager>(
-			UGameplayStatics::GetActorOfClass(this, ObjectPoolManager)))
+			UGameplayStatics::GetActorOfClass(this, AObjectPoolManager :: StaticClass())))
 		{
 			BulletPool = FoundObjectPoolManager;
 		}

@@ -29,7 +29,7 @@ class ROGUELITEGAME_API APlayerCharacterBase : public ACharacter, public IAbilit
 
 public:
 	APlayerCharacterBase();
-	
+
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
 	
 	virtual void Tick(float DeltaTime) override;
@@ -81,12 +81,17 @@ protected:
 	void Equip(const FInputActionValue& Value);
 	
 	UFUNCTION()
-	void Reload(const FInputActionValue& InputActionValue);
+	void Reload();
 	
 	UFUNCTION()
-	void Interact(const FInputActionValue& InputActionValue);
+	void Interact();
+
+	UFUNCTION()
+	void Move(const FInputActionValue& InputActionValue);
 	
-	
+	void Dash();
+
+
 	
 /** TODO: Remove these functions and properties */
 public:	

@@ -13,6 +13,12 @@ class ROGUELITEGAME_API UWeaponFireController : public UWeaponController
 
 public:
 	UWeaponFireController();
+	
+	UPROPERTY()
+	bool FireCD;
+	
+	UPROPERTY()
+	FTimerHandle FireCDHandle;
 
 
 protected:
@@ -23,4 +29,6 @@ public:
 	
 	virtual void SetUpController(APlayerCharacterBase* Owner, USkeletalMeshComponent* OwnerSkeletalMesh) override;
 	virtual void TriggerComponent() override;
+	
+	void EndCD();
 };

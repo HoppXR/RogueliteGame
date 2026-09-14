@@ -32,4 +32,7 @@ public:
 	//Socket to get location of end of name (cur default is MuzzleSocket)
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon Base")
 	FName MuzzleSocket;
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	TSubclassOf<APooledActor> NormalBullet;
 };

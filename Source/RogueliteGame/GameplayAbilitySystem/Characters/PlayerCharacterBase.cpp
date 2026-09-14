@@ -11,8 +11,8 @@ APlayerCharacterBase::APlayerCharacterBase()
 	GetCapsuleComponent()->InitCapsuleSize(35.0f, 90.0f);
 	
 	
-	GetCharacterMovement()->bUseControllerDesiredRotation = true;
-	GetCharacterMovement()->RotationRate = FRotator(0.0f, 0.0f, 1000.0f);
+//	GetCharacterMovement()->bUseControllerDesiredRotation = true;
+//	GetCharacterMovement()->RotationRate = FRotator(0.0f, 0.0f, 1000.0f);
 	
 	GetCharacterMovement()->MaxWalkSpeed = 500.0f;
 	GetCharacterMovement()->MinAnalogWalkSpeed = 20.0f;
@@ -67,11 +67,11 @@ void APlayerCharacterBase::Tick(float DeltaTime)
 		FVector CursorPos = ReturnCursorPosition();
 		WeaponsManager->LookAtDir = UKismetMathLibrary::FindLookAtRotation(CharacterPos,CursorPos);
 		
-		GetMesh()->SetRelativeRotation(WeaponsManager->LookAtDir - FRotator(0, 90, 0));
+	  SetActorRotation(WeaponsManager->LookAtDir);
 		
 		// debug
-	//	float Yaw = WeaponsManager->LookAtDir.Yaw;
-	//	GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Black, FString::Printf(TEXT("Yaw: %f"), Yaw));
+		float Yaw = WeaponsManager->LookAtDir.Yaw;
+		GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Black, FString::Printf(TEXT("Yaw: %f"), Yaw));
 	}
 }
 
@@ -190,6 +190,8 @@ void APlayerCharacterBase::SetupPlayerInputComponent(UInputComponent* PlayerInpu
 	EnhancedInputComponent->BindAction(InputActions->EquipWeapon, ETriggerEvent::Triggered, this, &APlayerCharacterBase::Equip);
 	EnhancedInputComponent->BindAction(InputActions->Reload, ETriggerEvent::Triggered, this, &APlayerCharacterBase::Reload);
 	EnhancedInputComponent->BindAction(InputActions->Interact, ETriggerEvent::Triggered, this, &APlayerCharacterBase::Interact);
+	EnhancedInputComponent->BindAction(InputActions->Move, ETriggerEvent::Triggered, this, &APlayerCharacterBase::Move);
+	EnhancedInputComponent->BindAction(InputActions->Dash, ETriggerEvent::Started, this, &APlayerCharacterBase::Dash);
 	
 	PlayerController->SetShowMouseCursor(true);
 }
@@ -234,7 +236,7 @@ void APlayerCharacterBase::Attack(const FInputActionValue& Value)
 	}
 }
 
-void APlayerCharacterBase::Reload(const FInputActionValue& InputActionValue)
+void APlayerCharacterBase::Reload()
 {
 	if (ABaseWeaponComp* CurWeapon = WeaponsManager->CurWeapon)
 	{
@@ -249,10 +251,37 @@ void APlayerCharacterBase::Reload(const FInputActionValue& InputActionValue)
 	}
 }
 
-void APlayerCharacterBase::Interact(const FInputActionValue& InputActionValue)
+void APlayerCharacterBase::Interact()
 {
 	if (AInteractableBase* Closest = InteractionComponent->ClosestInteractable)
 	{
 		Closest->Interact_Implementation (this);
 	}
+}
+
+void APlayerCharacterBase::Move(const FInputActionValue& Value)
+{
+	const FVector2D MovementValue = Value.Get<FVector2D>();
+
+	if (Controller)
+	{
+		// gets the camera orientation
+		const FRotator Rotation = Controller->GetControlRotation();
+		const FRotator YawRotation(0, Rotation.Yaw, 0);
+
+		// sets movement direction based on camera rotation
+		const FVector DirectionX = FRotationMatrix(YawRotation).GetUnitAxis(EAxis::Y);
+		const FVector DirectionY = FRotationMatrix(YawRotation).GetUnitAxis(EAxis::X);
+
+		// applies the result
+		AddMovementInput(DirectionX, MovementValue.X);
+		AddMovementInput(DirectionY, MovementValue.Y);
+	}
+}
+
+void APlayerCharacterBase::Dash()
+{
+	FGameplayEventData EventData;
+	EventData.EventTag = FGameplayTag::RequestGameplayTag(FName("GameAbility.Player.Dash"));
+	AbilitySystemComponent->HandleGameplayEvent(EventData.EventTag, &EventData);
 }

@@ -32,6 +32,7 @@ void ARangedWeaponComp::SetUpData()
 	CurReserveAmmo = RangedWeaponData -> ReserveAmmo;
 	CurReloadTime = RangedWeaponData -> ReloadTime;
 	CurShotsPerClick = RangedWeaponData -> ShotsPerClick;
+	CurNormalBullet = RangedWeaponData ->NormalBullet;
 	
 }
 
@@ -43,5 +44,10 @@ void ARangedWeaponComp::Fire_Implementation()
 void ARangedWeaponComp::Reload_Implementation()
 {
 	ReloadController->TriggerComponent();
+}
+
+void ARangedWeaponComp::SpendAmmo()
+{
+	 CurAmmo --; 
 }
 
