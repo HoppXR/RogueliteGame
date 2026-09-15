@@ -2,7 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "EnemyBase.h"
-#include "RogueliteGame/Enemy/Damage/EnemyProjectileBase.h"
+#include "RogueliteGame/Enemy/Damage/Projectiles/EnemyProjectileBase.h"
 #include "EnemyRanged.generated.h"
 
 UCLASS()

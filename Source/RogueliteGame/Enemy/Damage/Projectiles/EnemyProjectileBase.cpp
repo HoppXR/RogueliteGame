@@ -6,6 +6,7 @@ AEnemyProjectileBase::AEnemyProjectileBase()
 	
 	ProjectileMovement = CreateDefaultSubobject<UProjectileMovementComponent>(FName("ProjectileMovement"));
 	BoxCollider = CreateDefaultSubobject<UBoxComponent>(FName("BoxCollider"));
+	BoxCollider->SetCollisionProfileName(FName("OverlapAllDynamic"));
 	
 	StaticMesh = CreateDefaultSubobject<UStaticMeshComponent>(FName("StaticMesh"));
 	StaticMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);

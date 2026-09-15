@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "Components/ShapeComponent.h"
 #include "EnemyHitZoneBase.generated.h"
 
 UCLASS()
@@ -11,6 +12,8 @@ class ROGUELITEGAME_API AEnemyHitZoneBase : public AActor
 	
 public:	
 	AEnemyHitZoneBase();
+	
+	virtual void OnConstruction(const FTransform& Transform) override;
 
 protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
@@ -22,4 +25,9 @@ protected:
 	
 	UFUNCTION(BlueprintCallable)
 	virtual void ApplyDamage();
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float DamageDelayTime = 1.f;
+	
+	FTimerHandle DamageTimerHandle;
 };

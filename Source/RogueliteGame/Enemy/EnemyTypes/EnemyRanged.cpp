@@ -16,7 +16,6 @@ void AEnemyRanged::DefaultAttack()
 	{
 		FVector SpawnLocation = GetActorLocation();
 		FRotator SpawnRotation = GetActorRotation();
-		
 		FActorSpawnParameters SpawnParams;
 		
 		AEnemyProjectileBase* SpawnedProjectile = World->SpawnActor<AEnemyProjectileBase>(

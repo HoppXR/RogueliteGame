@@ -1,5 +1,7 @@
 #include "EnemyBase.h"
 
+#include "GameFramework/CharacterMovementComponent.h"
+
 AEnemyBase::AEnemyBase()
 {
 	PrimaryActorTick.bCanEverTick = false;
@@ -20,23 +22,33 @@ APatrolRoute* AEnemyBase::GetPatrolRoute_Implementation()
 
 float AEnemyBase::SetMovementSpeed_Implementation(EMovementSpeed SpeedValue)
 {
+	float TargetSpeed = 0.f;
+	
 	switch (SpeedValue)
 	{
 		case EMovementSpeed::Idle:
-			return 0;
-		
+			TargetSpeed = 0;
+			break;
 		case EMovementSpeed::Walking:
-			return WalkingSpeed;
-		
+			TargetSpeed = WalkingSpeed;
+			break;
 		case EMovementSpeed::Jogging:
-			return JoggingSpeed;
-		
+			TargetSpeed = JoggingSpeed;
+			break;
 		case EMovementSpeed::Sprinting:
-			return SprintingSpeed;
-		
+			TargetSpeed = SprintingSpeed;
+			break;
 		default:
-			return 0;
+			TargetSpeed = 0.f;
+			break;
 	}
+	
+	if (UCharacterMovementComponent* MoveComponent = GetCharacterMovement())
+	{
+		MoveComponent->MaxWalkSpeed = TargetSpeed;
+	}
+	
+	return TargetSpeed;
 }
 
 void AEnemyBase::GetIdealRange_Implementation(float& OutAttackRadius, float& OutDefendRadius) const
