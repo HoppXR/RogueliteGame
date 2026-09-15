@@ -49,5 +49,6 @@ void ARangedWeaponComp::Reload_Implementation()
 void ARangedWeaponComp::SpendAmmo()
 {
 	 CurAmmo --; 
+	Owner->GetComponentByClass<UUILink>()->UpdateAmmo.Broadcast(CurAmmo, CurReserveAmmo);
 }
 

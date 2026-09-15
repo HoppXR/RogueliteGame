@@ -28,6 +28,9 @@ public:
 	UPROPERTY(EditDefaultsOnly, Category = "Weapons")
 	TSubclassOf<ABaseWeaponComp> PistolClass;
 	
+	UPROPERTY(EditDefaultsOnly, Category = "Weapons")
+	TSubclassOf<ABaseWeaponComp> ShotgunClass;
+	
 	UPROPERTY(BlueprintReadOnly,VisibleAnywhere)
 	AObjectPoolManager* BulletPool;
 	

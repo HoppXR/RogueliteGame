@@ -22,7 +22,7 @@ class ROGUELITEGAME_API ARangedWeaponComp : public ABaseWeaponComp , public IRan
 public:
 	ARangedWeaponComp();
 	
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon Base")
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Ranged Weapon")
 	FName MuzzleSocket;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "WeaponController")

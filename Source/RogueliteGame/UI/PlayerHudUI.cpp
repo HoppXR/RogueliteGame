@@ -2,3 +2,11 @@
 
 
 #include "PlayerHudUI.h"
+
+	
+void UPlayerHudUI::NativeConstruct()
+{
+	Super::NativeConstruct();
+	WeaponDetailPanel -> SetVisibility(ESlateVisibility::Collapsed);
+	
+}

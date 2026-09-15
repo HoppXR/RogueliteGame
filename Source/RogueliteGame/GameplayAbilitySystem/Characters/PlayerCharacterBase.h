@@ -38,6 +38,9 @@ public:
 	
 	virtual void NotifyActorEndOverlap(AActor* OtherActor) override;
 	
+	//This is temp
+	FVector LastValidPos; 
+	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Enchanced Input System")
 	UInputMappingContext* InputMappingContext;
 	

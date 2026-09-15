@@ -36,6 +36,8 @@ void UWeaponManager::EquipSelectedWeapon(ABaseWeaponComp* SelectedWeapon)
 	if (SelectedWeapon == CurWeapon)
 	{
 		UnequipWeapon();
+		CurOwner->UILink->PlayerHudUi -> WeaponDetailPanel -> SetVisibility(ESlateVisibility::Collapsed);
+
 	}
 	else
 	{
@@ -50,6 +52,7 @@ void UWeaponManager::CheckSlotForWeapon(ABaseWeaponComp* SlotToCheck)
 	if (SlotToCheck == nullptr)
 	{
 		UnequipWeapon();
+		CurOwner->UILink->PlayerHudUi -> WeaponDetailPanel -> SetVisibility(ESlateVisibility::Collapsed);
 	}
 	else
 	{
@@ -61,7 +64,7 @@ void UWeaponManager::EquipWeaponFromInv(int SelectedWeapon)
 {
 	// GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Cyan,
 	//                                 FString::Printf(TEXT("Weapons Equipped: %d"), CurrentEquippedWeapons.Num()));
-
+	
 	switch (SelectedWeapon)
 	{
 	case 0:
@@ -79,6 +82,8 @@ void UWeaponManager::EquipWeaponFromInv(int SelectedWeapon)
 	default:
 		GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Cyan, "Error out of bounds, selected weapon");
 	}
+	
+	
 }
 
 void UWeaponManager::AddWeapon(TSubclassOf<ABaseWeaponComp> WeaponToAdd)
@@ -107,7 +112,6 @@ void UWeaponManager::AddWeapon(TSubclassOf<ABaseWeaponComp> WeaponToAdd)
 
 
 
-	TempWeapon->CurWeaponTempMesh->SetVisibility(false, true);
 
 	FAttachmentTransformRules Rules(EAttachmentRule::SnapToTarget, EAttachmentRule::SnapToTarget,
 	                                EAttachmentRule::SnapToTarget, true);
@@ -116,7 +120,8 @@ void UWeaponManager::AddWeapon(TSubclassOf<ABaseWeaponComp> WeaponToAdd)
 	if (bIsRanged)
 	{
 		ARangedWeaponComp* TempRangedComp = Cast<ARangedWeaponComp>(TempWeapon);
-		TempWeapon->AttachToComponent(CurOwner->GetMesh(), Rules, TempRangedComp->CurWeaponSocket);
+		auto Debug = TempWeapon->AttachToComponent(CurOwner->GetMesh(), Rules, TempRangedComp->CurWeaponSocket);
+		GEngine->AddOnScreenDebugMessage(-1, 1000.0f, FColor::Cyan,FString::Printf(TEXT("Socketed %hhd"), Debug));
 		TempType = TempRangedComp->CurWeaponType;
 	}
 
@@ -144,6 +149,8 @@ void UWeaponManager::AddWeapon(TSubclassOf<ABaseWeaponComp> WeaponToAdd)
 		GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Cyan,
 		                                 "Weapon Type is null on this weapon, check the data asset");
 	}
+	TempWeapon->CurWeaponTempMesh->SetVisibility(false, true);
+
 }
 
 void UWeaponManager::SetCurWeaponData(ABaseWeaponComp* Weapon)
@@ -153,12 +160,19 @@ void UWeaponManager::SetCurWeaponData(ABaseWeaponComp* Weapon)
 	if (CurWeapon)
 	{
 		CurOwner->LevelUpHandler->LinkCurWeapon.Broadcast(CurWeapon);
-
+	
+		CurOwner->UILink->PlayerHudUi-> WeaponDetailPanel -> SetVisibility(ESlateVisibility::Visible);
+	
+		if (CurWeapon->Implements<URangedWeapon>())
+		{
+			ARangedWeaponComp* CurRangedWeapon = Cast<ARangedWeaponComp>(CurWeapon);
+			CurOwner->UILink->UpdateAmmoUI(CurRangedWeapon->CurAmmo,CurRangedWeapon->CurReserveAmmo );
+		}
 		CheckWeaponType(CurWeapon);
 	}
 	else
 	{
-		GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Cyan, "CurWeaponMesh inval");
+		GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Cyan, "CurWeapon inval");
 	}
 }
 
@@ -178,7 +192,8 @@ void UWeaponManager::Delay()
 	if (UCustomGameInstance* CustomGameInstance = UCustomGameInstance::GetCustomGameInstance())
 	{
 		CurOwner = CustomGameInstance->MainPlayer;
-		AddWeapon(PistolClass);
+	//	AddWeapon(PistolClass);
+		AddWeapon(ShotgunClass);
 
 		if (AObjectPoolManager* FoundObjectPoolManager = Cast<AObjectPoolManager>(
 			UGameplayStatics::GetActorOfClass(this, AObjectPoolManager :: StaticClass())))

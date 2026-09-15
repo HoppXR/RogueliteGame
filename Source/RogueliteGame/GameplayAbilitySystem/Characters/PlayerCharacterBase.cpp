@@ -71,7 +71,7 @@ void APlayerCharacterBase::Tick(float DeltaTime)
 		
 		// debug
 		float Yaw = WeaponsManager->LookAtDir.Yaw;
-		GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Black, FString::Printf(TEXT("Yaw: %f"), Yaw));
+//		GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Black, FString::Printf(TEXT("Yaw: %f"), Yaw));
 	}
 }
 
@@ -202,12 +202,13 @@ FVector APlayerCharacterBase::ReturnCursorPosition()
 	bool HasHit = PlayerController->GetHitResultUnderCursorByChannel(UEngineTypes::ConvertToTraceType(ECC_Visibility), true ,Result);
 	if (HasHit)
 	{
-		FVector CursorPos = FVector(Result.Location.X, Result.Location.Y, 0);
 //		GEngine->AddOnScreenDebugMessage(-1, 1.0f ,FColor::Cyan, FString::Printf(TEXT("X: %f  Y: %f"), CursorPos.X, CursorPos.Y));
+		FVector CursorPos = FVector(Result.Location.X, Result.Location.Y, 0);
+		LastValidPos = CursorPos;
 		return CursorPos;
 	}
 	// GEngine -> AddOnScreenDebugMessage(-1, 1,FColor::Cyan,"No Hits");
-	return FVector::ZeroVector;
+	return LastValidPos;
 }
 
 void APlayerCharacterBase::Equip(const FInputActionValue& Value)

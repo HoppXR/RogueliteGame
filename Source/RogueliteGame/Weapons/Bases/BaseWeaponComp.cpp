@@ -11,6 +11,7 @@ ABaseWeaponComp::ABaseWeaponComp()
 	PrimaryActorTick.bCanEverTick = false;
 	CurWeaponTempMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("TempWeaponMesh"));
 	CurWeaponMesh = CreateDefaultSubobject<USkeletalMeshComponent>(TEXT("WeaponMesh"));
+	SetRootComponent(CurWeaponTempMesh);
 }
 
 void ABaseWeaponComp::BeginPlay()

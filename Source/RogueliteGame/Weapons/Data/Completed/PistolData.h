@@ -25,7 +25,7 @@ class ROGUELITEGAME_API UPistolData : public URangedWeaponDataAsset
 		
 		ReserveAmmo = 51; 
 		
-		ReloadTime = 1.0f;
+		ReloadTime = 1.5f;
 		
 		ShotsPerClick = 1; 
 		
