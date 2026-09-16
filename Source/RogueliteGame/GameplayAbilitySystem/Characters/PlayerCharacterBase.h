@@ -22,6 +22,8 @@ class UInputMappingContext;
 class UInputAction;
 class UInputDataConfig;
 
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FUpdateAmmoDelegate,int,NewCurAmmo,int,NewReserveAmmo);
+
 UCLASS()
 class ROGUELITEGAME_API APlayerCharacterBase : public ACharacter, public IAbilitySystemInterface
 {
@@ -37,6 +39,9 @@ public:
 	virtual void NotifyActorBeginOverlap(AActor* OtherActor) override;
 	
 	virtual void NotifyActorEndOverlap(AActor* OtherActor) override;
+	
+	UPROPERTY(BlueprintAssignable, Category = "Events", BlueprintCallable)
+	FUpdateAmmoDelegate UpdateAmmo;
 	
 	//This is temp
 	FVector LastValidPos; 

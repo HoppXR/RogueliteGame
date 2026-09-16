@@ -192,7 +192,7 @@ void UWeaponManager::Delay()
 	if (UCustomGameInstance* CustomGameInstance = UCustomGameInstance::GetCustomGameInstance())
 	{
 		CurOwner = CustomGameInstance->MainPlayer;
-	//	AddWeapon(PistolClass);
+		AddWeapon(PistolClass);
 		AddWeapon(ShotgunClass);
 
 		if (AObjectPoolManager* FoundObjectPoolManager = Cast<AObjectPoolManager>(

@@ -26,5 +26,7 @@ public:
 	
 	
 	virtual void NativeConstruct() override;
+	
+	void UpdateAmmoCounterText(int NewCurAmmo, int NewReserveAmmo);
 
 };

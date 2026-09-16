@@ -1,33 +1,25 @@
-﻿
-
-#include "UILink.h"
-
-
+﻿#include "UILink.h"
+#include "RogueliteGame/Game/CustomGameInstance.h"
 
 UUILink::UUILink()
 {
-	PrimaryComponentTick.bCanEverTick = true;
+	PrimaryComponentTick.bCanEverTick = false;
 }
 
 void UUILink::BeginPlay()
 {
 	Super::BeginPlay();
 	
-}
-
-void UUILink::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
-{
-	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
+	Player = UCustomGameInstance::GetMainPlayer();
+	
+	Player->UpdateAmmo.AddUniqueDynamic(this, &UUILink::UpdateAmmoUI);
+	
+	// create widget classes in here and bind delegates
 }
 
 void UUILink::UpdateAmmoUI(int NewCurAmmo, int NewReserveAmmo)
 {
-	if (!PlayerHudUi -> AmmoCounterText)
-	{
-		GEngine->AddOnScreenDebugMessage(-1,1.0f, FColor::Green,"AmmoCounterText Null");
-		return;
-	}
-	PlayerHudUi -> AmmoCounterText->SetText(FText::Format(NSLOCTEXT("Game", "AmmoCount", "{0} / {1}"),NewCurAmmo, NewReserveAmmo));
+	PlayerHudUi->UpdateAmmoCounterText(NewCurAmmo, NewReserveAmmo);
 }
 
 
