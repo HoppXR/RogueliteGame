@@ -22,6 +22,11 @@ void UUILink::UpdateAmmoUI(int NewCurAmmo, int NewReserveAmmo)
 	PlayerHudUi->UpdateAmmoCounterText(NewCurAmmo, NewReserveAmmo);
 }
 
+void UUILink::HideAmmoUI(bool bHide)
+{
+	PlayerHudUi -> HideAmmoUI(bHide);
+}
+
 
 
 

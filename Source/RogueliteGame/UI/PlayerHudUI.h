@@ -27,6 +27,10 @@ public:
 	
 	virtual void NativeConstruct() override;
 	
+	UFUNCTION()
+	void HideAmmoUI(bool bHide);
+	
+	UFUNCTION(BlueprintCallable)
 	void UpdateAmmoCounterText(int NewCurAmmo, int NewReserveAmmo);
 
 };

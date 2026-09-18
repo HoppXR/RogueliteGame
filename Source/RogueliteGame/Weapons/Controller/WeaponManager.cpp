@@ -36,7 +36,7 @@ void UWeaponManager::EquipSelectedWeapon(ABaseWeaponComp* SelectedWeapon)
 	if (SelectedWeapon == CurWeapon)
 	{
 		UnequipWeapon();
-		CurOwner->UILink->PlayerHudUi -> WeaponDetailPanel -> SetVisibility(ESlateVisibility::Collapsed);
+		CurOwner->UILink-> HideAmmoUI(true);
 
 	}
 	else
@@ -52,7 +52,7 @@ void UWeaponManager::CheckSlotForWeapon(ABaseWeaponComp* SlotToCheck)
 	if (SlotToCheck == nullptr)
 	{
 		UnequipWeapon();
-		CurOwner->UILink->PlayerHudUi -> WeaponDetailPanel -> SetVisibility(ESlateVisibility::Collapsed);
+		CurOwner->UILink-> HideAmmoUI(true);
 	}
 	else
 	{
@@ -97,22 +97,14 @@ void UWeaponManager::AddWeapon(TSubclassOf<ABaseWeaponComp> WeaponToAdd)
 	FActorSpawnParameters SpawnParams;
 	SpawnParams.Owner = CurOwner;
 	bool bIsRanged = false;
-
-
-	ABaseWeaponComp* TempWeapon = GetWorld()->SpawnActor<ABaseWeaponComp>(
-		WeaponToAdd, FVector::ZeroVector, FRotator::ZeroRotator,
-		SpawnParams);
+	
+	ABaseWeaponComp* TempWeapon = GetWorld()->SpawnActor<ABaseWeaponComp>(WeaponToAdd, FVector::ZeroVector, FRotator::ZeroRotator,SpawnParams);
 
 	if (TempWeapon)
 	{
 		bIsRanged = CheckWeaponType(TempWeapon);
 	}
-
-	;
-
-
-
-
+	
 	FAttachmentTransformRules Rules(EAttachmentRule::SnapToTarget, EAttachmentRule::SnapToTarget,
 	                                EAttachmentRule::SnapToTarget, true);
 	EWeaponType TempType = {};
@@ -120,7 +112,7 @@ void UWeaponManager::AddWeapon(TSubclassOf<ABaseWeaponComp> WeaponToAdd)
 	if (bIsRanged)
 	{
 		ARangedWeaponComp* TempRangedComp = Cast<ARangedWeaponComp>(TempWeapon);
-		auto Debug = TempWeapon->AttachToComponent(CurOwner->GetMesh(), Rules, TempRangedComp->CurWeaponSocket);
+		auto Debug = TempWeapon->AttachToComponent(CurOwner->GetMesh(), FAttachmentTransformRules::SnapToTargetIncludingScale, TempRangedComp->CurWeaponSocket);
 		GEngine->AddOnScreenDebugMessage(-1, 1000.0f, FColor::Cyan,FString::Printf(TEXT("Socketed %hhd"), Debug));
 		TempType = TempRangedComp->CurWeaponType;
 	}
@@ -161,7 +153,7 @@ void UWeaponManager::SetCurWeaponData(ABaseWeaponComp* Weapon)
 	{
 		CurOwner->LevelUpHandler->LinkCurWeapon.Broadcast(CurWeapon);
 	
-		CurOwner->UILink->PlayerHudUi-> WeaponDetailPanel -> SetVisibility(ESlateVisibility::Visible);
+		CurOwner->UILink-> HideAmmoUI(false);
 	
 		if (CurWeapon->Implements<URangedWeapon>())
 		{

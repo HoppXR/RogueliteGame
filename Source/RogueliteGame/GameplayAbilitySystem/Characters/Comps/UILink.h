@@ -31,5 +31,8 @@ protected:
 
 public:
 	UFUNCTION(BlueprintCallable)
-	void UpdateAmmoUI(int NewCurAmmo, int NewMaxAmmo);
+	void UpdateAmmoUI(int NewCurAmmo, int NewReserveAmmo);
+	
+	UFUNCTION(BlueprintCallable)
+	void HideAmmoUI(bool bHide);
 };

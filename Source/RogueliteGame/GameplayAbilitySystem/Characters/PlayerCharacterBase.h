@@ -14,13 +14,16 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "RogueliteGame/GameplayAbilitySystem/AttributeSet/CharacterBaseAttribute.h"
 #include "RogueliteGame/Weapons/Controller/WeaponManager.h"
+
 #include "PlayerCharacterBase.generated.h"
+
 
 class FCharacterBaseAttribute;
 struct FInputActionValue;
 class UInputMappingContext;
 class UInputAction;
 class UInputDataConfig;
+class UUILink;
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FUpdateAmmoDelegate,int,NewCurAmmo,int,NewReserveAmmo);
 

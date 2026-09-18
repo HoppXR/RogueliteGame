@@ -29,7 +29,7 @@ class ROGUELITEGAME_API UShotgunData : public URangedWeaponDataAsset
 		
 		ShotsPerClick = 5; 
 		
-		WeaponSocket = "SpineSocket";
+		WeaponSocket = "ShotgunSocket";
 		
 		MuzzleSocket = "MuzzleSocket";
 		

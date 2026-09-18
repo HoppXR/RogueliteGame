@@ -27,7 +27,7 @@ void ABullet::SetInUse(bool bInUse)
 		//	GEngine -> AddOnScreenDebugMessage(-1, 1.0f ,FColor::Blue, FString::Printf(TEXT("ProjSpeed: %f"), BulletSpeed));
 
 		//	GEngine -> AddOnScreenDebugMessage(-1, 1.0f , FColor::Blue, "SetVelo");
-		ProjectileMovement->Velocity = this->GetActorForwardVector() * ProjectileSpeed + FVector(FMath::RandRange(-0.1f,-0.1f),FMath::RandRange(-0.1f,-0.1f), 0);
+		ProjectileMovement->Velocity = this->GetActorForwardVector() * ProjectileSpeed;
 	}
 	else
 	{

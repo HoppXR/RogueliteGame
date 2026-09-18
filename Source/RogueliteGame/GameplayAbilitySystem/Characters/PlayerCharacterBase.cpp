@@ -9,11 +9,6 @@ APlayerCharacterBase::APlayerCharacterBase()
 	PrimaryActorTick.bCanEverTick = true;
 	
 	GetCapsuleComponent()->InitCapsuleSize(35.0f, 90.0f);
-	
-	
-//	GetCharacterMovement()->bUseControllerDesiredRotation = true;
-//	GetCharacterMovement()->RotationRate = FRotator(0.0f, 0.0f, 1000.0f);
-	
 	GetCharacterMovement()->MaxWalkSpeed = 500.0f;
 	GetCharacterMovement()->MinAnalogWalkSpeed = 20.0f;
 	GetCharacterMovement()->BrakingDecelerationWalking = 2000.0f;

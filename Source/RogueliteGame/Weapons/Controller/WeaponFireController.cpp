@@ -45,12 +45,11 @@ void UWeaponFireController::TriggerComponent()
 	
 	UObjectPool* Pool = WeaponManager->BulletPool->FindObjectPool(CurRangedWeapon->CurNormalBullet);
 	FVector BulletSpawnLocation = CurRangedWeapon->CurWeaponTempMesh->GetSocketLocation(CurRangedWeapon->MuzzleSocket);
+	
 	FRotator BulletDir =  UKismetMathLibrary::FindLookAtRotation(FVector(BulletSpawnLocation.X,BulletSpawnLocation.Y,0), OwnerPlayer->ReturnCursorPosition());
 	
 	FTransform SpawnTransform;
-
 	SpawnTransform.SetLocation(FVector(BulletSpawnLocation)); 
-	SpawnTransform.SetRotation(FRotator(BulletDir).Quaternion());
 	SpawnTransform.SetScale3D(FVector(1.0f, 1.0f, 1.0f));
 	
 	if (CurRangedWeapon->CurAmmo > 0)
@@ -59,6 +58,7 @@ void UWeaponFireController::TriggerComponent()
 		
 		for (int i = 0; i < CurRangedWeapon->CurShotsPerClick ; ++i)
 		{
+			SpawnTransform.SetRotation(FRotator(BulletDir += FRotator(FMath::FRandRange(-4.0f,4.0f),FMath::FRandRange(-0.5f,1.0f),0.0f)).Quaternion());
 			Pool->SpawnFromPool(SpawnTransform);
 		}
 			GetWorld()->GetTimerManager().SetTimer(FireCDHandle, this, &UWeaponFireController::EndCD,
