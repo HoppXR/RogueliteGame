@@ -11,24 +11,6 @@ AEnemyRanged::AEnemyRanged()
 
 void AEnemyRanged::DefaultAttack()
 {
-	UWorld* World = GetWorld();
-	if (World && ProjectileClass)
-	{
-		FVector SpawnLocation = GetActorLocation();
-		FRotator SpawnRotation = GetActorRotation();
-		FActorSpawnParameters SpawnParams;
-		
-		AEnemyProjectileBase* SpawnedProjectile = World->SpawnActor<AEnemyProjectileBase>(
-			ProjectileClass,
-			SpawnLocation, 
-			SpawnRotation, 
-			SpawnParams
-		);
-		
-		if (SpawnedProjectile)
-		{
-			GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Yellow, TEXT("Ranged Enemy Attack"));
-			OnAttackEnd.Broadcast();
-		}
-	}
+	GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Yellow, TEXT("Ranged Enemy Attack"));
+	OnAttackEnd.Broadcast();
 }

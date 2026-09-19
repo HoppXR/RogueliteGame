@@ -2,7 +2,6 @@
 
 #include "CoreMinimal.h"
 #include "EnemyBase.h"
-#include "RogueliteGame/Enemy/Damage/Projectiles/EnemyProjectileBase.h"
 #include "EnemyRanged.generated.h"
 
 UCLASS()
@@ -14,8 +13,4 @@ public:
 	AEnemyRanged();
 	
 	virtual void DefaultAttack() override;
-	
-protected:
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	TSubclassOf<AEnemyProjectileBase> ProjectileClass;
 };
