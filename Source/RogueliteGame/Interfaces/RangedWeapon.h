@@ -5,6 +5,8 @@
 #include "UObject/Interface.h"
 #include "RangedWeapon.generated.h"
 
+class URangedWeaponDataAsset;
+
 UINTERFACE()
 class URangedWeapon : public UInterface
 {
@@ -21,8 +23,13 @@ class ROGUELITEGAME_API IRangedWeapon
 public:
 
 	UFUNCTION(BlueprintCallable, BlueprintNativeEvent, Category = "Weapon")
-	void Fire()  ;
+	void Fire();
 	
 	UFUNCTION(BlueprintCallable, BlueprintNativeEvent, Category = "Weapon")
-	void Reload()  ;
+	void Reload();
+	
+	UFUNCTION(BlueprintCallable, BlueprintNativeEvent, Category = "Weapon")
+	URangedWeaponDataAsset* GetWeaponData();
+	
+	
 };

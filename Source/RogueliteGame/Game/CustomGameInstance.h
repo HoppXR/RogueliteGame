@@ -25,6 +25,9 @@ public:
 	
 	UFUNCTION(BlueprintCallable)
 	static UCustomGameInstance* GetCustomGameInstance();
+	
+	UFUNCTION(BlueprintCallable)
+	static AObjectPoolManager* GetPoolManager();
 
 	UFUNCTION(BlueprintCallable)
 	static APlayerCharacterBase* GetMainPlayer();

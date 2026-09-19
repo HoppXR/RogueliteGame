@@ -68,5 +68,8 @@ public:
 	virtual void Reload_Implementation() override;
 	
 	UFUNCTION()
+	virtual URangedWeaponDataAsset* GetWeaponData_Implementation() override;
+	
+	UFUNCTION()
 	void SpendAmmo();
 };

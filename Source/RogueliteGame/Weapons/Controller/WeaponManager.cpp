@@ -169,12 +169,8 @@ void UWeaponManager::Delay()
 		CurOwner = CustomGameInstance->MainPlayer;
 		AddWeapon(PistolClass);
 		AddWeapon(ShotgunClass);
-
-		if (AObjectPoolManager* FoundObjectPoolManager = Cast<AObjectPoolManager>(
-			UGameplayStatics::GetActorOfClass(this, AObjectPoolManager :: StaticClass())))
-		{
-			BulletPool = FoundObjectPoolManager;
-		}
+		BulletPool = UCustomGameInstance::GetPoolManager();
+	
 	}
 }
 

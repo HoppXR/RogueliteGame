@@ -1,15 +1,19 @@
 ﻿#include "WeaponFireController.h"
+
 #include "Kismet/KismetMathLibrary.h"
+
 
 UWeaponFireController::UWeaponFireController()
 {
 	PrimaryComponentTick.bCanEverTick = true;
 }
 
+
 void UWeaponFireController::BeginPlay()
 {
 	Super::BeginPlay();
 }
+
 
 void UWeaponFireController::TickComponent(float DeltaTime, ELevelTick TickType,
                                           FActorComponentTickFunction* ThisTickFunction)
@@ -45,6 +49,7 @@ void UWeaponFireController::TriggerComponent()
 	ARangedWeaponComp* CurRangedWeapon = Cast<ARangedWeaponComp>(WeaponManager->CurWeapon);
 	
 	UObjectPool* Pool = WeaponManager->BulletPool->FindObjectPool(CurRangedWeapon->CurNormalBullet);
+	
 	FVector BulletSpawnLocation = CurRangedWeapon->WeaponTempMesh->GetSocketLocation(CurRangedWeapon->MuzzleSocket);
 	
 	FRotator BulletDir =  UKismetMathLibrary::FindLookAtRotation(FVector(BulletSpawnLocation.X,BulletSpawnLocation.Y,0), OwnerPlayer->ReturnCursorPosition());
@@ -59,7 +64,6 @@ void UWeaponFireController::TriggerComponent()
 		
 		for (int i = 0; i < CurRangedWeapon->CurShotsPerClick ; ++i)
 		{
-			// += FRotator(FMath::FRandRange(-4.0f,4.0f),FMath::FRandRange(-0.5f,1.0f),0.0f)
 			
 			SetBulletSpread(CurRangedWeapon, BulletDir);
 			SpawnTransform.SetRotation(FRotator(BulletDir ).Quaternion());
