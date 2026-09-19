@@ -1,13 +1,8 @@
 ﻿
 
 #include "WeaponManager.h"
-
-#include <numbers>
-
-#include "GameFramework/CharacterMovementComponent.h"
 #include "RogueliteGame/Game/CustomGameInstance.h"
 #include "RogueliteGame/Weapons/Bases/RangedWeaponComp.h"
-#include "RogueliteGame/Weapons/Completed/Pistol.h"
 #include "Kismet/GameplayStatics.h"
 #include "RogueliteGame/Game/ObjectPoolManager.h"
 #include "RogueliteGame/GameplayAbilitySystem/Characters/PlayerCharacterBase.h"

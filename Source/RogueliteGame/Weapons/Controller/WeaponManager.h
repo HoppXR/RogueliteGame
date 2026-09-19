@@ -1,15 +1,16 @@
-﻿// Fill out your copyright notice in the Description page of Project Settings.
-
+﻿
 #pragma once
 
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
+
 #include "RogueliteGame/Weapons/Bases/BaseWeaponComp.h"
-#include "RogueliteGame/Weapons/Bases/RangedWeaponComp.h"
+
 #include "RogueliteGame/Weapons/Data/Base/MeleeWeaponDataAsset.h"
 #include "RogueliteGame/Weapons/Data/Base/RangedWeaponDataAsset.h"
-#include "Kismet/GameplayStatics.h"
+
 #include "RogueliteGame/Game/ObjectPoolManager.h"
+
 #include "WeaponManager.generated.h"
 
 
