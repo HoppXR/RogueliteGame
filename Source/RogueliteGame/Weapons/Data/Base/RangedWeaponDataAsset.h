@@ -1,0 +1,61 @@
+﻿
+#pragma once
+
+#include "CoreMinimal.h"
+#include "BaseWeaponDataAsset.h"
+#include "RangedWeaponDataAsset.generated.h"
+/**
+ * 
+ */
+
+class APooledActor;
+
+USTRUCT(BlueprintType)
+struct FMinMaxValues
+{
+	GENERATED_BODY()
+	
+	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly)
+	float Min;
+	
+	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly)
+	float Max;
+};
+
+
+UCLASS()
+class ROGUELITEGAME_API URangedWeaponDataAsset : public UBaseWeaponDataAsset
+{
+	GENERATED_BODY()
+	
+public:
+	
+	
+	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly, Category = "Ranged Weapon Data")
+	int MagSize;
+	
+	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly, Category = "Ranged Weapon Data")
+	int ReserveAmmo;
+	
+	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly, Category = "Ranged Weapon Data")
+	float ReloadTime;
+	
+	//Amount of shots fired per click 
+	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly, Category = "Ranged Weapon Data")
+	int ShotsPerClick;
+	
+	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly, Category = "Ranged Weapon Data", meta=(UIMax = 10.0f , UIMin = -10.0f))
+	FMinMaxValues XSpreadValues;
+
+	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly, Category = "Ranged Weapon Data", meta=(UIMax = 10.0f , UIMin = -10.0f))
+	FMinMaxValues YSpreadValues;
+	
+	//Socket to get location of end of name (cur default is MuzzleSocket)
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ranged Weapon Data")
+	FName MuzzleSocket;
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ranged Weapon Data")
+	TSubclassOf<APooledActor> NormalBullet;
+	
+	
+};
