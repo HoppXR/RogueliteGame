@@ -141,14 +141,14 @@ void UWeaponManager::AddWeapon(TSubclassOf<ABaseWeaponComp> WeaponToAdd)
 		GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Cyan,
 		                                 "Weapon Type is null on this weapon, check the data asset");
 	}
-	TempWeapon->CurWeaponTempMesh->SetVisibility(false, true);
+	TempWeapon->WeaponTempMesh->SetVisibility(false, true);
 
 }
 
 void UWeaponManager::SetCurWeaponData(ABaseWeaponComp* Weapon)
 {
 	CurWeapon = Weapon;
-	CurWeaponMesh = CurWeapon->CurWeaponTempMesh;
+	CurWeaponMesh = CurWeapon->WeaponTempMesh;
 	if (CurWeapon)
 	{
 		CurOwner->LevelUpHandler->LinkCurWeapon.Broadcast(CurWeapon);

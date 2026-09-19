@@ -49,7 +49,7 @@ void UWeaponFireController::TriggerComponent()
 	ARangedWeaponComp* CurRangedWeapon = Cast<ARangedWeaponComp>(WeaponManager->CurWeapon);
 	
 	UObjectPool* Pool = WeaponManager->BulletPool->FindObjectPool(CurRangedWeapon->CurNormalBullet);
-	FVector BulletSpawnLocation = CurRangedWeapon->CurWeaponTempMesh->GetSocketLocation(CurRangedWeapon->MuzzleSocket);
+	FVector BulletSpawnLocation = CurRangedWeapon->WeaponTempMesh->GetSocketLocation(CurRangedWeapon->MuzzleSocket);
 	
 	FRotator BulletDir =  UKismetMathLibrary::FindLookAtRotation(FVector(BulletSpawnLocation.X,BulletSpawnLocation.Y,0), OwnerPlayer->ReturnCursorPosition());
 	

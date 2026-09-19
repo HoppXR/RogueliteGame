@@ -1,5 +1,4 @@
-﻿
-#pragma once
+﻿#pragma once
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
@@ -12,16 +11,19 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnLevelGained);
 UENUM(BlueprintType) 
 enum class EWeaponType : uint8
 {
-	Primary UMETA(DisplayName = "Primary"),
-	Secondary UMETA(DisplayName = "Secondary"),
-	Melee UMETA(DisplayName = "Melee"),
+	Primary,
+	Secondary,
+	Melee
 };
-UCLASS(meta = (PrioritizeCategories = "WeaponBase"))
+
+UCLASS()
 class ROGUELITEGAME_API ABaseWeaponComp : public AActor
 {
-	
 	GENERATED_BODY()
-
+	
+protected:
+	virtual void BeginPlay() override;
+	
 public:
 	ABaseWeaponComp();
 	
@@ -51,12 +53,6 @@ public:
 	float CurAttackRate;
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
-	UStaticMeshComponent* CurWeaponTempMesh;
-	
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
-	USkeletalMeshComponent* CurWeaponMesh;
-	
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
 	FName CurWeaponSocket;
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
@@ -73,14 +69,6 @@ public:
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Weapon Base")
 	FCurveTableRowHandle CurLevelUpCurve;
-	
-protected:
-	
-	virtual void BeginPlay() override;
-	
-public:
-
-	virtual void Tick(float DeltaTime) override;
 	
 	UFUNCTION()
 	void OnExpGained(int ExpGained);
