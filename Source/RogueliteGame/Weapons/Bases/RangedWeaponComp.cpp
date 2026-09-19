@@ -27,13 +27,14 @@ void ARangedWeaponComp::SetUpData()
 {
 	Super::SetUpData();
 	RangedWeaponData = Cast<URangedWeaponDataAsset>(WeaponData);
-	CurAmmo = RangedWeaponData -> MagSize;
+	CurAmmo = RangedWeaponData->MagSize;
 	CurMagSize = CurAmmo;
-	CurReserveAmmo = RangedWeaponData -> ReserveAmmo;
-	CurReloadTime = RangedWeaponData -> ReloadTime;
-	CurShotsPerClick = RangedWeaponData -> ShotsPerClick;
-	CurNormalBullet = RangedWeaponData ->NormalBullet;
-	
+	CurReserveAmmo = RangedWeaponData->ReserveAmmo;
+	CurReloadTime = RangedWeaponData->ReloadTime;
+	CurShotsPerClick = RangedWeaponData->ShotsPerClick;
+	CurNormalBullet = RangedWeaponData->NormalBullet;
+	CurXSpreadValues = RangedWeaponData->XSpreadValues;
+	CurYSpreadValues = RangedWeaponData->YSpreadValues;
 }
 
 void ARangedWeaponComp::Fire_Implementation()

@@ -26,6 +26,11 @@ void UWeaponFireController::SetUpController(APlayerCharacterBase* Owner, USkelet
 	Super::SetUpController(Owner, OwnerSkeletalMesh);
 }
 
+void UWeaponFireController::SetBulletSpread(ARangedWeaponComp* CurRangedWeapon, FRotator& BulletDir)
+{
+	BulletDir += FRotator(FMath::FRandRange(CurRangedWeapon->CurXSpreadValues.Min,CurRangedWeapon->CurXSpreadValues.Max),FMath::FRandRange(CurRangedWeapon->CurYSpreadValues.Min,CurRangedWeapon->CurYSpreadValues.Max),0.0f);
+}
+
 void UWeaponFireController::TriggerComponent()
 {
 	// FGameplayEventData Data;
@@ -58,7 +63,10 @@ void UWeaponFireController::TriggerComponent()
 		
 		for (int i = 0; i < CurRangedWeapon->CurShotsPerClick ; ++i)
 		{
-			SpawnTransform.SetRotation(FRotator(BulletDir += FRotator(FMath::FRandRange(-4.0f,4.0f),FMath::FRandRange(-0.5f,1.0f),0.0f)).Quaternion());
+			// += FRotator(FMath::FRandRange(-4.0f,4.0f),FMath::FRandRange(-0.5f,1.0f),0.0f)
+			
+			SetBulletSpread(CurRangedWeapon, BulletDir);
+			SpawnTransform.SetRotation(FRotator(BulletDir ).Quaternion());
 			Pool->SpawnFromPool(SpawnTransform);
 		}
 			GetWorld()->GetTimerManager().SetTimer(FireCDHandle, this, &UWeaponFireController::EndCD,

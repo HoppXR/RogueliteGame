@@ -4,6 +4,7 @@
 #include "CoreMinimal.h"
 #include "BaseWeaponComp.h"
 #include "RogueliteGame/Game/PooledActor.h"
+#include "RogueliteGame/Weapons/Data/Base/RangedWeaponDataAsset.h"
 #include "RangedWeaponComp.generated.h"
 
 
@@ -39,6 +40,12 @@ public:
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	int CurShotsPerClick;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	FMinMaxValues CurXSpreadValues;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	FMinMaxValues CurYSpreadValues;
 	
 	UPROPERTY(BlueprintReadWrite)
 	int CurAmmo;

@@ -28,6 +28,7 @@ public:
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType,FActorComponentTickFunction* ThisTickFunction) override;
 	
 	virtual void SetUpController(APlayerCharacterBase* Owner, USkeletalMeshComponent* OwnerSkeletalMesh) override;
+	void SetBulletSpread(ARangedWeaponComp* CurRangedWeapon, FRotator& BulletDir);
 	virtual void TriggerComponent() override;
 	
 	void EndCD();
