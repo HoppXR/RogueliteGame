@@ -1,5 +1,5 @@
-﻿
-#pragma once
+﻿#pragma once
+
 #include "RogueliteGame/Interfaces/RangedWeapon.h"
 #include "CoreMinimal.h"
 #include "BaseWeaponComp.h"
@@ -7,18 +7,16 @@
 #include "RogueliteGame/Weapons/Data/Base/RangedWeaponDataAsset.h"
 #include "RangedWeaponComp.generated.h"
 
-
-class ABullet;
-class URangedWeaponDataAsset;
 class UWeaponFireController;
 class UWeaponReloadController;
-class UWeaponController;
-class UCustomGameInstance;
 
 UCLASS()
 class ROGUELITEGAME_API ARangedWeaponComp : public ABaseWeaponComp , public IRangedWeapon
 {
 	GENERATED_BODY()
+	
+protected:
+	virtual void BeginPlay() override;
 	
 public:
 	ARangedWeaponComp();
@@ -59,10 +57,6 @@ public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	TSubclassOf<APooledActor> CurNormalBullet;
 
-protected:
-	virtual void BeginPlay() override;
-
-public:
 	virtual void Tick(float DeltaTime) override;
 	
 	virtual void SetUpData() override;
@@ -75,5 +69,4 @@ public:
 	
 	UFUNCTION()
 	void SpendAmmo();
-
 };

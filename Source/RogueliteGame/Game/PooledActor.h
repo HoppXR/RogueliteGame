@@ -1,5 +1,4 @@
-﻿
-#pragma once
+﻿#pragma once
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
@@ -10,6 +9,9 @@ class ROGUELITEGAME_API APooledActor : public AActor
 {
 	GENERATED_BODY()
 
+protected:
+	virtual void BeginPlay() override;
+	
 public:
 	APooledActor();
 	
@@ -21,11 +23,7 @@ public:
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	FTimerHandle LifeSpanTimer;
-
-protected:
-	virtual void BeginPlay() override;
-
-public:
+	
 	virtual void Tick(float DeltaTime) override;
 	
 	virtual void SetInUse(bool InUse);

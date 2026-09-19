@@ -1,19 +1,15 @@
 ﻿#include "WeaponReloadController.h"
-
 #include "WeaponManager.h"
-
 
 UWeaponReloadController::UWeaponReloadController()
 {
 	PrimaryComponentTick.bCanEverTick = true;
 }
 
-
 void UWeaponReloadController::BeginPlay()
 {
 	Super::BeginPlay();
 }
-
 
 void UWeaponReloadController::TickComponent(float DeltaTime, ELevelTick TickType,FActorComponentTickFunction* ThisTickFunction)
 {

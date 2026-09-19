@@ -1,11 +1,9 @@
-﻿
-#pragma once
+﻿#pragma once
 
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
 #include "RogueliteGame/GameplayAbilitySystem/Characters/PlayerCharacterBase.h"
 #include "WeaponController.generated.h"
-
 
 UCLASS(BlueprintType, Blueprintable)
 class ROGUELITEGAME_API UWeaponController : public UActorComponent
@@ -19,8 +17,7 @@ public:
 	APlayerCharacterBase* OwnerPlayer;
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category= "Weapon Controller")
-	USkeletalMeshComponent* OSkeletalMesh;
-
+	USkeletalMeshComponent* SkeletalMesh;
 	
 	virtual void BeginPlay() override;
 	
@@ -30,5 +27,5 @@ public:
 	virtual void SetUpController(APlayerCharacterBase* OwnerBase, USkeletalMeshComponent* OwnerSkeletalMesh);
 
 	UFUNCTION(BlueprintCallable)
-	virtual void TriggerComponent () PURE_VIRTUAL(TriggerController,);
+	virtual void TriggerComponent();
 };

@@ -1,25 +1,20 @@
-﻿
-
-#include "WeaponManager.h"
+﻿#include "WeaponManager.h"
 #include "RogueliteGame/Game/CustomGameInstance.h"
 #include "RogueliteGame/Weapons/Bases/RangedWeaponComp.h"
 #include "Kismet/GameplayStatics.h"
 #include "RogueliteGame/Game/ObjectPoolManager.h"
 #include "RogueliteGame/GameplayAbilitySystem/Characters/PlayerCharacterBase.h"
 
-
 UWeaponManager::UWeaponManager()
 {
 	PrimaryComponentTick.bCanEverTick = true;
 }
-
 
 void UWeaponManager::BeginPlay()
 {
 	Super::BeginPlay();
 	GetWorld()->GetTimerManager().SetTimer(DelayTimerHandle, this, &UWeaponManager::Delay, 5.0f, false, 0.0f);
 }
-
 
 void UWeaponManager::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
 {
@@ -32,13 +27,11 @@ void UWeaponManager::EquipSelectedWeapon(ABaseWeaponComp* SelectedWeapon)
 	{
 		UnequipWeapon();
 		CurOwner->UILink-> HideAmmoUI(true);
-
 	}
 	else
 	{
 		UnequipWeapon();
 		SetCurWeaponData(SelectedWeapon);
-
 	}
 }
 
@@ -77,8 +70,6 @@ void UWeaponManager::EquipWeaponFromInv(int SelectedWeapon)
 	default:
 		GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Cyan, "Error out of bounds, selected weapon");
 	}
-	
-	
 }
 
 void UWeaponManager::AddWeapon(TSubclassOf<ABaseWeaponComp> WeaponToAdd)
@@ -112,11 +103,9 @@ void UWeaponManager::AddWeapon(TSubclassOf<ABaseWeaponComp> WeaponToAdd)
 		TempType = TempRangedComp->CurWeaponType;
 	}
 
-
 	GEngine->AddOnScreenDebugMessage(-1, 100.0f, FColor::Cyan, TempWeapon->GetName());
 
 	GEngine->AddOnScreenDebugMessage(-1, 100.0f, FColor::Cyan,FString::Printf(TEXT("Weapon Type %hhd"), TempWeapon->CurWeaponType));
-	
 	
 	/** Note: if more weapons are added, a replacement system to swap a new item with the old must be added 
 	 *  This is only possible here 
@@ -137,7 +126,6 @@ void UWeaponManager::AddWeapon(TSubclassOf<ABaseWeaponComp> WeaponToAdd)
 		                                 "Weapon Type is null on this weapon, check the data asset");
 	}
 	TempWeapon->WeaponTempMesh->SetVisibility(false, true);
-
 }
 
 void UWeaponManager::SetCurWeaponData(ABaseWeaponComp* Weapon)

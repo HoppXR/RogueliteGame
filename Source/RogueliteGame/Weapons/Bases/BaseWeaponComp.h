@@ -34,13 +34,13 @@ public:
 	FOnLevelGained FOnLevelGained;
 	
 	//Temp Static Mesh,Set in Editor (TO DO : SWITCH TO SKELETAL WHEN CREATED)
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon Data")
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon Data")
 	UStaticMeshComponent* WeaponTempMesh;
 	
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon Data")
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon Data")
 	USkeletalMeshComponent* WeaponMesh;
 	
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon Base")
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon Base")
 	UBaseWeaponDataAsset* WeaponData;
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")

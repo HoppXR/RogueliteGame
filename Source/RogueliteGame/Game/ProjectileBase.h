@@ -1,0 +1,36 @@
+﻿#pragma once
+
+#include "CoreMinimal.h"
+#include "PooledActor.h"
+#include "GameFramework/ProjectileMovementComponent.h"
+#include "Components/BoxComponent.h"
+#include "ProjectileBase.generated.h"
+
+UCLASS()
+class ROGUELITEGAME_API AProjectileBase : public APooledActor
+{
+	GENERATED_BODY()
+
+public:
+	AProjectileBase();
+	
+	virtual void OnConstruction(const FTransform& Transform) override;
+	
+	virtual void Tick(float DeltaTime) override;
+	
+protected:
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	UProjectileMovementComponent* ProjectileMovement;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	UBoxComponent* BoxCollider;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	UStaticMeshComponent* StaticMesh;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float ProjectileSpeed = 600.f;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float GravityScale = 0.f;
+};

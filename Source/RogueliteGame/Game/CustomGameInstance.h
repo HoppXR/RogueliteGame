@@ -1,11 +1,9 @@
-﻿
-#pragma once
+﻿#pragma once
 
 #include "CoreMinimal.h"
 #include "Engine/GameInstance.h"
+#include "RogueliteGame/GameplayAbilitySystem/Characters/PlayerCharacterBase.h"
 #include "CustomGameInstance.generated.h"
-class UBaseWeaponDataAsset;
-class APlayerCharacterBase;
 
 UCLASS()
 class ROGUELITEGAME_API UCustomGameInstance : public UGameInstance
@@ -14,19 +12,16 @@ class ROGUELITEGAME_API UCustomGameInstance : public UGameInstance
 	UCustomGameInstance();
 
 public:
-	
-	
-	
 	UPROPERTY(VisibleAnywhere,BlueprintReadOnly)
 	APlayerCharacterBase* MainPlayer;
 
 	static inline UCustomGameInstance* CustomGameInstance;
 
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
-	int FlatDamageModifer;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float FlatDamageModifer;
 	
-	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly)
-	int MultiplicativeDamageModifer;
+	UPROPERTY(EditAnywhere,BlueprintReadWrite)
+	float MultiplicativeDamageModifer;
 	
 	UFUNCTION(BlueprintCallable)
 	static UCustomGameInstance* GetCustomGameInstance();
@@ -36,8 +31,4 @@ public:
 
 	UFUNCTION()
 	void SetMainPlayer(APlayerCharacterBase* TargetCharacter);
-	
-
-private:
-	
 };

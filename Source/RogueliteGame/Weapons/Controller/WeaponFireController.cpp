@@ -1,19 +1,15 @@
 ﻿#include "WeaponFireController.h"
-
 #include "Kismet/KismetMathLibrary.h"
-
 
 UWeaponFireController::UWeaponFireController()
 {
 	PrimaryComponentTick.bCanEverTick = true;
 }
 
-
 void UWeaponFireController::BeginPlay()
 {
 	Super::BeginPlay();
 }
-
 
 void UWeaponFireController::TickComponent(float DeltaTime, ELevelTick TickType,
                                           FActorComponentTickFunction* ThisTickFunction)

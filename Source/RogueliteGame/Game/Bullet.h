@@ -3,12 +3,12 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "Projectile.h"
+#include "ProjectileBase.h"
 #include "Components/BoxComponent.h"
 #include "Bullet.generated.h"
 
 UCLASS()
-class ROGUELITEGAME_API ABullet : public AProjectile
+class ROGUELITEGAME_API ABullet : public AProjectileBase
 {
 	GENERATED_BODY()
 

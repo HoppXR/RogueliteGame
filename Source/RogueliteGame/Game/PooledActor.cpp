@@ -29,7 +29,6 @@ void APooledActor::SetInUse(bool bInUse)
 	{
 		GetWorldTimerManager().SetTimer(LifeSpanTimer, this , &APooledActor::ReturnToPool,LifeSpan);
 	}
-	
 }
 
 void APooledActor::ReturnToPool()

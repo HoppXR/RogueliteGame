@@ -1,5 +1,4 @@
-﻿
-#pragma once
+﻿#pragma once
 
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
@@ -13,9 +12,7 @@
 
 #include "WeaponManager.generated.h"
 
-
 struct FGameplayAbilitySpecHandle;
-class AObjectPoolManager;
 class APlayerCharacterBase;
 
 UCLASS(BlueprintType, Blueprintable)
@@ -36,17 +33,19 @@ public:
 	AObjectPoolManager* BulletPool;
 	
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
-	ABaseWeaponComp* PrimarySlot ;
+	ABaseWeaponComp* PrimarySlot;
 	
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
-	ABaseWeaponComp* SecondarySlot ;
+	ABaseWeaponComp* SecondarySlot;
 	
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
 	ABaseWeaponComp* MeleeSlot; 
 	
+	// move data to weapon
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
 	URangedWeaponDataAsset* CurRangedWeaponData;
 
+	// move data to weapon
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
 	UMeleeWeaponDataAsset* CurMeleeWeaponData;
 	
@@ -100,5 +99,4 @@ public:
 	//Note that the optional bool output dictates if the current weapon is ranged 
 	UFUNCTION(BlueprintCallable, Category = "Weapons")
 	bool CheckWeaponType(ABaseWeaponComp* SelectedWeapon);
-	
 };

@@ -1,8 +1,4 @@
-﻿
-
-#include "CustomGameInstance.h"
-
-#include "RogueliteGame/Weapons/Data/Base/BaseWeaponDataAsset.h"
+﻿#include "CustomGameInstance.h"
 
 UCustomGameInstance::UCustomGameInstance() 
 {
@@ -16,16 +12,10 @@ UCustomGameInstance* UCustomGameInstance::GetCustomGameInstance()
 
 APlayerCharacterBase* UCustomGameInstance::GetMainPlayer()
 {
-	return CustomGameInstance -> MainPlayer;
+	return CustomGameInstance->MainPlayer;
 }
 
 void UCustomGameInstance::SetMainPlayer(APlayerCharacterBase* TargetCharacter)
 {
 	MainPlayer = TargetCharacter;
 }
-
-
-
-
-
-

@@ -1,10 +1,7 @@
-﻿
-
-#include "RangedWeaponComp.h"
+﻿#include "RangedWeaponComp.h"
 
 #include "RogueliteGame/Weapons/Controller/WeaponFireController.h"
 #include "RogueliteGame/Weapons/Controller/WeaponReloadController.h"
-#include "RogueliteGame/Weapons/Data/Base/RangedWeaponDataAsset.h"
 
 ARangedWeaponComp::ARangedWeaponComp()
 {
@@ -49,8 +46,8 @@ void ARangedWeaponComp::Reload_Implementation()
 
 void ARangedWeaponComp::SpendAmmo()
 {
-	 CurAmmo --; 
+	 CurAmmo--; 
 	APlayerCharacterBase* PlayerCharacter = Cast<APlayerCharacterBase>(CurWeaponOwner); 
-	PlayerCharacter -> UpdateAmmo.Broadcast(CurAmmo, CurReserveAmmo);
+	PlayerCharacter->UpdateAmmo.Broadcast(CurAmmo, CurReserveAmmo);
 }
 
