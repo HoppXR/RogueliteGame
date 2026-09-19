@@ -1,7 +1,8 @@
 #include "PlayerCharacterBase.h"
 #include "Kismet/KismetMathLibrary.h"
+#include "Components/CapsuleComponent.h"
+#include "GameFramework/CharacterMovementComponent.h"
 #include "RogueliteGame/Game/CustomGameInstance.h"
-#include "RogueliteGame/Input/InputDataConfig.h"
 #include "RogueliteGame/Interfaces/RangedWeapon.h"
 
 APlayerCharacterBase::APlayerCharacterBase()
@@ -16,7 +17,7 @@ APlayerCharacterBase::APlayerCharacterBase()
 	
 	/** TODO: Remove */
 	BaseAttributeSet = CreateDefaultSubobject<UCharacterBaseAttribute>(TEXT("BaseAttributeSet"));
-	AbilitySystemComponent =  CreateDefaultSubobject<UAbilitySystemComponent>(TEXT("AbilitySystemComponent"));
+	AbilitySystemComponent = CreateDefaultSubobject<UAbilitySystemComponent>(TEXT("AbilitySystemComponent"));
 }
 
 void APlayerCharacterBase::PostInitializeComponents()
@@ -24,7 +25,7 @@ void APlayerCharacterBase::PostInitializeComponents()
 	Super::PostInitializeComponents();
 	if (UCustomGameInstance* GameInstance = UCustomGameInstance::GetCustomGameInstance())
 	{
-		GameInstance -> SetMainPlayer(this);
+		GameInstance->SetMainPlayer(this);
 	}
 }
 
@@ -139,7 +140,7 @@ TArray<FGameplayAbilitySpecHandle> APlayerCharacterBase::GrantAbilites(TArray<TS
 	TArray<FGameplayAbilitySpecHandle> AbilitiesHandles;
 	for (TSubclassOf Ability : AbilitiesToGrant)
 	{
-		auto SpecHandle =  AbilitySystemComponent->GiveAbility(FGameplayAbilitySpec(Ability, 1, -1, this));
+		auto SpecHandle = AbilitySystemComponent->GiveAbility(FGameplayAbilitySpec(Ability, 1, -1, this));
 		AbilitiesHandles.Add(SpecHandle);
 	}
 	SendAbilitesChangedEvent();
@@ -165,7 +166,7 @@ void APlayerCharacterBase::SendAbilitesChangedEvent()
 	EventData.Instigator = this;
 	EventData.Target = this; 
 	
-	UAbilitySystemBlueprintLibrary::SendGameplayEventToActor(this, EventData.EventTag, EventData);
+	//UAbilitySystemBlueprintLibrary::SendGameplayEventToActor(this, EventData.EventTag, EventData);
 }
 
 void APlayerCharacterBase::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
@@ -179,14 +180,14 @@ void APlayerCharacterBase::SetupPlayerInputComponent(UInputComponent* PlayerInpu
 
 	UEnhancedInputComponent* EnhancedInputComponent = Cast<UEnhancedInputComponent>(PlayerInputComponent);
 	
-	if (!InputActions) return;
+	if (!InputDataAsset) return;
 	
-	EnhancedInputComponent->BindAction(InputActions->Attack, ETriggerEvent::Triggered, this, &APlayerCharacterBase::Attack);
-	EnhancedInputComponent->BindAction(InputActions->EquipWeapon, ETriggerEvent::Triggered, this, &APlayerCharacterBase::Equip);
-	EnhancedInputComponent->BindAction(InputActions->Reload, ETriggerEvent::Triggered, this, &APlayerCharacterBase::Reload);
-	EnhancedInputComponent->BindAction(InputActions->Interact, ETriggerEvent::Triggered, this, &APlayerCharacterBase::Interact);
-	EnhancedInputComponent->BindAction(InputActions->Move, ETriggerEvent::Triggered, this, &APlayerCharacterBase::Move);
-	EnhancedInputComponent->BindAction(InputActions->Dash, ETriggerEvent::Started, this, &APlayerCharacterBase::Dash);
+	EnhancedInputComponent->BindAction(InputDataAsset->Attack, ETriggerEvent::Triggered, this, &APlayerCharacterBase::Attack);
+	EnhancedInputComponent->BindAction(InputDataAsset->EquipWeapon, ETriggerEvent::Triggered, this, &APlayerCharacterBase::Equip);
+	EnhancedInputComponent->BindAction(InputDataAsset->Reload, ETriggerEvent::Triggered, this, &APlayerCharacterBase::Reload);
+	EnhancedInputComponent->BindAction(InputDataAsset->Interact, ETriggerEvent::Triggered, this, &APlayerCharacterBase::Interact);
+	EnhancedInputComponent->BindAction(InputDataAsset->Move, ETriggerEvent::Triggered, this, &APlayerCharacterBase::Move);
+	EnhancedInputComponent->BindAction(InputDataAsset->Dash, ETriggerEvent::Started, this, &APlayerCharacterBase::Dash);
 	
 	PlayerController->SetShowMouseCursor(true);
 }
@@ -202,7 +203,7 @@ FVector APlayerCharacterBase::ReturnCursorPosition()
 		LastValidPos = CursorPos;
 		return CursorPos;
 	}
-	// GEngine -> AddOnScreenDebugMessage(-1, 1,FColor::Cyan,"No Hits");
+	// GEngine->AddOnScreenDebugMessage(-1, 1,FColor::Cyan,"No Hits");
 	return LastValidPos;
 }
 
@@ -242,7 +243,7 @@ void APlayerCharacterBase::Reload()
 		}
 		else
 		{
-			GEngine -> AddOnScreenDebugMessage(-1, 1,FColor::Cyan,"This is a melee Weapon");
+			GEngine->AddOnScreenDebugMessage(-1, 1,FColor::Cyan,"This is a melee Weapon");
 		}
 	}
 }
@@ -251,7 +252,7 @@ void APlayerCharacterBase::Interact()
 {
 	if (AInteractableBase* Closest = InteractionComponent->ClosestInteractable)
 	{
-		Closest->Interact_Implementation (this);
+		Closest->Interact_Implementation(this);
 	}
 }
 

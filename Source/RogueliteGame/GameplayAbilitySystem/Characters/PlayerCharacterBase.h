@@ -1,29 +1,22 @@
 #pragma once
 
-#include "CoreMinimal.h"
 #include "AbilitySystemComponent.h"
 #include "AbilitySystemInterface.h"
-#include "GameFramework/Character.h"
-#include "AbilitySystemBlueprintLibrary.h"
+#include "RogueliteGame/GameplayAbilitySystem/AttributeSet/CharacterBaseAttribute.h"
+
 #include "EnhancedInputSubsystems.h"
 #include "EnhancedInputComponent.h"
+#include "InputActionValue.h"
+#include "RogueliteGame/Input/InputDataConfig.h"
+
 #include "Comps/InteractionCompoment.h"
 #include "Comps/LevelUpHandler.h"
-#include "Components/CapsuleComponent.h"
 #include "Comps/UILink.h"
-#include "GameFramework/CharacterMovementComponent.h"
-#include "RogueliteGame/GameplayAbilitySystem/AttributeSet/CharacterBaseAttribute.h"
 #include "RogueliteGame/Weapons/Controller/WeaponManager.h"
 
+#include "CoreMinimal.h"
+#include "GameFramework/Character.h"
 #include "PlayerCharacterBase.generated.h"
-
-
-class FCharacterBaseAttribute;
-struct FInputActionValue;
-class UInputMappingContext;
-class UInputAction;
-class UInputDataConfig;
-class UUILink;
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FUpdateAmmoDelegate,int,NewCurAmmo,int,NewReserveAmmo);
 
@@ -34,6 +27,12 @@ class ROGUELITEGAME_API APlayerCharacterBase : public ACharacter, public IAbilit
 
 public:
 	APlayerCharacterBase();
+	
+	virtual void BeginPlay() override;
+	
+	virtual void PossessedBy(AController* NewController) override;
+	
+	virtual void PostInitializeComponents() override;
 
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
 	
@@ -49,11 +48,11 @@ public:
 	//This is temp
 	FVector LastValidPos; 
 	
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Enchanced Input System")
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Enhanced Input System")
 	UInputMappingContext* InputMappingContext;
 	
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Enchanced Input System")
-	UInputDataConfig* InputActions;
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Enhanced Input System")
+	UInputDataConfig* InputDataAsset;
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapons")
 	UWeaponManager* WeaponsManager;
@@ -76,12 +75,6 @@ public:
 	FVector ReturnCursorPosition();
 
 protected:
-	virtual void BeginPlay() override;
-	
-	virtual void PossessedBy(AController* NewController) override;
-	
-	virtual void PostInitializeComponents() override;
-	
 	UFUNCTION()
 	void AlertCheckForClosest();
 	
@@ -101,8 +94,8 @@ protected:
 	void Move(const FInputActionValue& InputActionValue);
 	
 	void Dash();
-
-
+	
+	
 	
 /** TODO: Remove these functions and properties */
 public:	
@@ -124,5 +117,5 @@ public:
 	void RemoveAbilites(TArray<FGameplayAbilitySpecHandle> AbilitiesToRemove);
 	
 	UFUNCTION(BlueprintCallable, Category = "AbilitySystem")
-	void SendAbilitesChangedEvent ();
+	void SendAbilitesChangedEvent();
 };
