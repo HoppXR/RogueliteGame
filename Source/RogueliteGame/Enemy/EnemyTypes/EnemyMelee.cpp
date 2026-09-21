@@ -14,7 +14,9 @@ void AEnemyMelee::DefaultAttack()
 	UWorld* World = GetWorld();
 	if (World && AttackHitZone)
 	{
-		FVector SpawnLocation = GetActorLocation();
+		FVector ForwardVector = GetActorForwardVector();
+		
+		FVector SpawnLocation = GetActorLocation() + (ForwardVector * 100);
 		FRotator SpawnRotation = GetActorRotation();
 		FActorSpawnParameters SpawnParams;
 	
