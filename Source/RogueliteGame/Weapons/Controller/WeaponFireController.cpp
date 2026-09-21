@@ -44,7 +44,7 @@ void UWeaponFireController::TriggerComponent()
 	if (CurRangedWeapon->CurAmmo > 0)
 	{
 		
-		FRotator BulletDir = UKismetMathLibrary::FindLookAtRotation(WeaponManager->ReturnBulletSpawnPosition(), OwnerPlayer->ReturnCursorPosition());
+		FRotator BulletDir = UKismetMathLibrary::FindLookAtRotation(FVector(WeaponManager->ReturnBulletSpawnPosition().X , WeaponManager->ReturnBulletSpawnPosition().Y, 0), OwnerPlayer->ReturnCursorPosition());
 
 		FTransform SpawnTransform;
 

@@ -98,7 +98,7 @@ void UWeaponManager::AddWeapon(TSubclassOf<ABaseWeaponComp> WeaponToAdd)
 	if (bIsRanged)
 	{
 		ARangedWeaponComp* TempRangedComp = Cast<ARangedWeaponComp>(TempWeapon);
-		auto Debug = TempWeapon->AttachToComponent(CurOwner->GetMesh(), FAttachmentTransformRules::SnapToTargetIncludingScale, TempRangedComp->CurWeaponSocket);
+		auto Debug = TempWeapon->AttachToComponent(CurOwner->GetMesh(), Rules, TempRangedComp->CurWeaponSocket);
 		GEngine->AddOnScreenDebugMessage(-1, 1000.0f, FColor::Cyan,FString::Printf(TEXT("Socketed %hhd"), Debug));
 		TempType = TempRangedComp->CurWeaponType;
 	}
@@ -207,8 +207,6 @@ UObjectPool* UWeaponManager::ReturnBulletPool()
 FVector UWeaponManager::ReturnBulletSpawnPosition()
 {
 	auto SafetyCheck = CurWeapon -> WeaponTempMesh->GetSocketLocation(Cast<ARangedWeaponComp>(CurWeapon)->MuzzleSocket);
-
-	SafetyCheck.Z = 0;
-
+	
 	return SafetyCheck ;
 }
