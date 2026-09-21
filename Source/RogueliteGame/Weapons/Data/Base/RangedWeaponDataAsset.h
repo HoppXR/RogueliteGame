@@ -3,6 +3,8 @@
 
 #include "CoreMinimal.h"
 #include "BaseWeaponDataAsset.h"
+#include "RogueliteGame/Weapons/Bases/BaseWeaponComp.h"
+#include "RogueliteGame/Weapons/Data/Base/RangedWeaponDataAsset.h"
 #include "RangedWeaponDataAsset.generated.h"
 /**
  * 

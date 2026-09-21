@@ -74,6 +74,8 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Cursor")
 	FVector ReturnCursorPosition();
 
+	UFUNCTION()
+	void Reload();
 protected:
 	UFUNCTION()
 	void AlertCheckForClosest();
@@ -84,8 +86,7 @@ protected:
 	UFUNCTION()
 	void Equip(const FInputActionValue& Value);
 	
-	UFUNCTION()
-	void Reload();
+	
 	
 	UFUNCTION()
 	void Interact();

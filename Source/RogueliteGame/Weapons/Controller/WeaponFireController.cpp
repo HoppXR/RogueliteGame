@@ -33,41 +33,32 @@ void UWeaponFireController::SetBulletSpread(ARangedWeaponComp* CurRangedWeapon, 
 
 void UWeaponFireController::TriggerComponent()
 {
-	// FGameplayEventData Data;
-	// if (UWeaponManager* WeaponManager = OwnerPlayer->GetComponentByClass<UWeaponManager>(); OwnerPlayer->
-	// 	GetAbilitySystemComponent() && WeaponManager)
-	// {
-	// 	Data.Target = WeaponManager->CurWeapon;
-	// 	Data.EventTag = FGameplayTag::RequestGameplayTag(FName("Event.Weapons.Fire"));
-	// 	Data.OptionalObject = WeaponManager;
-	// 	OwnerPlayer->GetAbilitySystemComponent()->HandleGameplayEvent(Data.EventTag, &Data);
-	// }
-
+	
 	if (FireCD) return;
 
 	UWeaponManager* WeaponManager = OwnerPlayer->GetComponentByClass<UWeaponManager>();
 	ARangedWeaponComp* CurRangedWeapon = Cast<ARangedWeaponComp>(WeaponManager->CurWeapon);
 	
-	UObjectPool* Pool = WeaponManager->BulletPool->FindObjectPool(CurRangedWeapon->CurNormalBullet);
 	
-	FVector BulletSpawnLocation = CurRangedWeapon->WeaponTempMesh->GetSocketLocation(CurRangedWeapon->MuzzleSocket);
-	
-	FRotator BulletDir =  UKismetMathLibrary::FindLookAtRotation(FVector(BulletSpawnLocation.X,BulletSpawnLocation.Y,0), OwnerPlayer->ReturnCursorPosition());
-	
-	FTransform SpawnTransform;
-	SpawnTransform.SetLocation(FVector(BulletSpawnLocation)); 
-	SpawnTransform.SetScale3D(FVector(1.0f, 1.0f, 1.0f));
 	
 	if (CurRangedWeapon->CurAmmo > 0)
 	{
+		
+		FRotator BulletDir = UKismetMathLibrary::FindLookAtRotation(WeaponManager->ReturnBulletSpawnPosition(), OwnerPlayer->ReturnCursorPosition());
+
+		FTransform SpawnTransform;
+
+		SpawnTransform.SetLocation(WeaponManager->ReturnBulletSpawnPosition());
+
+		SpawnTransform.SetScale3D(FVector::OneVector);	
+	
 		CurRangedWeapon->SpendAmmo();
 		
 		for (int i = 0; i < CurRangedWeapon->CurShotsPerClick ; ++i)
 		{
-			
 			SetBulletSpread(CurRangedWeapon, BulletDir);
 			SpawnTransform.SetRotation(FRotator(BulletDir ).Quaternion());
-			Pool->SpawnFromPool(SpawnTransform);
+			WeaponManager->ReturnBulletPool()->SpawnFromPool(SpawnTransform);
 		}
 			GetWorld()->GetTimerManager().SetTimer(FireCDHandle, this, &UWeaponFireController::EndCD,
 			                                       CurRangedWeapon->CurAttackRate, false);
@@ -75,7 +66,7 @@ void UWeaponFireController::TriggerComponent()
 	}
 	else
 	{
-		GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Red, "Out of Ammo");
+		OwnerPlayer->Reload();
 	}
 }
 

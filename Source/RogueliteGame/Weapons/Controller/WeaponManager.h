@@ -99,4 +99,12 @@ public:
 	//Note that the optional bool output dictates if the current weapon is ranged 
 	UFUNCTION(BlueprintCallable, Category = "Weapons")
 	bool CheckWeaponType(ABaseWeaponComp* SelectedWeapon);
+	
+	UFUNCTION(BlueprintCallable, Category = "Weapons")
+	UObjectPool* ReturnBulletPool();
+	
+	UFUNCTION(BlueprintCallable, Category = "Weapons")
+	FVector ReturnBulletSpawnPosition();
+	
+	
 };

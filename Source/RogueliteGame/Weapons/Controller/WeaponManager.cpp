@@ -193,3 +193,22 @@ bool UWeaponManager::CheckWeaponType(ABaseWeaponComp* SelectedWeapon)
 	}
 	return false;
 }
+
+UObjectPool* UWeaponManager::ReturnBulletPool()
+{
+	UObjectPool* SafetyCheck = BulletPool->FindObjectPool(Cast<ARangedWeaponComp>(CurWeapon) ->CurNormalBullet);;
+
+	if (SafetyCheck == nullptr) return nullptr;
+
+	return SafetyCheck;
+	
+}
+
+FVector UWeaponManager::ReturnBulletSpawnPosition()
+{
+	auto SafetyCheck = CurWeapon -> WeaponTempMesh->GetSocketLocation(Cast<ARangedWeaponComp>(CurWeapon)->MuzzleSocket);
+
+	SafetyCheck.Z = 0;
+
+	return SafetyCheck ;
+}
