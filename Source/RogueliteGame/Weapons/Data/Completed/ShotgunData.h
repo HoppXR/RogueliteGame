@@ -34,5 +34,8 @@ class ROGUELITEGAME_API UShotgunData : public URangedWeaponDataAsset
 		MuzzleSocket = "MuzzleSocket";
 		
 		IndexVal = 1; 
+		
+		XSpreadValues = {0 ,2};
+		YSpreadValues = {-5 ,5};
 	}
 };

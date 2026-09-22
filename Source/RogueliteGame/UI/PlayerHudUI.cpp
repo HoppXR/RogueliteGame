@@ -37,4 +37,14 @@ void UPlayerHudUI::UpdateAmmoCounterText(int NewCurAmmo, int NewReserveAmmo)
 	AmmoCounterText->SetText(FText::Format(NSLOCTEXT("Game", "AmmoCount", "{0} / {1}"),NewCurAmmo, NewReserveAmmo));
 }
 
+void UPlayerHudUI::UpdateNameText(FName NewName)
+{
+	if (!WeaponNameText)
+	{
+		GEngine->AddOnScreenDebugMessage(-1,1.0f, FColor::Green,"WeaponName Null");
+		return;
+	}
+	WeaponNameText->SetText(FText::FromName(NewName));
+}
+
 

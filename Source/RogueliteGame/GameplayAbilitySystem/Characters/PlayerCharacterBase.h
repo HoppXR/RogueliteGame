@@ -20,6 +20,8 @@
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FUpdateAmmoDelegate,int,NewCurAmmo,int,NewReserveAmmo);
 
+class UUILink;
+
 UCLASS()
 class ROGUELITEGAME_API APlayerCharacterBase : public ACharacter, public IAbilitySystemInterface
 {

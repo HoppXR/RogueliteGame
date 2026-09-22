@@ -19,6 +19,8 @@ public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Weapon Data")
 	EWeaponType WeaponType;
 	
+	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly, Category = "Weapon Data")
+	FName WeaponName;
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category= "Weapon Data")
 	float Damage;

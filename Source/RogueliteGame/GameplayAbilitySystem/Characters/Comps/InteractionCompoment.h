@@ -41,7 +41,7 @@ public:
 	UFUNCTION( BlueprintCallable, Category = "Interact" )
 	void AddInteractable(AInteractableBase* Interactable);
 	
-	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
+	UPROPERTY(BlueprintReadOnly, VisibleAnywhere, BlueprintCallable, BlueprintAssignable)
 	FCheckForClosestInteractableDelegate CheckForClosestInteractableDelegate;
 	
 	UFUNCTION( BlueprintCallable, Category = "Interact" )

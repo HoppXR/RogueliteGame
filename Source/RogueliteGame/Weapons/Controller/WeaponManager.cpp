@@ -23,29 +23,33 @@ void UWeaponManager::TickComponent(float DeltaTime, ELevelTick TickType, FActorC
 
 void UWeaponManager::EquipSelectedWeapon(ABaseWeaponComp* SelectedWeapon)
 {
-	if (SelectedWeapon == CurWeapon)
-	{
-		UnequipWeapon();
-		CurOwner->UILink-> HideAmmoUI(true);
-	}
-	else
+	if (SelectedWeapon != CurWeapon)
 	{
 		UnequipWeapon();
 		SetCurWeaponData(SelectedWeapon);
+		CurOwner->UILink->UpdateWeaponName(SelectedWeapon->WeaponData->WeaponName);
+		// UnequipWeapon();
+		//CurOwner->UILink-> HideAmmoUI(true);
 	}
+	// else
+	// {
+	// 	UnequipWeapon();
+	// 	SetCurWeaponData(SelectedWeapon);
+	// }
 }
 
 void UWeaponManager::CheckSlotForWeapon(ABaseWeaponComp* SlotToCheck)
 {
-	if (SlotToCheck == nullptr)
+	if (SlotToCheck != nullptr)
 	{
-		UnequipWeapon();
-		CurOwner->UILink-> HideAmmoUI(true);
-	}
-	else
-	{
+		// UnequipWeapon();
+		// CurOwner->UILink-> HideAmmoUI(true);
 		EquipSelectedWeapon(SlotToCheck);
 	}
+	// else
+	// {
+	// 	
+	// }
 }
 
 void UWeaponManager::EquipWeaponFromInv(int SelectedWeapon)
@@ -170,6 +174,8 @@ void UWeaponManager::Delay()
 		AddWeapon(PistolClass);
 		AddWeapon(ShotgunClass);
 		BulletPool = UCustomGameInstance::GetPoolManager();
+		
+		EquipWeaponFromInv(0);
 	
 	}
 }

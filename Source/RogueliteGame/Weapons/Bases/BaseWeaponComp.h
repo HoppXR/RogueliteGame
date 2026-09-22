@@ -33,6 +33,9 @@ public:
 	UPROPERTY(BlueprintAssignable, Category = "Events", BlueprintCallable)
 	FOnLevelGained FOnLevelGained;
 	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
+	FName CurWeaponName;
+	
 	//Temp Static Mesh,Set in Editor (TO DO : SWITCH TO SKELETAL WHEN CREATED)
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon Data")
 	UStaticMeshComponent* WeaponTempMesh;

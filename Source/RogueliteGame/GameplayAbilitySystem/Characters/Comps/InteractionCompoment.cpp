@@ -37,7 +37,7 @@ void UInteractionCompoment::TickComponent(float DeltaTime, ELevelTick TickType,
 
 void UInteractionCompoment::NewClosestInteractable()
 {
-	AInteractableBase* ClosestInteractablePointer;
+	AInteractableBase* ClosestInteractablePointer = nullptr;
 	if (Interactables.Num() > 1)
 	{
 		ClosestInteractablePointer = Interactables[Interactables.Num() - 1];
@@ -47,10 +47,11 @@ void UInteractionCompoment::NewClosestInteractable()
 				ClosestInteractablePointer = Interactables[i];
 		}
 	}
-	else
+	else if (Interactables.Num() == 1 )
 	{
 		ClosestInteractablePointer = Interactables[Interactables.Num() - 1];
 	}
+	
 	ClosestInteractable = ClosestInteractablePointer;
 }
 

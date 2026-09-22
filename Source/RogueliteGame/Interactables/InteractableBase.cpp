@@ -1,6 +1,7 @@
 ﻿
 #include "InteractableBase.h"
 
+#include "RogueliteGame/GameplayAbilitySystem/Characters/Comps/InteractionCompoment.h"
 #include "RogueliteGame/Weapons/Controller/WeaponManager.h"
 
 
@@ -21,11 +22,11 @@ void AInteractableBase::Tick(float DeltaTime)
 
 void AInteractableBase::Interact_Implementation(AActor* Initializer)
 {
-	IInteractable::Interact_Implementation(Initializer);
 	if ( ABaseWeaponComp* EquippedWeapon = Initializer -> GetComponentByClass<UWeaponManager>() -> CurWeapon)
 	{
-		EquippedWeapon -> FOnExpGained.Broadcast(200);
 		Destroy();
+		EquippedWeapon -> FOnExpGained.Broadcast(200);
+		//Initializer ->GetComponentByClass<UInteractionCompoment>()->CheckForClosestInteractableDelegate.Broadcast();
 	}
 }
 

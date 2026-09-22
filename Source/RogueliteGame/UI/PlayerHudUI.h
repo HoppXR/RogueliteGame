@@ -24,6 +24,8 @@ public:
 	UPROPERTY(BlueprintReadWrite, meta = (BindWidget))
 	UCanvasPanel* WeaponDetailPanel;
 	
+	UPROPERTY(BlueprintReadWrite, meta = (BindWidget))
+	UTextBlock* WeaponNameText;
 	
 	virtual void NativeConstruct() override;
 	
@@ -33,4 +35,7 @@ public:
 	UFUNCTION(BlueprintCallable)
 	void UpdateAmmoCounterText(int NewCurAmmo, int NewReserveAmmo);
 
+	UFUNCTION(BlueprintCallable)
+	void UpdateNameText(FName NewName);
+	
 };

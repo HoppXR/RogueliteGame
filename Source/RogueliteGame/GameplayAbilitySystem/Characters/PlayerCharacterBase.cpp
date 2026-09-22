@@ -211,11 +211,13 @@ void APlayerCharacterBase::Equip(const FInputActionValue& Value)
 {
 //	GEngine->AddOnScreenDebugMessage(-1, 0.5f, FColor::Cyan, FString::Printf(TEXT("Slot: %f"), Value.Get<float>() - 1));
 
-	FGameplayEventData EventData;
-	EventData.EventTag = FGameplayTag::RequestGameplayTag(FName("Event.Weapons.Equip"));
-	EventData.EventMagnitude = Value.Get<float>() - 1;
+	// FGameplayEventData EventData;
+	// EventData.EventTag = FGameplayTag::RequestGameplayTag(FName("Event.Weapons.Equip"));
+	// EventData.EventMagnitude = Value.Get<float>() - 1;
+	//
+	// GetAbilitySystemComponent()->HandleGameplayEvent(EventData.EventTag, &EventData);
 	
-	GetAbilitySystemComponent()->HandleGameplayEvent(EventData.EventTag, &EventData);
+	WeaponsManager->EquipWeaponFromInv(Value.Get<float>() - 1);
 }
 
 void APlayerCharacterBase::Attack(const FInputActionValue& Value)
@@ -253,6 +255,7 @@ void APlayerCharacterBase::Interact()
 	if (AInteractableBase* Closest = InteractionComponent->ClosestInteractable)
 	{
 		Closest->Interact_Implementation(this);
+		InteractionComponent->CheckForClosestInteractableDelegate.Broadcast();
 	}
 }
 
