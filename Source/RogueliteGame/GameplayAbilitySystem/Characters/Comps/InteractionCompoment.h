@@ -52,4 +52,7 @@ public:
 
 	UFUNCTION( BlueprintCallable, Category = "Interact" )
 	bool HasMultipleInteractables();
+	
+	UFUNCTION( BlueprintCallable, Category = "Interact" )
+	void ClearClosestInteractable();
 };

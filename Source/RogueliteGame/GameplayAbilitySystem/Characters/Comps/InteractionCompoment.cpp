@@ -74,3 +74,8 @@ bool UInteractionCompoment::HasMultipleInteractables()
 {
 	return Interactables.Num() > 1;
 }
+
+void UInteractionCompoment::ClearClosestInteractable()
+{
+	ClosestInteractable = nullptr;
+}

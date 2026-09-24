@@ -3,6 +3,7 @@
 
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
+#include "RogueliteGame/UI/CrosshairWidget.h"
 #include "RogueliteGame/UI/LevelUpUI.h"
 #include "RogueliteGame/UI/PlayerHudUI.h"
 #include "UILink.generated.h"
@@ -26,6 +27,9 @@ protected:
 	UPROPERTY(Blueprintable, VisibleAnywhere,BlueprintReadWrite)
 	UPlayerHudUI* PlayerHudUi;
 
+	UPROPERTY(Blueprintable, VisibleAnywhere,BlueprintReadWrite)    
+	UCrosshairWidget* PlayerCrosshair;
+	
 public:
 	UFUNCTION(BlueprintCallable)
 	void UpdateAmmoUI(int NewCurAmmo, int NewReserveAmmo);
@@ -35,4 +39,6 @@ public:
 	
 	UFUNCTION(BlueprintCallable)
 	void UpdateWeaponName(FName NewName);
+	
+	
 };

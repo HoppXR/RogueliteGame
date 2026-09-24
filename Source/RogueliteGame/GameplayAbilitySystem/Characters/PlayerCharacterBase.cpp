@@ -104,6 +104,7 @@ void APlayerCharacterBase::NotifyActorEndOverlap(AActor* OtherActor)
 		if (!InteractionComponent->HasInteractables())
 		{
 			GetWorldTimerManager().ClearTimer(ClosestCheckTimer);
+			InteractionComponent->ClearClosestInteractable();
 		}
 	}
 }

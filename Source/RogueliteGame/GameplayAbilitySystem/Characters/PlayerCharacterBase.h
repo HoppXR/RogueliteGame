@@ -68,6 +68,7 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Interaction")
 	UInteractionCompoment* InteractionComponent;
 	
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Interaction")
 	FTimerHandle ClosestCheckTimer;
 	
 	UPROPERTY()
