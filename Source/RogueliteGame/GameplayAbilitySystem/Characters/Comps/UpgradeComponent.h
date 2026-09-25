@@ -1,0 +1,31 @@
+﻿
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Components/ActorComponent.h"
+#include "RogueliteGame/Game/UpgradeSystem/UpgradeSystemStruct.h"
+#include "RogueliteGame/Weapons/Bases/BaseWeaponComp.h"
+#include "RogueliteGame/Interfaces/RangedWeapon.h"
+#include "RogueliteGame/Weapons/Bases/RangedWeaponComp.h"
+#include "UpgradeComponent.generated.h"
+
+
+class ABaseWeaponComp;
+
+UCLASS(Blueprintable, BlueprintType)
+class ROGUELITEGAME_API UUpgradeComponent : public UActorComponent
+{
+	GENERATED_BODY()
+
+public:
+	UUpgradeComponent();
+	
+	UFUNCTION(BlueprintCallable, Category= "Calculation")
+	void CalculateUpgradeModifiers(FWeaponUpgradeData UpgradeData,ABaseWeaponComp* CurWeapon);
+
+protected:
+	virtual void BeginPlay() override;
+	
+	
+	
+};

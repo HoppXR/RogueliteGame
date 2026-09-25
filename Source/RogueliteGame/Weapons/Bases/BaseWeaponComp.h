@@ -3,6 +3,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "RogueliteGame/Weapons/Data/Base/BaseWeaponDataAsset.h"
+#include "RogueliteGame/Game/UpgradeSystem/UpgradeSystemStruct.h"
 #include "BaseWeaponComp.generated.h"
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnExpGained, int, ExpGained);
@@ -45,6 +46,9 @@ public:
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon Base")
 	UBaseWeaponDataAsset* WeaponData;
+	
+	UPROPERTY(BlueprintReadWrite, Category = "Weapon Base")
+	FWeaponUpgradeData WeaponUpgradeData;
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
 	EWeaponType CurWeaponType;

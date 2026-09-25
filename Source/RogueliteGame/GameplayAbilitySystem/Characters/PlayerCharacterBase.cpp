@@ -38,8 +38,10 @@ void APlayerCharacterBase::BeginPlay()
 	InteractionComponent = FindComponentByClass<UInteractionCompoment>();
 	LevelUpHandler = FindComponentByClass<ULevelUpHandler>();
 	UILink = FindComponentByClass<UUILink>();
+	UpgradeComponent = CreateDefaultSubobject<UUpgradeComponent>(TEXT("UpgradeComponent"));
+	UpdateModifiers.Broadcast(WeaponsManager->CurWeapon->WeaponUpgradeData, WeaponsManager->CurWeapon);
 	
-	if (WeaponsManager)
+	/*if (WeaponsManager)
 	{
 		GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Cyan, "WeaponsManager");
 	}
@@ -50,7 +52,7 @@ void APlayerCharacterBase::BeginPlay()
 	if (LevelUpHandler)
 	{
 		GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Cyan, "LevelUpHandler");
-	}
+	}*/
 }
 
 void APlayerCharacterBase::Tick(float DeltaTime)

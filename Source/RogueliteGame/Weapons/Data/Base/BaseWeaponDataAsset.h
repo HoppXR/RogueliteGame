@@ -36,6 +36,9 @@ public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category= "Weapon Data")
 	FName WeaponSocket;
 	
+	
+	
+	
 	//TO DO : REMOVE THIS 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category= "Weapon Data")
 	TArray<TSubclassOf<UGameplayAbility>> AbilitiesToGrant;

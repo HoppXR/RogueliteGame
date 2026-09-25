@@ -15,10 +15,12 @@
 #include "RogueliteGame/Weapons/Controller/WeaponManager.h"
 
 #include "CoreMinimal.h"
+#include "Comps/UpgradeComponent.h"
 #include "GameFramework/Character.h"
 #include "PlayerCharacterBase.generated.h"
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FUpdateAmmoDelegate,int,NewCurAmmo,int,NewReserveAmmo);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FUpdateModifers,FWeaponUpgradeData, NewWeaponUpgradeData, ABaseWeaponComp*, CurWeapon);
 
 class UUILink;
 
@@ -47,6 +49,9 @@ public:
 	UPROPERTY(BlueprintAssignable, Category = "Events", BlueprintCallable)
 	FUpdateAmmoDelegate UpdateAmmo;
 	
+	UPROPERTY(BlueprintAssignable, Category = "Events", BlueprintCallable)
+	FUpdateModifers UpdateModifiers;
+	
 	//This is temp
 	FVector LastValidPos; 
 	
@@ -64,6 +69,9 @@ public:
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "UI")
 	UUILink* UILink;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "UI")
+	UUpgradeComponent* UpgradeComponent;
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Interaction")
 	UInteractionCompoment* InteractionComponent;

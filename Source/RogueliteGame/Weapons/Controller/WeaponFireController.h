@@ -5,6 +5,9 @@
 #include "RogueliteGame/Weapons/Bases/RangedWeaponComp.h"
 #include "WeaponFireController.generated.h"
 
+
+
+
 UCLASS(ClassGroup=(Custom), meta=(BlueprintSpawnableComponent))
 class ROGUELITEGAME_API UWeaponFireController : public UWeaponController
 {
