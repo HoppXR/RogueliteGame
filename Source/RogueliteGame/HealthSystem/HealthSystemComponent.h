@@ -1,13 +1,14 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "HealthSystemStruct.h"
+#include "HealthSystemTypes.h"
 #include "Components/ActorComponent.h"
 #include "HealthSystemComponent.generated.h"
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnDeath);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnBlocked, bool, bCanBeParried);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnInterrupt, EDamageResponse, DamageResponse);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnDamageTaken, FDamageInfo, DamageInfo);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnDamageAvoided, FDamageInfo, DamageInfo);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FOnHealReceived, float, HealAmount, AActor*, Healer);
 
 UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
 class ROGUELITEGAME_API UHealthSystemComponent : public UActorComponent
@@ -21,32 +22,68 @@ public:
 	FOnDeath OnDeath;
 	
 	UPROPERTY(BlueprintAssignable, Category = "HealthSystem|Delegates")
-	FOnBlocked OnBlocked;
+	FOnDamageTaken OnDamageTaken;
 	
 	UPROPERTY(BlueprintAssignable, Category = "HealthSystem|Delegates")
-	FOnInterrupt OnInterrupt;
+	FOnDamageAvoided OnDamageAvoided;
 	
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HealthSystem|Properties")
-	float Health;
+	UPROPERTY(BlueprintAssignable, Category = "HealthSystem|Delegates")
+	FOnHealReceived OnHealReceived;
 	
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HealthSystem|Properties")
-	float MaxHealth;
-	
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HealthSystem|Properties")
-	bool bIsInvulnerable;
-	
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HealthSystem|Properties")
-	bool bIsDead;
-	
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HealthSystem|Properties")
-	bool bIsInterruptable;
-	
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "HealthSystem|Properties")
-	bool bIsBlocking;
+	UPROPERTY(EditAnywhere, Category = "HealthSystem|Properties")
+	float MaxHealth = 100.f;
 	
 	UFUNCTION(BlueprintCallable)
-	float Heal(float HealAmount);
+	void Heal(float HealAmount, AActor* Healer);
 	
 	UFUNCTION(BlueprintCallable)
 	bool TakeDamage(FDamageInfo DamageInfo);
+	
+	// getters
+	UFUNCTION(BlueprintCallable, BlueprintPure, Category = "HealthSystem|Getters")
+	float GetCurrentHealth() { return CurrentHealth; }
+	
+	UFUNCTION(BlueprintCallable, BlueprintPure, Category = "HealthSystem|Getters")
+	float GetMaxHealth() { return MaxHealth; }
+	
+	UFUNCTION(BlueprintCallable, BlueprintPure, Category = "HealthSystem|Getters")
+	bool GetIsDead() { return bIsDead; }
+	
+	UFUNCTION(BlueprintCallable, BlueprintPure, Category = "HealthSystem|Getters")
+	bool GetIsInvulnerable() { return bIsInvulnerable; }
+	
+	UFUNCTION(BlueprintCallable, BlueprintPure, Category = "HealthSystem|Getters")
+	bool GetIsBlocking() { return bIsBlocking; }
+	
+	UFUNCTION(BlueprintCallable, BlueprintPure, Category = "HealthSystem|Getters")
+	bool GetIsInterruptable() { return bIsInterruptable; }
+
+	// setters
+	UFUNCTION(BlueprintCallable, Category = "HealthSystem|Setters")
+	void SetIsInvulnerable(bool NewInvulnerable) { bIsInvulnerable = NewInvulnerable; }
+	
+	UFUNCTION(BlueprintCallable, Category = "HealthSystem|Setters")
+	void SetIsInterruptable(bool NewInterruptable) { bIsInterruptable = NewInterruptable; }
+	
+	UFUNCTION(BlueprintCallable, Category = "HealthSystem|Setters")
+	void SetIsBlocking(bool NewBlocking) { bIsBlocking = NewBlocking; }
+	
+	UFUNCTION(BlueprintCallable, Category = "HealthSystem|Setters")
+	void SetStartingHealth(float StartingHealth);
+	
+private:
+	UPROPERTY()
+	float CurrentHealth = MaxHealth;
+	
+	UPROPERTY()
+	bool bIsInvulnerable = false;
+	
+	UPROPERTY()
+	bool bIsDead = false;
+	
+	UPROPERTY()
+	bool bIsInterruptable = false;
+	
+	UPROPERTY()
+	bool bIsBlocking = false;
 };

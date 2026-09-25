@@ -1,7 +1,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "HealthSystemStruct.h"
+#include "HealthSystemTypes.h"
 #include "UObject/Interface.h"
 #include "DamageableInterface.generated.h"
 
@@ -23,7 +23,10 @@ public:
 	float GetMaxHealth();
 	
 	UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
-	float Heal(float HealAmount);
+	bool GetIsDead();
+	
+	UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
+	void Heal(float HealAmount, AActor* Healer);
 	
 	UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
 	bool TakeDamage(FDamageInfo DamageInfo);

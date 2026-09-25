@@ -1,11 +1,28 @@
 #include "EnemyBase.h"
-
 #include "GameFramework/CharacterMovementComponent.h"
+#include "RogueliteGame/HealthSystem/HealthBarWidget.h"
 
 AEnemyBase::AEnemyBase()
 {
 	PrimaryActorTick.bCanEverTick = false;
 	
+	HealthSystemComponent = CreateDefaultSubobject<UHealthSystemComponent>(TEXT("HealthSystemComponent"));
+	
+	HealthBarWidgetComponent = CreateDefaultSubobject<UWidgetComponent>(TEXT("HealthBarWidgetComponent"));
+	HealthBarWidgetComponent->SetupAttachment(GetMesh());
+	HealthBarWidgetComponent->SetWidgetSpace(EWidgetSpace::Screen);
+	
+	HealthSystemComponent->OnDeath.AddDynamic(this, &AEnemyBase::HandleDeath);
+	HealthSystemComponent->OnDamageTaken.AddDynamic(this, &AEnemyBase::HandleDamageTaken);
+	HealthSystemComponent->OnDamageAvoided.AddDynamic(this, &AEnemyBase::HandleDamageAvoided);
+	HealthSystemComponent->OnHealReceived.AddDynamic(this, &AEnemyBase::HandleHealReceived);
+}
+
+void AEnemyBase::BeginPlay()
+{
+	HealthBarWidgetComponent->SetWidgetClass(HealthBarWidgetClass);
+	HealthBarWidget = CreateWidget<UHealthBarWidget>(GetWorld(), HealthBarWidgetClass);
+	HealthBarWidgetComponent->SetWidget(HealthBarWidget);
 }
 
 void AEnemyBase::DefaultAttack()
@@ -55,4 +72,49 @@ void AEnemyBase::GetIdealRange_Implementation(float& OutAttackRadius, float& Out
 {
 	OutAttackRadius = AttackRadius;
 	OutDefendRadius = DefendRadius;
+}
+
+float AEnemyBase::GetCurrentHealth_Implementation()
+{
+	return HealthSystemComponent->GetCurrentHealth();
+}
+
+float AEnemyBase::GetMaxHealth_Implementation()
+{
+	return HealthSystemComponent->GetMaxHealth();
+}
+
+bool AEnemyBase::GetIsDead_Implementation()
+{
+	return HealthSystemComponent->GetIsDead();
+}
+
+void AEnemyBase::Heal_Implementation(float HealAmount, AActor* Healer)
+{
+	HealthSystemComponent->Heal(HealAmount, Healer);
+}
+
+bool AEnemyBase::TakeDamage_Implementation(FDamageInfo DamageInfo)
+{
+	return HealthSystemComponent->TakeDamage(DamageInfo);
+}
+
+void AEnemyBase::HandleDeath()
+{
+	
+}
+
+void AEnemyBase::HandleDamageTaken(FDamageInfo DamageInfo)
+{
+	
+}
+
+void AEnemyBase::HandleDamageAvoided(FDamageInfo DamageInfo)
+{
+	
+}
+
+void AEnemyBase::HandleHealReceived(float HealAmount, AActor* Healer)
+{
+	
 }

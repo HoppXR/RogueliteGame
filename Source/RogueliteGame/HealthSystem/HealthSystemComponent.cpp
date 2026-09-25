@@ -5,39 +5,39 @@ UHealthSystemComponent::UHealthSystemComponent()
 	PrimaryComponentTick.bCanEverTick = false;
 }
 
-float UHealthSystemComponent::Heal(float HealAmount)
+void UHealthSystemComponent::Heal(float HealAmount, AActor* Healer)
 {
-	if (bIsDead) return 0.f;
-	
-	Health += HealAmount;
-	float NewHealth = FMath::Clamp(Health, 0.f, MaxHealth);
-	
-	return NewHealth;
+	if (bIsDead) return;
+
+	CurrentHealth = FMath::Clamp(CurrentHealth + HealAmount, 0.f, MaxHealth);
+	OnHealReceived.Broadcast(CurrentHealth, Healer);
 }
 
 bool UHealthSystemComponent::TakeDamage(FDamageInfo DamageInfo)
 {
-	if (bIsDead || bIsInvulnerable && !DamageInfo.bShouldDamageInvulnerable) return false;
+	if (bIsDead) return false;
 	
-	if (bIsBlocking && DamageInfo.bCanBeBlocked)
+	if ((bIsBlocking && DamageInfo.bCanBeBlocked) || (bIsInvulnerable && !DamageInfo.bShouldDamageInvulnerable))
 	{
-		OnBlocked.Broadcast(DamageInfo.bCanBeParried);
+		OnDamageAvoided.Broadcast(DamageInfo);
 		return false;
 	}
 	
 	/** health calculation, just commenting so it is easy to see */
-	Health -= DamageInfo.DamageAmount;
+	CurrentHealth = FMath::Clamp(CurrentHealth - DamageInfo.DamageAmount, 0.f, MaxHealth);
+	OnDamageTaken.Broadcast(DamageInfo);
 	
-	if (Health <= 0.f)
+	if (CurrentHealth <= 0.f)
 	{
 		bIsDead = true;
 		OnDeath.Broadcast();
 	}
 	
-	if (bIsInterruptable || DamageInfo.bShouldForceInterrupt)
-	{
-		OnInterrupt.Broadcast(DamageInfo.DamageResponse);
-	}
-	
 	return true;
+}
+
+void UHealthSystemComponent::SetStartingHealth(float StartingHealth)
+{
+	MaxHealth = StartingHealth;
+	CurrentHealth = StartingHealth;
 }
