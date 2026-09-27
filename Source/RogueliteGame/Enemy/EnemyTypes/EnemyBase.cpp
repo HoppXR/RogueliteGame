@@ -10,6 +10,7 @@ AEnemyBase::AEnemyBase()
 	
 	HealthBarWidgetComponent = CreateDefaultSubobject<UWidgetComponent>(TEXT("HealthBarWidgetComponent"));
 	HealthBarWidgetComponent->SetupAttachment(GetMesh());
+	HealthBarWidgetComponent->SetRelativeLocation(FVector(0.f, 0.f, -90.f));
 	HealthBarWidgetComponent->SetWidgetSpace(EWidgetSpace::Screen);
 	
 	HealthSystemComponent->OnDeath.AddDynamic(this, &AEnemyBase::HandleDeath);
@@ -20,9 +21,10 @@ AEnemyBase::AEnemyBase()
 
 void AEnemyBase::BeginPlay()
 {
+	Super::BeginPlay();
+	
 	HealthBarWidgetComponent->SetWidgetClass(HealthBarWidgetClass);
-	HealthBarWidget = CreateWidget<UHealthBarWidget>(GetWorld(), HealthBarWidgetClass);
-	HealthBarWidgetComponent->SetWidget(HealthBarWidget);
+	HealthBarWidget = Cast<UHealthBarWidget>(HealthBarWidgetComponent->GetUserWidgetObject());
 }
 
 void AEnemyBase::DefaultAttack()
