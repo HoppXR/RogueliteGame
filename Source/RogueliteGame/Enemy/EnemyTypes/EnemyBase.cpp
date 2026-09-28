@@ -12,26 +12,23 @@ AEnemyBase::AEnemyBase()
 	HealthBarWidgetComponent->SetupAttachment(GetMesh());
 	HealthBarWidgetComponent->SetRelativeLocation(FVector(0.f, 0.f, -90.f));
 	HealthBarWidgetComponent->SetWidgetSpace(EWidgetSpace::Screen);
-	
-	HealthSystemComponent->OnDeath.AddDynamic(this, &AEnemyBase::HandleDeath);
-	HealthSystemComponent->OnDamageTaken.AddDynamic(this, &AEnemyBase::HandleDamageTaken);
-	HealthSystemComponent->OnDamageAvoided.AddDynamic(this, &AEnemyBase::HandleDamageAvoided);
-	HealthSystemComponent->OnHealReceived.AddDynamic(this, &AEnemyBase::HandleHealReceived);
 }
 
 void AEnemyBase::BeginPlay()
 {
 	Super::BeginPlay();
 	
+	if (HealthSystemComponent)
+	{
+		HealthSystemComponent->OnDeath.AddDynamic(this, &AEnemyBase::HandleDeath);
+		HealthSystemComponent->OnDamageTaken.AddDynamic(this, &AEnemyBase::HandleDamageTaken);
+		HealthSystemComponent->OnDamageAvoided.AddDynamic(this, &AEnemyBase::HandleDamageAvoided);
+		HealthSystemComponent->OnHealReceived.AddDynamic(this, &AEnemyBase::HandleHealReceived);
+	}
+	
 	HealthBarWidgetComponent->SetWidgetClass(HealthBarWidgetClass);
 	HealthBarWidget = Cast<UHealthBarWidget>(HealthBarWidgetComponent->GetUserWidgetObject());
-}
-
-void AEnemyBase::DefaultAttack()
-{
-	GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Yellow, TEXT("Default Enemy Attack"));
-	
-	OnAttackEnd.Broadcast();
+	HealthBarWidget->UpdateHealthBar(this);
 }
 
 APatrolRoute* AEnemyBase::GetPatrolRoute_Implementation()
@@ -76,6 +73,13 @@ void AEnemyBase::GetIdealRange_Implementation(float& OutAttackRadius, float& Out
 	OutDefendRadius = DefendRadius;
 }
 
+void AEnemyBase::DefaultAttack_Implementation()
+{
+	GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Yellow, TEXT("Default Enemy Attack"));
+	
+	OnAttackEnd.Broadcast();
+}
+
 float AEnemyBase::GetCurrentHealth_Implementation()
 {
 	return HealthSystemComponent->GetCurrentHealth();
@@ -101,22 +105,24 @@ bool AEnemyBase::TakeDamage_Implementation(FDamageInfo DamageInfo)
 	return HealthSystemComponent->TakeDamage(DamageInfo);
 }
 
-void AEnemyBase::HandleDeath()
+void AEnemyBase::HandleDeath_Implementation()
 {
-	
+	GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Yellow, TEXT("Default Enemy Death"));
 }
 
-void AEnemyBase::HandleDamageTaken(FDamageInfo DamageInfo)
+void AEnemyBase::HandleDamageTaken_Implementation(FDamageInfo DamageInfo)
 {
-	
+	GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Yellow, TEXT("Default Enemy Damage Taken"));
+	HealthBarWidget->UpdateHealthBar(this);
 }
 
-void AEnemyBase::HandleDamageAvoided(FDamageInfo DamageInfo)
+void AEnemyBase::HandleDamageAvoided_Implementation(FDamageInfo DamageInfo)
 {
-	
+	GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Yellow, TEXT("Default Enemy Damage Avoided"));
 }
 
-void AEnemyBase::HandleHealReceived(float HealAmount, AActor* Healer)
+void AEnemyBase::HandleHealReceived_Implementation(float HealAmount, AActor* Healer)
 {
-	
+	GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Yellow, TEXT("Default Enemy Heal Received"));
+	HealthBarWidget->UpdateHealthBar(this);
 }

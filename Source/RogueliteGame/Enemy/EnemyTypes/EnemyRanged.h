@@ -13,7 +13,7 @@ class ROGUELITEGAME_API AEnemyRanged : public AEnemyBase
 public:
 	AEnemyRanged();
 	
-	virtual void DefaultAttack() override;
+	virtual void DefaultAttack_Implementation() override;
 	
 protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)

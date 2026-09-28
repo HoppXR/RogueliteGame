@@ -1,9 +1,14 @@
 #include "HealthBarWidget.h"
 
-float UHealthBarWidget::GetHealthPercent()
+void UHealthBarWidget::UpdateHealthBar(AActor* OwnerActor)
 {
-	float MaxHealth = DamageableActor->GetMaxHealth();
-	float CurrentHealth = DamageableActor->GetCurrentHealth();
+	if (!OwnerActor) return;
 	
-	return CurrentHealth / MaxHealth;
+	float MaxHealth = IDamageableInterface::Execute_GetMaxHealth(OwnerActor);
+	float CurrentHealth = IDamageableInterface::Execute_GetCurrentHealth(OwnerActor);
+	
+	if (HealthBar)
+	{
+		HealthBar->SetPercent(CurrentHealth / MaxHealth);
+	}
 }

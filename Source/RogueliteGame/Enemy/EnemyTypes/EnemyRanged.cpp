@@ -9,7 +9,7 @@ AEnemyRanged::AEnemyRanged()
 	SprintingSpeed = 400.f;
 }
 
-void AEnemyRanged::DefaultAttack()
+void AEnemyRanged::DefaultAttack_Implementation()
 {
 	UWorld* World = GetWorld();
 	if (World && ProjectileClass)

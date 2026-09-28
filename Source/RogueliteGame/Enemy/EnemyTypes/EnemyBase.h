@@ -39,13 +39,11 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	UBehaviorTree* BTAsset;
 	
-	UFUNCTION(Blueprintable)
-	virtual void DefaultAttack();
-	
 	// AI interface function implementations
 	virtual APatrolRoute* GetPatrolRoute_Implementation() override;
 	virtual float SetMovementSpeed_Implementation(EMovementSpeed SpeedValue) override;
 	virtual void GetIdealRange_Implementation(float& OutAttackRadius, float& OutDefendRadius) const override;
+	virtual void DefaultAttack_Implementation() override;
 	
 	// Damageable interface function implementations
 	virtual float GetCurrentHealth_Implementation() override;
@@ -55,23 +53,20 @@ public:
 	virtual bool TakeDamage_Implementation(FDamageInfo DamageInfo) override;
 	
 protected:
-	UFUNCTION(Blueprintable)
-	virtual void HandleDeath();
+	UFUNCTION(BlueprintNativeEvent)
+	void HandleDeath();
 	
-	UFUNCTION(Blueprintable)
-	virtual void HandleDamageTaken(FDamageInfo DamageInfo);
+	UFUNCTION(BlueprintNativeEvent)
+	void HandleDamageTaken(FDamageInfo DamageInfo);
 	
-	UFUNCTION(Blueprintable)
-	virtual void HandleDamageAvoided(FDamageInfo DamageInfo);
+	UFUNCTION(BlueprintNativeEvent)
+	void HandleDamageAvoided(FDamageInfo DamageInfo);
 	
-	UFUNCTION(Blueprintable)
-	virtual void HandleHealReceived(float HealAmount, AActor* Healer);
+	UFUNCTION(BlueprintNativeEvent)
+	void HandleHealReceived(float HealAmount, AActor* Healer);
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	UHealthBarWidget* HealthBarWidget;
-	
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	float CurrentHealth;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	APatrolRoute* PatrolRoute;
