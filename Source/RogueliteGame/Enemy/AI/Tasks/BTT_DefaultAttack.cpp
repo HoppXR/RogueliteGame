@@ -16,9 +16,12 @@ EBTNodeResult::Type UBTT_DefaultAttack::ExecuteTask(UBehaviorTreeComponent& Owne
 	
 	CachedOwnerComp = &OwnerComp;
 	
-	if (!PawnController->Implements<UEnemyAIInterface>()) return EBTNodeResult::Failed;
+	AEnemyBase* Enemy = Cast<AEnemyBase>(PawnController);
 	
-	IEnemyAIInterface::Execute_DefaultAttack(PawnController);
+	if (!Enemy) return EBTNodeResult::Failed;
+	
+	Enemy->OnAttackEnd.AddDynamic(this, &UBTT_DefaultAttack::FinishedAttacking);
+	IEnemyAIInterface::Execute_DefaultAttack(Enemy);
 	
 	return EBTNodeResult::InProgress;
 }
