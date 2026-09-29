@@ -97,8 +97,6 @@ protected:
 	UFUNCTION()
 	void Equip(const FInputActionValue& Value);
 	
-	
-	
 	UFUNCTION()
 	void Interact();
 

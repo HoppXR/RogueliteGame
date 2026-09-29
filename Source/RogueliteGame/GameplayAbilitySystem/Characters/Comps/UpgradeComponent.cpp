@@ -5,9 +5,10 @@
 
 
 
+
 UUpgradeComponent::UUpgradeComponent()
 {
-	PrimaryComponentTick.bCanEverTick = false;
+	PrimaryComponentTick.bCanEverTick = true;
 }
 
 

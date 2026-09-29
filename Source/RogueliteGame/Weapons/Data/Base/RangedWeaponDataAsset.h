@@ -18,10 +18,10 @@ struct FMinMaxValues
 	GENERATED_BODY()
 	
 	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly)
-	float Min;
+	float Min = 0;
 	
 	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly)
-	float Max;
+	float Max = 0;
 };
 
 

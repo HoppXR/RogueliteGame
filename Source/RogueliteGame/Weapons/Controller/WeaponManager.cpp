@@ -28,28 +28,18 @@ void UWeaponManager::EquipSelectedWeapon(ABaseWeaponComp* SelectedWeapon)
 		UnequipWeapon();
 		SetCurWeaponData(SelectedWeapon);
 		CurOwner->UILink->UpdateWeaponName(SelectedWeapon->WeaponData->WeaponName);
-		// UnequipWeapon();
-		//CurOwner->UILink-> HideAmmoUI(true);
+		
 	}
-	// else
-	// {
-	// 	UnequipWeapon();
-	// 	SetCurWeaponData(SelectedWeapon);
-	// }
+
 }
 
 void UWeaponManager::CheckSlotForWeapon(ABaseWeaponComp* SlotToCheck)
 {
 	if (SlotToCheck != nullptr)
 	{
-		// UnequipWeapon();
-		// CurOwner->UILink-> HideAmmoUI(true);
 		EquipSelectedWeapon(SlotToCheck);
 	}
-	// else
-	// {
-	// 	
-	// }
+
 }
 
 void UWeaponManager::EquipWeaponFromInv(int SelectedWeapon)
@@ -135,11 +125,12 @@ void UWeaponManager::AddWeapon(TSubclassOf<ABaseWeaponComp> WeaponToAdd)
 void UWeaponManager::SetCurWeaponData(ABaseWeaponComp* Weapon)
 {
 	CurWeapon = Weapon;
+
 	CurWeaponMesh = CurWeapon->WeaponTempMesh;
 	if (CurWeapon)
 	{
 		CurOwner->LevelUpHandler->LinkCurWeapon.Broadcast(CurWeapon);
-	
+		CurOwner->UpdateModifiers.Broadcast(CurWeapon->WeaponUpgradeData, CurWeapon);
 		CurOwner->UILink-> HideAmmoUI(false);
 	
 		if (CurWeapon->Implements<URangedWeapon>())

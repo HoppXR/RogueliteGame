@@ -18,6 +18,8 @@ APlayerCharacterBase::APlayerCharacterBase()
 	/** TODO: Remove */
 	BaseAttributeSet = CreateDefaultSubobject<UCharacterBaseAttribute>(TEXT("BaseAttributeSet"));
 	AbilitySystemComponent = CreateDefaultSubobject<UAbilitySystemComponent>(TEXT("AbilitySystemComponent"));
+	UpgradeComponent = CreateDefaultSubobject<UUpgradeComponent>(TEXT("UpgradeComponent"));
+
 }
 
 void APlayerCharacterBase::PostInitializeComponents()
@@ -38,9 +40,6 @@ void APlayerCharacterBase::BeginPlay()
 	InteractionComponent = FindComponentByClass<UInteractionCompoment>();
 	LevelUpHandler = FindComponentByClass<ULevelUpHandler>();
 	UILink = FindComponentByClass<UUILink>();
-	UpgradeComponent = CreateDefaultSubobject<UUpgradeComponent>(TEXT("UpgradeComponent"));
-	UpdateModifiers.Broadcast(WeaponsManager->CurWeapon->WeaponUpgradeData, WeaponsManager->CurWeapon);
-	
 	/*if (WeaponsManager)
 	{
 		GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Cyan, "WeaponsManager");
@@ -221,7 +220,11 @@ void APlayerCharacterBase::Equip(const FInputActionValue& Value)
 	// GetAbilitySystemComponent()->HandleGameplayEvent(EventData.EventTag, &EventData);
 	
 	WeaponsManager->EquipWeaponFromInv(Value.Get<float>() - 1);
+	UpdateModifiers.Broadcast(WeaponsManager->CurWeapon->WeaponUpgradeData, WeaponsManager->CurWeapon);
+
 }
+
+
 
 void APlayerCharacterBase::Attack(const FInputActionValue& Value)
 {
