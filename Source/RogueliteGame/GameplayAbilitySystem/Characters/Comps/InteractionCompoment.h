@@ -29,6 +29,8 @@ public:
 	
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
 	AInteractableBase* ClosestInteractable;
+	
+
 
 	void Delay();
 

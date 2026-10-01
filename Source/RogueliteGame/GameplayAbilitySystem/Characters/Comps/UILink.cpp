@@ -20,9 +20,9 @@ void UUILink::UpdateAmmoUI(int NewCurAmmo, int NewReserveAmmo)
 	PlayerHudUi->UpdateAmmoCounterText(NewCurAmmo, NewReserveAmmo);
 }
 
-void UUILink::HideAmmoUI(bool bHide)
+void UUILink::ShowAmmoUI(bool bHide)
 {
-	PlayerHudUi->HideAmmoUI(bHide);
+	PlayerHudUi->ShowAmmoUI(bHide);
 }
 
 void UUILink::UpdateWeaponName(FName NewName)

@@ -30,12 +30,13 @@ public:
 	virtual void NativeConstruct() override;
 	
 	UFUNCTION()
-	void HideAmmoUI(bool bHide);
+	void ShowAmmoUI(bool bIsVisible);
 	
 	UFUNCTION(BlueprintCallable)
 	void UpdateAmmoCounterText(int NewCurAmmo, int NewReserveAmmo);
 
 	UFUNCTION(BlueprintCallable)
 	void UpdateNameText(FName NewName);
+
 	
 };

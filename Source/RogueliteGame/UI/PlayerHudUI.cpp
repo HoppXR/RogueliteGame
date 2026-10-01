@@ -12,13 +12,13 @@ void UPlayerHudUI::NativeConstruct()
 	
 }
 
-void UPlayerHudUI::HideAmmoUI(bool bHide)
+void UPlayerHudUI::ShowAmmoUI(bool bIsVisible)
 {
-	ESlateVisibility bIsHidden = ESlateVisibility::Visible;
+	ESlateVisibility bIsHidden = ESlateVisibility::Collapsed;
 
-	if (bHide)
+	if (bIsVisible)
 	{
-		bIsHidden = ESlateVisibility::Hidden;
+		bIsHidden = ESlateVisibility::Visible;
 	}
 	WeaponDetailPanel -> SetVisibility(bIsHidden);
 }
@@ -46,5 +46,7 @@ void UPlayerHudUI::UpdateNameText(FName NewName)
 	}
 	WeaponNameText->SetText(FText::FromName(NewName));
 }
+
+
 
 

@@ -131,7 +131,7 @@ void UWeaponManager::SetCurWeaponData(ABaseWeaponComp* Weapon)
 	{
 		CurOwner->LevelUpHandler->LinkCurWeapon.Broadcast(CurWeapon);
 		CurOwner->UpdateModifiers.Broadcast(CurWeapon->WeaponUpgradeData, CurWeapon);
-		CurOwner->UILink-> HideAmmoUI(false);
+		CurOwner->UILink-> ShowAmmoUI(true);
 	
 		if (CurWeapon->Implements<URangedWeapon>())
 		{

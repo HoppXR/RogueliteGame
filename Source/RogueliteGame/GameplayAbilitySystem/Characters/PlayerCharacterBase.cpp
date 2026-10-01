@@ -79,12 +79,12 @@ void APlayerCharacterBase::NotifyActorBeginOverlap(AActor* OtherActor)
 	GEngine->AddOnScreenDebugMessage(-1, 1.0f,FColor::Cyan,"Overlapping");
 
 	if (AInteractableBase* Interactable = Cast<AInteractableBase>(OtherActor))
-	{
+	{	
 	    InteractionComponent->AddInteractable(Interactable);
 		
 		if (InteractionComponent->HasMultipleInteractables() && !GetWorldTimerManager().IsTimerActive(ClosestCheckTimer))
 		{
-			GetWorldTimerManager().SetTimer(ClosestCheckTimer, this , &APlayerCharacterBase::AlertCheckForClosest, 0.2f, true );
+			GetWorldTimerManager().SetTimer(ClosestCheckTimer, this , &APlayerCharacterBase::AlertCheckForClosest, 0.09f, true );
 		}
 		else
 		{

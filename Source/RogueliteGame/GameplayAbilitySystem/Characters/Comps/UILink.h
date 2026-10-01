@@ -35,7 +35,7 @@ public:
 	void UpdateAmmoUI(int NewCurAmmo, int NewReserveAmmo);
 	
 	UFUNCTION(BlueprintCallable)
-	void HideAmmoUI(bool bHide);
+	void ShowAmmoUI(bool bHide);
 	
 	UFUNCTION(BlueprintCallable)
 	void UpdateWeaponName(FName NewName);

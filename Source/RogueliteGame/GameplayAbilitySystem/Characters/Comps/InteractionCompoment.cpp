@@ -37,22 +37,33 @@ void UInteractionCompoment::TickComponent(float DeltaTime, ELevelTick TickType,
 
 void UInteractionCompoment::NewClosestInteractable()
 {
-	AInteractableBase* ClosestInteractablePointer = nullptr;
 	if (Interactables.Num() > 1)
 	{
-		ClosestInteractablePointer = Interactables[Interactables.Num() - 1];
+		ClosestInteractable = Interactables[Interactables.Num() - 1];
 		for (int i = 0; i < Interactables.Num(); i++)
 		{
-			if (Owner->GetDistanceTo(Interactables[i]) < Owner->GetDistanceTo(ClosestInteractable))
-				ClosestInteractablePointer = Interactables[i];
+			
+				if (Owner->GetDistanceTo(ClosestInteractable) < Owner->GetDistanceTo(Interactables[i]))
+				{
+					Interactables[i]->HideInteractPrompt();
+					break;
+				}
+				if (Owner->GetDistanceTo(Interactables[i]) < Owner->GetDistanceTo(ClosestInteractable)){
+					ClosestInteractable = Interactables[i];
+				}
+				else
+				{
+					Interactables[i]->HideInteractPrompt();
+				}
 		}
 	}
 	else if (Interactables.Num() == 1 )
 	{
-		ClosestInteractablePointer = Interactables[Interactables.Num() - 1];
+		ClosestInteractable = Interactables[Interactables.Num() - 1];
+		ClosestInteractable->ShowInteractPrompt();
 	}
+	ClosestInteractable->ShowInteractPrompt();
 	
-	ClosestInteractable = ClosestInteractablePointer;
 }
 
 void UInteractionCompoment::AddInteractable(AInteractableBase* Interactable)
@@ -77,5 +88,6 @@ bool UInteractionCompoment::HasMultipleInteractables()
 
 void UInteractionCompoment::ClearClosestInteractable()
 {
+	ClosestInteractable->HideInteractPrompt();
 	ClosestInteractable = nullptr;
 }
