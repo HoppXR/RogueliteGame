@@ -1,7 +1,5 @@
 ﻿#include "InteractionCompoment.h"
 
-#include "../PlayerCharacterBase.h"
-#include "RogueliteGame/Game/CustomGameInstance.h"
 
 
 UInteractionCompoment::UInteractionCompoment()
@@ -40,9 +38,9 @@ void UInteractionCompoment::NewClosestInteractable()
 	if (Interactables.Num() > 1)
 	{
 		ClosestInteractable = Interactables[Interactables.Num() - 1];
+		
 		for (int i = 0; i < Interactables.Num(); i++)
 		{
-			
 				if (Owner->GetDistanceTo(ClosestInteractable) < Owner->GetDistanceTo(Interactables[i]))
 				{
 					Interactables[i]->HideInteractPrompt();
@@ -73,6 +71,7 @@ void UInteractionCompoment::AddInteractable(AInteractableBase* Interactable)
 
 void UInteractionCompoment::RemoveInteractable(AInteractableBase* Interactable)
 {
+	Interactable->HideInteractPrompt();
 	Interactables.Remove(Interactable);
 }
 

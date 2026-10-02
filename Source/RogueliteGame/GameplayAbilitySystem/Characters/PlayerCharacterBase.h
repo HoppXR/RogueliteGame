@@ -9,7 +9,6 @@
 #include "InputActionValue.h"
 #include "RogueliteGame/Input/InputDataConfig.h"
 
-#include "Comps/InteractionCompoment.h"
 #include "Comps/LevelUpHandler.h"
 #include "Comps/UILink.h"
 #include "RogueliteGame/Weapons/Controller/WeaponManager.h"
@@ -19,7 +18,8 @@
 #include "GameFramework/Character.h"
 #include "PlayerCharacterBase.generated.h"
 
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FUpdateAmmoDelegate,int,NewCurAmmo,int,NewReserveAmmo);
+class UInteractionCompoment;
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FUpdateAmmoDelegate, int, NewCurAmmo, int, NewReserveAmmo);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FUpdateModifers,FWeaponUpgradeData, NewWeaponUpgradeData, ABaseWeaponComp*, CurWeapon);
 
 class UUILink;

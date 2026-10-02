@@ -5,6 +5,10 @@
 #include "Components/WidgetComponent.h"
 #include "GameFramework/Actor.h"
 #include "RogueliteGame/Interfaces/Interactable.h"
+#include "RogueliteGame/Game/CustomGameInstance.h"
+#include "RogueliteGame/UI/InteractableUI.h"
+#include "RogueliteGame/Weapons/Controller/WeaponManager.h"
+
 #include "InteractableBase.generated.h"
 
 UCLASS()
@@ -21,6 +25,8 @@ protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
 	UWidgetComponent* InteractPrompt;
 	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	FName InteractableName; 
 public:
 	virtual void Tick(float DeltaTime) override;
 

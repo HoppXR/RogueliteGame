@@ -4,6 +4,7 @@
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
 #include "RogueliteGame/Interactables/InteractableBase.h"
+#include "RogueliteGame/Game/CustomGameInstance.h"
 #include "InteractionCompoment.generated.h"
 
 
@@ -29,8 +30,6 @@ public:
 	
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
 	AInteractableBase* ClosestInteractable;
-	
-
 
 	void Delay();
 

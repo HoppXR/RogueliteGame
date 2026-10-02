@@ -1,9 +1,6 @@
 ﻿
 #include "InteractableBase.h"
 
-#include "RogueliteGame/Game/CustomGameInstance.h"
-#include "RogueliteGame/GameplayAbilitySystem/Characters/Comps/InteractionCompoment.h"
-#include "RogueliteGame/Weapons/Controller/WeaponManager.h"
 
 
 AInteractableBase::AInteractableBase() 
@@ -15,6 +12,7 @@ AInteractableBase::AInteractableBase()
 void AInteractableBase::BeginPlay()
 {
 	Super::BeginPlay();
+	Cast<UInteractableUI>(InteractPrompt->GetUserWidgetObject())->SetInteractionPromptText(InteractableName);
 	HideInteractPrompt();
 	
 }
@@ -29,11 +27,13 @@ void AInteractableBase::Tick(float DeltaTime)
 
 void AInteractableBase::ShowInteractPrompt()
 {
+	if (InteractPrompt == nullptr) return;
 	InteractPrompt->SetVisibility(true);
 }
 
 void AInteractableBase::HideInteractPrompt()
 {
+	if (InteractPrompt == nullptr) return;
 	InteractPrompt->SetVisibility(false);
 }
 
@@ -41,11 +41,11 @@ void AInteractableBase::HideInteractPrompt()
 void AInteractableBase::Interact_Implementation(AActor* Initializer)
 {
 	IInteractable::Interact_Implementation(Initializer);
-	if ( ABaseWeaponComp* EquippedWeapon = Initializer -> GetComponentByClass<UWeaponManager>() -> CurWeapon)
+	if ( ABaseWeaponComp* EquippedWeapon = Initializer -> GetComponentByClass<UWeaponManager>() -> CurWeapon )
 	{
-		UCustomGameInstance::GetMainPlayer()->InteractionComponent->CheckForClosestInteractableDelegate.RemoveAll(this);
+	//	UCustomGameInstance::GetMainPlayer()->InteractionComponent->CheckForClosestInteractableDelegate.RemoveAll(this);
 		HideInteractPrompt();
-		Destroy();
+		SetLifeSpan(0.01f);
 		EquippedWeapon -> FOnExpGained.Broadcast(200);
 	}
 }

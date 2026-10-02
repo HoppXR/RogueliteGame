@@ -4,6 +4,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "RogueliteGame/Game/CustomGameInstance.h"
 #include "RogueliteGame/Interfaces/RangedWeapon.h"
+#include "Comps/InteractionCompoment.h"
 
 APlayerCharacterBase::APlayerCharacterBase()
 {
@@ -84,7 +85,7 @@ void APlayerCharacterBase::NotifyActorBeginOverlap(AActor* OtherActor)
 		
 		if (InteractionComponent->HasMultipleInteractables() && !GetWorldTimerManager().IsTimerActive(ClosestCheckTimer))
 		{
-			GetWorldTimerManager().SetTimer(ClosestCheckTimer, this , &APlayerCharacterBase::AlertCheckForClosest, 0.09f, true );
+			GetWorldTimerManager().SetTimer(ClosestCheckTimer, this , &APlayerCharacterBase::AlertCheckForClosest, 0.40f, true );
 		}
 		else
 		{
@@ -211,17 +212,8 @@ FVector APlayerCharacterBase::ReturnCursorPosition()
 
 void APlayerCharacterBase::Equip(const FInputActionValue& Value)
 {
-//	GEngine->AddOnScreenDebugMessage(-1, 0.5f, FColor::Cyan, FString::Printf(TEXT("Slot: %f"), Value.Get<float>() - 1));
-
-	// FGameplayEventData EventData;
-	// EventData.EventTag = FGameplayTag::RequestGameplayTag(FName("Event.Weapons.Equip"));
-	// EventData.EventMagnitude = Value.Get<float>() - 1;
-	//
-	// GetAbilitySystemComponent()->HandleGameplayEvent(EventData.EventTag, &EventData);
-	
 	WeaponsManager->EquipWeaponFromInv(Value.Get<float>() - 1);
 	UpdateModifiers.Broadcast(WeaponsManager->CurWeapon->WeaponUpgradeData, WeaponsManager->CurWeapon);
-
 }
 
 
