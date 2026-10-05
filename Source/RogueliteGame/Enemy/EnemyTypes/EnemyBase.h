@@ -48,6 +48,7 @@ public:
 	// Damageable interface function implementations
 	virtual float GetCurrentHealth_Implementation() override;
 	virtual float GetMaxHealth_Implementation() override;
+	virtual float GetHealthPercentage_Implementation() override;
 	virtual bool GetIsDead_Implementation() override;
 	virtual void Heal_Implementation(float HealAmount, AActor* Healer) override;
 	virtual bool TakeDamage_Implementation(FDamageInfo DamageInfo) override;

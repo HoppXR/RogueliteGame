@@ -23,6 +23,9 @@ public:
 	float GetMaxHealth();
 	
 	UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
+	float GetHealthPercentage();
+	
+	UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
 	bool GetIsDead();
 	
 	UFUNCTION(BlueprintCallable, BlueprintNativeEvent)

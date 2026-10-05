@@ -28,6 +28,7 @@ void AEnemyBase::BeginPlay()
 	
 	HealthBarWidgetComponent->SetWidgetClass(HealthBarWidgetClass);
 	HealthBarWidget = Cast<UHealthBarWidget>(HealthBarWidgetComponent->GetUserWidgetObject());
+	HealthBarWidget->InitHealthPercent(Execute_GetHealthPercentage(this));
 	HealthBarWidget->UpdateHealthBar(this);
 }
 
@@ -88,6 +89,11 @@ float AEnemyBase::GetCurrentHealth_Implementation()
 float AEnemyBase::GetMaxHealth_Implementation()
 {
 	return HealthSystemComponent->GetMaxHealth();
+}
+
+float AEnemyBase::GetHealthPercentage_Implementation()
+{
+	return HealthSystemComponent->GetHealthPercentage();
 }
 
 bool AEnemyBase::GetIsDead_Implementation()

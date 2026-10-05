@@ -47,6 +47,9 @@ public:
 	float GetMaxHealth() { return MaxHealth; }
 	
 	UFUNCTION(BlueprintCallable, BlueprintPure, Category = "HealthSystem|Getters")
+	float GetHealthPercentage() { return FMath::Clamp(CurrentHealth / MaxHealth, 0.0f, 1.0f); }
+	
+	UFUNCTION(BlueprintCallable, BlueprintPure, Category = "HealthSystem|Getters")
 	bool GetIsDead() { return bIsDead; }
 	
 	UFUNCTION(BlueprintCallable, BlueprintPure, Category = "HealthSystem|Getters")
