@@ -3,6 +3,7 @@
 
 #include "CoreMinimal.h"
 #include "Blueprint/UserWidget.h"
+#include "RogueliteGame/Game/UpgradeSystem/UpgradeSystemStruct.h"
 #include "LevelUpUI.generated.h"
 
 /**
@@ -13,5 +14,6 @@ class ROGUELITEGAME_API ULevelUpUI : public UUserWidget
 {
 	GENERATED_BODY()
 	
+public:
 	
 };

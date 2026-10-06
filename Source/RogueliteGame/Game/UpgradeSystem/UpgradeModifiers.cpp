@@ -10,18 +10,21 @@ FArrayFRarityModiferValues::FArrayFRarityModiferValues()
 
 FRarityModiferValues FUpgradeModifiers::FindModiferValues(ERarity Rarity, EUpgradeType Type)
 {
-	
-	auto foundModiferValue = UpgradeTypeModiferValues.Find(Type)->ModiferValues.FindByPredicate([&](const FRarityModiferValues Value)
+	if (auto foundUpgradeType = UpgradeTypeModiferValues.Find(Type))
 	{
-		return Value.Rarity == Rarity;
-	});
-	
-	if (foundModiferValue)
-	{
+		FRarityModiferValues* foundModiferValue = foundUpgradeType->ModiferValues.FindByPredicate([&](const FRarityModiferValues Value)
+		{
+				return Value.Rarity == Rarity;
+		});
+		
+		
+		if (!foundModiferValue)
+		{
+			return FRarityModiferValues{.Rarity = ERarity::None,.MinValue = 0,.MaxValue = 0};
+		}
+		
 		return *foundModiferValue;
-	}
-	return *foundModiferValue;
+	} 
+	return FRarityModiferValues{.Rarity = ERarity::None,.MinValue = 0,.MaxValue = 0};
+
 }
-
-
-

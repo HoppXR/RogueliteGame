@@ -34,7 +34,7 @@ void UWeaponFireController::SetBulletSpread(ARangedWeaponComp* CurRangedWeapon, 
 void UWeaponFireController::TriggerComponent()
 {
 	
-	if (FireCD) return;
+	if (FireCD || OwnerPlayer->AbilitySystemComponent->HasMatchingGameplayTag(FGameplayTag::RequestGameplayTag(FName("CD.Reload")))) return;
 
 	UWeaponManager* WeaponManager = OwnerPlayer->GetComponentByClass<UWeaponManager>();
 	ARangedWeaponComp* CurRangedWeapon = Cast<ARangedWeaponComp>(WeaponManager->CurWeapon);

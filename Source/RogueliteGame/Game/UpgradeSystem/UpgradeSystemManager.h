@@ -19,11 +19,14 @@ public:
 	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly)
 	TMap<ERarity, int> WeightedRarities ;
 	
-	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly)
+	UPROPERTY(EditDefaultsOnly)
 	FUpgradeModifiers UpgradeModifiers; 
 	
-	UPROPERTY()
-	TArray<float> UpgradePool;
+	UPROPERTY(BlueprintReadOnly)
+	TArray<EUpgradeType> AvailableUpgradeTypes;
+	
+	UPROPERTY(BlueprintReadOnly)
+	TArray<FUpgradeData> UpgradePool;
 	
 protected:
 	virtual void BeginPlay() override;
@@ -33,14 +36,28 @@ private:
 
 	TMap<ERarity, int> SpawnCountTracker;
 	
-	
 public:
+	UFUNCTION()
 	ERarity CheckRarity();
-	void GetModiferValue(ERarity Rarity, EUpgradeType Type, float &Modifier);
-	FWeaponUpgradeData* GenerateNewUpgrade();
+	
+	UFUNCTION()
+	bool GetModiferValue(ERarity Rarity, EUpgradeType Type, float &Modifier);
+	
+	UFUNCTION()
+	void UpgradeGenerationLoop(bool& bSpawnedSucessfully, FUpgradeData& NewUpgradeData);
+
+	UFUNCTION(BlueprintCallable)
+	void GenerateNewUpgrade(int Count);
+	
+	UFUNCTION(BlueprintCallable)
 	EUpgradeType GetUpgradeType();
 	
+	UFUNCTION()
 	void CheckSpawnedCount();
 	
-
+	UFUNCTION(BlueprintCallable)
+	void RemoveFromAvailableUpgradeTypes(EUpgradeType Type);
+	
+	UFUNCTION(BlueprintCallable)
+	void ReturnToAvailableUpgradeTypes(EUpgradeType Type);
 };

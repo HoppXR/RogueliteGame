@@ -13,7 +13,18 @@ void AUpgradeSystemManager::BeginPlay()
 	{
 		TotalWeight += WeightedRarity.Value;
 	}
+	for (EUpgradeType UType : TEnumRange<EUpgradeType>())
+	{
+		AvailableUpgradeTypes.Add(UType);
+	}
 
+	
+	
+	
+	//Testing Ability Generation
+	//GenerateNewUpgrade();
+	 
+	
 	//Testing Rarity Checks
 	// for (int i = 0; i < 100; ++i)
 	// {
@@ -44,56 +55,63 @@ ERarity AUpgradeSystemManager::CheckRarity()
 	
 }
 
-void AUpgradeSystemManager::GetModiferValue(ERarity Rarity, EUpgradeType Type, float &Modifier)
+bool AUpgradeSystemManager::GetModiferValue(ERarity Rarity, EUpgradeType Type, float &Modifier)
 {
-	
+	if (UpgradeModifiers.FindModiferValues(Rarity, Type).Rarity == ERarity::None ) return false;
 	Modifier = FMath::RandRange(UpgradeModifiers.FindModiferValues(Rarity, Type).MinValue,UpgradeModifiers.FindModiferValues(Rarity, Type).MaxValue);
+	if (Type == EUpgradeType::ProjectileCount || Type == EUpgradeType::MagazineSize)
+	{
+		Modifier = FMath::RoundToInt(Modifier);
+		return true;
+	}
+	Modifier = FMath::RoundToFloat(Modifier * 1000 ) / 1000 ;
+	return true;
 }
 
 
-FWeaponUpgradeData* AUpgradeSystemManager::GenerateNewUpgrade()
+void AUpgradeSystemManager::UpgradeGenerationLoop(bool& bSpawnedSucessfully, FUpgradeData& NewUpgradeData)
 {
-	FWeaponUpgradeData* UpgradeToReturn = nullptr;
-
-	ERarity Rarity = CheckRarity();
-	
-	EUpgradeType UpgradeType =  GetUpgradeType();
-
-	float Modifier = 0.0f;
-    GetModiferValue(Rarity,UpgradeType,Modifier );
-
-	switch (UpgradeType)
+	while (!bSpawnedSucessfully)
 	{
-	case EUpgradeType::FlatDamage:
-		UpgradeToReturn->AdditiveDamageIncrease += Modifier;
-		break;
-	case EUpgradeType::MultiplicativeDamage:
-		UpgradeToReturn->MultiplicativeDamageIncrease += Modifier;
-		break;
-	case EUpgradeType::AttackSpeed:
-		UpgradeToReturn->AttackSpeedIncrease += Modifier;
-		break;
-	case EUpgradeType::ProjectileCount:
-		UpgradeToReturn->ProjectileCountModifer += Modifier;
-		break;
-	case EUpgradeType::MagazineSize:
-		UpgradeToReturn->MagazineSizeIncrease += Modifier;
-		break;
-	case EUpgradeType::ReserveAmmo:
-		break;
-	case EUpgradeType::HomingProjectiles:
-		break;
+		ERarity Rarity = CheckRarity();
+	
+		EUpgradeType UpgradeType =  GetUpgradeType();
+
+		float Modifier = 0.0f;
+		bool bUseGeneratedValue =  GetModiferValue(Rarity,UpgradeType,Modifier );
+
+		if (bUseGeneratedValue)
+		{
+			NewUpgradeData.ModValue = Modifier;
+			NewUpgradeData.UpgradeType = UpgradeType;
+			NewUpgradeData.Rarity = Rarity;
+			RemoveFromAvailableUpgradeTypes(NewUpgradeData.UpgradeType);
+			bSpawnedSucessfully = true;
+		}
+	}
+	UpgradePool.Add(NewUpgradeData);
+	bSpawnedSucessfully = false;
+}
+
+void AUpgradeSystemManager::GenerateNewUpgrade(int Count)
+{
+	bool bSpawnedSucessfully = false;
+	FUpgradeData NewUpgradeData;
+	for (int i = 0; i < Count; i++)
+	{
+		UpgradeGenerationLoop(bSpawnedSucessfully, NewUpgradeData);
 	}
 	
-
-	
-	return UpgradeToReturn;
 }
+
+
+
 
 EUpgradeType AUpgradeSystemManager::GetUpgradeType()
 {
-	int UpgradeChosen = FMath::RandRange(0, static_cast<int>(EUpgradeType::UpgradeTypeCount));
-	EUpgradeType UpgradeType = static_cast<EUpgradeType>(UpgradeChosen);
+	if (AvailableUpgradeTypes.Num() == 0) return EUpgradeType::FlatDamage;
+	int UpgradeChosen = FMath::RandRange(0, AvailableUpgradeTypes.Num() - 1);
+	EUpgradeType UpgradeType = AvailableUpgradeTypes[UpgradeChosen];
 	return UpgradeType;
 }
 
@@ -102,6 +120,16 @@ void AUpgradeSystemManager::CheckSpawnedCount()
 	for (auto Element : SpawnCountTracker )
 	{
 		GEngine-> AddOnScreenDebugMessage(-1, 199.0f, FColor::Black, FString::Printf(TEXT("Rarity %d got %i spawns"),Element.Key,Element.Value));
-
 	}
+}
+
+
+void AUpgradeSystemManager::RemoveFromAvailableUpgradeTypes(EUpgradeType Type)
+{
+	AvailableUpgradeTypes.Remove(Type);
+}
+
+void AUpgradeSystemManager::ReturnToAvailableUpgradeTypes(EUpgradeType Type)
+{
+	AvailableUpgradeTypes.Add(Type);
 }

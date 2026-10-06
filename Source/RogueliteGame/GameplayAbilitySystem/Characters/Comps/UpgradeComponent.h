@@ -21,11 +21,14 @@ public:
 	UUpgradeComponent();
 	
 	UFUNCTION(BlueprintCallable, Category= "Calculation")
-	void CalculateUpgradeModifiers(FWeaponUpgradeData UpgradeData,ABaseWeaponComp* CurWeapon);
+	void CalculateUpgradeModifiers(FWeaponUpgradeData WeaponUpgradeData,ABaseWeaponComp* CurWeapon);
 
 protected:
 	virtual void BeginPlay() override;
 	
+	UFUNCTION(BlueprintCallable, Category= "Calculation")
+	void ApplyModifiers(FUpgradeData UpgradeData,ABaseWeaponComp* CurWeapon);
+
 	
 	
 };

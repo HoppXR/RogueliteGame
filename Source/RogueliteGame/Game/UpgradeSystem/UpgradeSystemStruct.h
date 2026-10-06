@@ -5,19 +5,6 @@
 #include "UpgradeSystemStruct.generated.h"
 
 
-UENUM(Blueprintable,BlueprintType)
-enum class EUpgradeType : uint8
-{
-	FlatDamage,
-	MultiplicativeDamage,
-	AttackSpeed,
-	ProjectileCount,
-	MagazineSize,
-	ReserveAmmo, 
-	HomingProjectiles,
-	UpgradeTypeCount UMETA(Hidden)
-};
-ENUM_RANGE_BY_COUNT(EUpgradeType,EUpgradeType::UpgradeTypeCount)
 
 UENUM(Blueprintable,BlueprintType)
 enum class ERarity : uint8
@@ -43,6 +30,37 @@ struct FWeightedRarities
 	float Weight = 0;
 	
 };
+
+USTRUCT(BlueprintType, Blueprintable)
+struct FRarityModiferValues
+{
+	GENERATED_BODY()
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	ERarity Rarity = ERarity::None;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float MinValue = 0 ;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float MaxValue = 0;
+};
+
+
+UENUM(Blueprintable,BlueprintType)
+enum class EUpgradeType : uint8
+{
+	FlatDamage,
+	MultiplicativeDamage,
+	AttackSpeed,
+	ProjectileCount,
+	MagazineSize,
+	ReserveAmmo, 
+	HomingProjectiles,
+	UpgradeTypeCount UMETA(Hidden),
+	None UMETA(Hidden)
+};
+ENUM_RANGE_BY_COUNT(EUpgradeType,EUpgradeType::UpgradeTypeCount)
 
 USTRUCT(BlueprintType)
 struct FWeaponUpgradeData
@@ -70,20 +88,25 @@ struct FWeaponUpgradeData
 };
 
 
+
 USTRUCT(BlueprintType, Blueprintable)
-struct FRarityModiferValues
+struct FUpgradeData
 {
 	GENERATED_BODY()
 
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	EUpgradeType UpgradeType = EUpgradeType::FlatDamage;
+	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	ERarity Rarity = ERarity::None;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	float MinValue = 0 ;
+	float ModValue = 0;
 	
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	float MaxValue = 0;
+	
 };
+
 
 
 

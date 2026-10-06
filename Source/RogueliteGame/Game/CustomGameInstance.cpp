@@ -1,10 +1,16 @@
 ﻿#include "CustomGameInstance.h"
 
 #include "Kismet/GameplayStatics.h"
+#include "UpgradeSystem/UpgradeSystemManager.h"
 
 UCustomGameInstance::UCustomGameInstance() 
 {
 	CustomGameInstance = this;
+}
+
+AUpgradeSystemManager* UCustomGameInstance::GetUpgradeSystemManager()
+{
+	return Cast<AUpgradeSystemManager>(UGameplayStatics::GetActorOfClass(CustomGameInstance, AUpgradeSystemManager :: StaticClass()));
 }
 
 UCustomGameInstance* UCustomGameInstance::GetCustomGameInstance()
