@@ -5,6 +5,27 @@
 #include "Components/ProgressBar.h"
 #include "HealthBarWidget.generated.h"
 
+USTRUCT(BlueprintType)
+struct FProgressBarInterpInfo
+{
+	GENERATED_BODY()
+	
+	UPROPERTY()
+	UProgressBar* ProgressBar;
+	
+	UPROPERTY()
+	float CurrentPercent;
+	
+	UPROPERTY()
+	float TargetPercent;
+	
+	UPROPERTY()
+	float LerpSpeed;
+	
+	UPROPERTY()
+	FTimerHandle LerpTimerHandle;
+};
+
 UCLASS()
 class ROGUELITEGAME_API UHealthBarWidget : public UUserWidget
 {
@@ -19,6 +40,9 @@ public:
 	{
 		VisibleHealthPercent = NewHealthPercent;
 		DamageChunkPercent = NewHealthPercent;
+		
+		HealthBar->SetPercent(VisibleHealthPercent);
+		DamageChunkBar->SetPercent(DamageChunkPercent);
 	}
 	
 protected:
@@ -27,6 +51,15 @@ protected:
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	UProgressBar* DamageChunkBar;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float VisibleHealthLerpSpeed = 12.0f;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float DamageChunkLerpSpeed = 6.0f;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float DamageChunkDelay = 0.5f;
 	
 	UPROPERTY()
 	float TargetHealthPercent;
@@ -43,12 +76,18 @@ protected:
 	UPROPERTY()
 	FTimerHandle LerpDamageChunkTimerHandle;
 	
+	UPROPERTY()
+	FTimerHandle DelayTimerHandle;
+	
 	UFUNCTION()
 	void InterpolateHealth();
+	
+	UFUNCTION()
+	void InterpolateDamageChunk();
 	
 	UFUNCTION()
 	void OnDamageChunkDelayFinished();
 	
 	UFUNCTION()
-	void InterpolateDamageChunk();
+	float InterpolateProgressBar(FProgressBarInterpInfo& InterpInfo);
 };

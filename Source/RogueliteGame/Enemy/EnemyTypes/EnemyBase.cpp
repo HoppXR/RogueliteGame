@@ -29,7 +29,6 @@ void AEnemyBase::BeginPlay()
 	HealthBarWidgetComponent->SetWidgetClass(HealthBarWidgetClass);
 	HealthBarWidget = Cast<UHealthBarWidget>(HealthBarWidgetComponent->GetUserWidgetObject());
 	HealthBarWidget->InitHealthPercent(Execute_GetHealthPercentage(this));
-	HealthBarWidget->UpdateHealthBar(this);
 }
 
 APatrolRoute* AEnemyBase::GetPatrolRoute_Implementation()

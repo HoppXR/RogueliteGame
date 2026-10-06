@@ -9,79 +9,83 @@ void UHealthBarWidget::UpdateHealthBar(AActor* OwnerActor)
 
 	TargetHealthPercent = IDamageableInterface::Execute_GetHealthPercentage(OwnerActor);
 	
-	// reset damage chunk bar timer so it stops updating when new damage is taken
+	// reset damage chunk when damaged, so it stacks onto the existing damage chunk
+	GetWorld()->GetTimerManager().ClearTimer(DelayTimerHandle);
 	GetWorld()->GetTimerManager().ClearTimer(LerpDamageChunkTimerHandle);
 	
-	if (GetWorld()->GetTimerManager().IsTimerActive(LerpHealthTimerHandle)) return;
-	
-	const float TimePerFrame = 0.016f;
-	GetWorld()->GetTimerManager().SetTimer(
-		LerpHealthTimerHandle,
-		this,
-		&UHealthBarWidget::InterpolateHealth,
-		TimePerFrame,
-		true
-	);
-	
-	FTimerHandle DelayTimerHandle;
-	const float DelayTime = 0.4f;
+	if (!GetWorld()->GetTimerManager().IsTimerActive(LerpHealthTimerHandle))
+	{
+		const float DeltaTime = GetWorld()->GetDeltaSeconds();
+		GetWorld()->GetTimerManager().SetTimer(
+			LerpHealthTimerHandle,
+			this,
+			&UHealthBarWidget::InterpolateHealth,
+			DeltaTime,
+			true
+		);
+	}
 	
 	GetWorld()->GetTimerManager().SetTimer(
 		DelayTimerHandle,
 		this,
 		&UHealthBarWidget::OnDamageChunkDelayFinished,
-		DelayTime,
+		DamageChunkDelay,
 		false
 	);
 }
 
 void UHealthBarWidget::InterpolateHealth()
 {
-	const float TimerDeltaTime = 0.016f; // 60 fps
-	const float InterpSpeed = 10.0f;
+	FProgressBarInterpInfo VisibleHealthInterpInfo;
+	VisibleHealthInterpInfo.CurrentPercent = VisibleHealthPercent;
+	VisibleHealthInterpInfo.TargetPercent = TargetHealthPercent;
+	VisibleHealthInterpInfo.LerpSpeed = VisibleHealthLerpSpeed;
+	VisibleHealthInterpInfo.ProgressBar = HealthBar;
+	VisibleHealthInterpInfo.LerpTimerHandle = LerpHealthTimerHandle;
 	
-	VisibleHealthPercent = FMath::FInterpTo(VisibleHealthPercent, TargetHealthPercent, TimerDeltaTime, InterpSpeed);
+	VisibleHealthPercent = InterpolateProgressBar(VisibleHealthInterpInfo);
+}
+
+void UHealthBarWidget::InterpolateDamageChunk()
+{
+	FProgressBarInterpInfo DamageChunkInterpInfo;
+	DamageChunkInterpInfo.CurrentPercent = DamageChunkPercent;
+	DamageChunkInterpInfo.TargetPercent = VisibleHealthPercent;
+	DamageChunkInterpInfo.LerpSpeed = DamageChunkLerpSpeed;
+	DamageChunkInterpInfo.ProgressBar = DamageChunkBar;
+	DamageChunkInterpInfo.LerpTimerHandle = LerpDamageChunkTimerHandle;
 	
-	HealthBar->SetPercent(VisibleHealthPercent);
-	
-	// stops timer once visible health value gets close enough to real value
-	if (FMath::IsNearlyEqual(VisibleHealthPercent, TargetHealthPercent, 0.001f))
-	{
-		VisibleHealthPercent = TargetHealthPercent;
-		HealthBar->SetPercent(VisibleHealthPercent);
-		
-		GetWorld()->GetTimerManager().ClearTimer(LerpHealthTimerHandle);
-	}
+	DamageChunkPercent = InterpolateProgressBar(DamageChunkInterpInfo);
 }
 
 void UHealthBarWidget::OnDamageChunkDelayFinished()
 {
 	if (GetWorld()->GetTimerManager().IsTimerActive(LerpDamageChunkTimerHandle)) return;
 	
-	const float TimePerFrame = 0.016f;
+	const float DeltaTime = GetWorld()->GetDeltaSeconds();
 	GetWorld()->GetTimerManager().SetTimer(
 		LerpDamageChunkTimerHandle,
 		this,
 		&UHealthBarWidget::InterpolateDamageChunk,
-		TimePerFrame,
+		DeltaTime,
 		true
 	);
 }
 
-void UHealthBarWidget::InterpolateDamageChunk()
+float UHealthBarWidget::InterpolateProgressBar(FProgressBarInterpInfo& InterpInfo)
 {
-	const float TimerDeltaTime = 0.016f; // 60 fps
-	const float InterpSpeed = 7.0f;
+	const float DeltaTime = GetWorld()->GetDeltaSeconds();
+	float NewPercent = FMath::FInterpTo(InterpInfo.CurrentPercent, InterpInfo.TargetPercent, DeltaTime, InterpInfo.LerpSpeed);
 	
-	DamageChunkPercent = FMath::FInterpTo(DamageChunkPercent, VisibleHealthPercent, TimerDeltaTime, InterpSpeed);
+	InterpInfo.ProgressBar->SetPercent(NewPercent);
 	
-	DamageChunkBar->SetPercent(DamageChunkPercent);
-	
-	if (FMath::IsNearlyEqual(DamageChunkPercent, VisibleHealthPercent, 0.001f))
+	if (FMath::IsNearlyEqual(NewPercent, InterpInfo.TargetPercent, 0.001f))
 	{
-		DamageChunkPercent = VisibleHealthPercent;
-		DamageChunkBar->SetPercent(DamageChunkPercent);
+		NewPercent = InterpInfo.TargetPercent;
+		InterpInfo.ProgressBar->SetPercent(NewPercent);
 		
-		GetWorld()->GetTimerManager().ClearTimer(LerpDamageChunkTimerHandle);
+		GetWorld()->GetTimerManager().ClearTimer(InterpInfo.LerpTimerHandle);
 	}
+	
+	return NewPercent;
 }
