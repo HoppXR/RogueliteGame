@@ -93,7 +93,6 @@ USTRUCT(BlueprintType, Blueprintable)
 struct FUpgradeData
 {
 	GENERATED_BODY()
-
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	EUpgradeType UpgradeType = EUpgradeType::FlatDamage;

@@ -31,10 +31,11 @@ void UUpgradeComponent::ApplyModifiers(FUpgradeData UpgradeData, ABaseWeaponComp
 		CurWeapon->WeaponUpgradeData.AttackSpeedIncrease += UpgradeData.ModValue;
 		break;
 	case EUpgradeType::ProjectileCount:
-		CurWeapon->WeaponUpgradeData.ProjectileCountModifer;
+		CurWeapon->WeaponUpgradeData.ProjectileCountModifer += UpgradeData.ModValue;
 		break;
 	case EUpgradeType::MagazineSize:
-		CurWeapon->WeaponUpgradeData.MagazineSizeIncrease;
+		
+		CurWeapon->WeaponUpgradeData.MagazineSizeIncrease += UpgradeData.ModValue;
 		break;
 	case EUpgradeType::ReserveAmmo:
 		break;
@@ -50,7 +51,10 @@ void UUpgradeComponent::ApplyModifiers(FUpgradeData UpgradeData, ABaseWeaponComp
 void UUpgradeComponent::CalculateUpgradeModifiers(FWeaponUpgradeData UpgradeData, ABaseWeaponComp* CurWeapon)
 {
 	CurWeapon->CurDamage = CurWeapon->WeaponData->Damage + UpgradeData.AdditiveDamageIncrease * UpgradeData.MultiplicativeDamageIncrease; 
-	CurWeapon->CurAttackRate = CurWeapon->WeaponData-> AttackSpeed - UpgradeData.AttackSpeedIncrease;
+	if (CurWeapon->WeaponData-> AttackSpeed - UpgradeData.AttackSpeedIncrease >= 0)
+	{
+		CurWeapon->CurAttackRate = CurWeapon->WeaponData-> AttackSpeed - UpgradeData.AttackSpeedIncrease;
+	}
 	if (CurWeapon->Implements<URangedWeapon>())
 	{
 		Cast<ARangedWeaponComp>(CurWeapon)->CurShotsPerClick = Cast<ARangedWeaponComp>(CurWeapon)->RangedWeaponData-> ShotsPerClick + UpgradeData.ProjectileCountModifer;

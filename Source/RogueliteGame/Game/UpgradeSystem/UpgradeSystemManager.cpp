@@ -58,12 +58,15 @@ ERarity AUpgradeSystemManager::CheckRarity()
 bool AUpgradeSystemManager::GetModiferValue(ERarity Rarity, EUpgradeType Type, float &Modifier)
 {
 	if (UpgradeModifiers.FindModiferValues(Rarity, Type).Rarity == ERarity::None ) return false;
+	
 	Modifier = FMath::RandRange(UpgradeModifiers.FindModiferValues(Rarity, Type).MinValue,UpgradeModifiers.FindModiferValues(Rarity, Type).MaxValue);
+	
 	if (Type == EUpgradeType::ProjectileCount || Type == EUpgradeType::MagazineSize)
 	{
 		Modifier = FMath::RoundToInt(Modifier);
 		return true;
 	}
+	
 	Modifier = FMath::RoundToFloat(Modifier * 1000 ) / 1000 ;
 	return true;
 }
@@ -87,6 +90,10 @@ void AUpgradeSystemManager::UpgradeGenerationLoop(bool& bSpawnedSucessfully, FUp
 			NewUpgradeData.Rarity = Rarity;
 			RemoveFromAvailableUpgradeTypes(NewUpgradeData.UpgradeType);
 			bSpawnedSucessfully = true;
+		}
+		else
+		{
+			GEngine -> AddOnScreenDebugMessage(-1, 199.0f, FColor::Black, "Dupe generated ");
 		}
 	}
 	UpgradePool.Add(NewUpgradeData);

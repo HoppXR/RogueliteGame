@@ -41,6 +41,7 @@ void ARangedWeaponComp::Fire_Implementation()
 
 void ARangedWeaponComp::Reload_Implementation()
 {
+	if (CurAmmo >= CurMagSize) return;
 	ReloadController->TriggerComponent();
 }
 

@@ -52,8 +52,8 @@ void APlayerCharacterBase::BeginPlay()
 	if (LevelUpHandler)
 	{
 		GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Cyan, "LevelUpHandler");
-	}*/
-}
+		}*/
+	}
 
 void APlayerCharacterBase::Tick(float DeltaTime)
 {
@@ -85,7 +85,13 @@ void APlayerCharacterBase::NotifyActorBeginOverlap(AActor* OtherActor)
 		
 		if (InteractionComponent->HasMultipleInteractables() && !GetWorldTimerManager().IsTimerActive(ClosestCheckTimer))
 		{
-			GetWorldTimerManager().SetTimer(ClosestCheckTimer, this , &APlayerCharacterBase::AlertCheckForClosest, 0.40f, true );
+			const float DeltaTime = GetWorld()->GetDeltaSeconds();
+			GetWorldTimerManager().SetTimer(
+				ClosestCheckTimer, 
+				this ,
+				&APlayerCharacterBase::AlertCheckForClosest, 
+				DeltaTime, 
+				true );
 		}
 		else
 		{
@@ -103,6 +109,7 @@ void APlayerCharacterBase::NotifyActorEndOverlap(AActor* OtherActor)
 	if (AInteractableBase* Interactable = Cast<AInteractableBase>(OtherActor))
 	{
 		InteractionComponent->RemoveInteractable(Interactable);
+		
 		if (!InteractionComponent->HasInteractables())
 		{
 			GetWorldTimerManager().ClearTimer(ClosestCheckTimer);
@@ -113,6 +120,7 @@ void APlayerCharacterBase::NotifyActorEndOverlap(AActor* OtherActor)
 
 void APlayerCharacterBase::AlertCheckForClosest()
 {
+	if (!InteractionComponent->HasMultipleInteractables()) GetWorldTimerManager().ClearTimer(ClosestCheckTimer);
 	InteractionComponent->CheckForClosestInteractableDelegate.Broadcast();
 	GEngine->AddOnScreenDebugMessage(-1, 1.0f,FColor::Cyan,"Checking for closest");
 }
