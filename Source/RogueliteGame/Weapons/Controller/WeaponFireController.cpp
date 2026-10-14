@@ -34,7 +34,7 @@ void UWeaponFireController::SetBulletSpread(ARangedWeaponComp* CurRangedWeapon, 
 void UWeaponFireController::TriggerComponent()
 {
 	
-	if (FireCD || OwnerPlayer->AbilitySystemComponent->HasMatchingGameplayTag(FGameplayTag::RequestGameplayTag(FName("CD.Reload")))) return;
+	if (OwnerPlayer->GetAbilitySystemComponent()->HasMatchingGameplayTag(FGameplayTag::RequestGameplayTag(FName("CD.Fire"))) || OwnerPlayer->GetAbilitySystemComponent()->HasMatchingGameplayTag(FGameplayTag::RequestGameplayTag(FName("CD.Reload")))) return;
 
 	UWeaponManager* WeaponManager = OwnerPlayer->GetComponentByClass<UWeaponManager>();
 	ARangedWeaponComp* CurRangedWeapon = Cast<ARangedWeaponComp>(WeaponManager->CurWeapon);
@@ -60,18 +60,25 @@ void UWeaponFireController::TriggerComponent()
 			SpawnTransform.SetRotation(FRotator(BulletDir ).Quaternion());
 			WeaponManager->ReturnBulletPool()->SpawnFromPool(SpawnTransform);
 		}
-			GetWorld()->GetTimerManager().SetTimer(FireCDHandle, this, &UWeaponFireController::EndCD,
-			                                       CurRangedWeapon->CurAttackRate, false);
-		FireCD = true;
+			FGameplayEffectContextHandle ContextHandle = OwnerPlayer-> GetAbilitySystemComponent() -> MakeEffectContext() ; 
+		    FGameplayEffectSpecHandle SpecHandle = OwnerPlayer->GetAbilitySystemComponent()->MakeOutgoingSpec(AttackRate,1,ContextHandle);
+			if (SpecHandle.IsValid())
+			{
+				auto SpecHandlePointer = SpecHandle.Data.Get();
+				SpecHandlePointer->SetSetByCallerMagnitude(FGameplayTag::RequestGameplayTag("CD.Fire"), CurRangedWeapon->CurAttackRate);
+				OwnerPlayer->GetAbilitySystemComponent()->ApplyGameplayEffectSpecToSelf(*SpecHandle.Data.Get(),OwnerPlayer->GetAbilitySystemComponent()->GetPredictionKeyForNewAction());
+			
+			}
+			else
+			{
+				GEngine->AddOnScreenDebugMessage(-1, 100.0f, FColor::Black,"Spec Handle is null");
+			}
+		
+		if (CurRangedWeapon->CurAmmo == 0) OwnerPlayer->Reload();
 	}
-	else
-	{
-		OwnerPlayer->Reload();
-	}
+
+	
+	
 }
 
-void UWeaponFireController::EndCD()
-{
-	GetWorld()->GetTimerManager().ClearTimer(FireCDHandle);
-	FireCD = false;
-}
+

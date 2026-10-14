@@ -27,8 +27,8 @@ void UWeaponManager::EquipSelectedWeapon(ABaseWeaponComp* SelectedWeapon)
 	{
 		UnequipWeapon();
 		SetCurWeaponData(SelectedWeapon);
-		CurOwner->UILink->UpdateWeaponName(SelectedWeapon->WeaponData->WeaponName);
-		
+		CurOwner->UILink->UpdateEquippedHighlight(SelectedWeapon->WeaponData->IndexVal, false);
+
 	}
 
 }
@@ -64,6 +64,7 @@ void UWeaponManager::EquipWeaponFromInv(int SelectedWeapon)
 	default:
 		GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Cyan, "Error out of bounds, selected weapon");
 	}
+
 }
 
 void UWeaponManager::AddWeapon(TSubclassOf<ABaseWeaponComp> WeaponToAdd)
@@ -150,10 +151,12 @@ void UWeaponManager::UnequipWeapon()
 {
 	if (CurWeaponMesh)
 	{
+		CurOwner->UILink->UpdateEquippedHighlight(CurWeapon->WeaponData->IndexVal, true);
 		CurWeaponMesh->SetVisibility(false, true);
 		CurWeapon = nullptr;
 		CurWeaponMesh = nullptr;
 		CurOwner->RemoveAbilites(CurGrantedAbilities);
+
 	}
 }
 

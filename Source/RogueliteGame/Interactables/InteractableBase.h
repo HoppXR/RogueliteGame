@@ -4,6 +4,7 @@
 #include "CoreMinimal.h"
 #include "Components/WidgetComponent.h"
 #include "GameFramework/Actor.h"
+#include "RogueliteGame/MouseInteractions.h"
 #include "RogueliteGame/Interfaces/Interactable.h"
 #include "RogueliteGame/Game/CustomGameInstance.h"
 #include "RogueliteGame/UI/InteractableUI.h"
@@ -24,6 +25,9 @@ protected:
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
 	UWidgetComponent* InteractPrompt;
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+	FHoverOverProperties FHoverOverProperties;
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	FName InteractableName; 

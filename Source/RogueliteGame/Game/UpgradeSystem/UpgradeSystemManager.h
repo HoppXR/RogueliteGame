@@ -28,6 +28,9 @@ public:
 	UPROPERTY(BlueprintReadOnly)
 	TArray<FUpgradeData> UpgradePool;
 	
+	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly)
+	int DefaultUpgradeCardsToGenerate;
+	
 protected:
 	virtual void BeginPlay() override;
 

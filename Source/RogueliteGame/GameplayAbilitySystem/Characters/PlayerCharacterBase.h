@@ -21,6 +21,9 @@
 class UInteractionCompoment;
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FUpdateAmmoDelegate, int, NewCurAmmo, int, NewReserveAmmo);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FUpdateModifers,FWeaponUpgradeData, NewWeaponUpgradeData, ABaseWeaponComp*, CurWeapon);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FUpdateCursor, FLinearColor, NewColor, bool , bShouldBeStored,bool, shouldBeIntrupted );
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FUpdateHoverObjCount,bool , b_IsRemoving);
+
 
 class UUILink;
 
@@ -46,11 +49,17 @@ public:
 	
 	virtual void NotifyActorEndOverlap(AActor* OtherActor) override;
 	
+	
 	UPROPERTY(BlueprintAssignable, Category = "Events", BlueprintCallable)
 	FUpdateAmmoDelegate UpdateAmmo;
 	
 	UPROPERTY(BlueprintAssignable, Category = "Events", BlueprintCallable)
 	FUpdateModifers UpdateModifiers;
+
+	UPROPERTY(BlueprintAssignable, Category = "Events", BlueprintCallable)
+	FUpdateCursor UpdateCursor;
+	UPROPERTY(BlueprintAssignable, Category = "Events", BlueprintCallable)
+	FUpdateHoverObjCount UpdateHoverObjCount;
 	
 	//This is temp
 	FVector LastValidPos; 
@@ -114,9 +123,6 @@ public:
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "AbilitySystem")
 	TArray<TSubclassOf<UGameplayAbility>> StartingAbilities;
-
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "AbilitySystem")
-	UCharacterBaseAttribute* BaseAttributeSet;
 	
 	virtual UAbilitySystemComponent* GetAbilitySystemComponent() const override;
 	

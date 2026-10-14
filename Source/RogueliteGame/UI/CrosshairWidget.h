@@ -6,6 +6,8 @@
 #include "Blueprint/UserWidget.h"
 #include "CrosshairWidget.generated.h"
 
+class URadialProgressBar;
+class UImage;
 /**
  * 
  */
@@ -13,5 +15,14 @@ UCLASS()
 class ROGUELITEGAME_API UCrosshairWidget : public UUserWidget
 {
 	GENERATED_BODY()
+public:
+	UPROPERTY(BlueprintReadOnly, meta=(BindWidget))
+	UImage* CrosshairImage;
+	
+	UPROPERTY(BlueprintReadOnly, meta=(BindWidget))
+	URadialProgressBar* RadialProgressBar;
+	
+	UFUNCTION(BlueprintCallable)
+	void ChangeCrosshairColor(FLinearColor NewColor);
 	
 };

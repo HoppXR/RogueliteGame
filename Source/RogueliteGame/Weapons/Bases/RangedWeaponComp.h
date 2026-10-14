@@ -54,6 +54,9 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	int CurMagSize;
 	
+	UPROPERTY(BlueprintReadOnly)
+	int RemainingAmmo;
+	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	TSubclassOf<APooledActor> CurNormalBullet;
 

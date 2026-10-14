@@ -11,7 +11,8 @@ void UUILink::BeginPlay()
 	Super::BeginPlay();
 	
 	UCustomGameInstance::GetMainPlayer()->UpdateAmmo.AddUniqueDynamic(this, &UUILink::UpdateAmmoUI);
-	
+	UCustomGameInstance::GetMainPlayer()->UpdateHoverObjCount.AddUniqueDynamic(this, &UUILink::UUILink::UpdateHoveredObjectCount);
+
 	// create widget classes in here and bind delegates
 }
 
@@ -25,9 +26,21 @@ void UUILink::ShowAmmoUI(bool bHide)
 	PlayerHudUi->ShowAmmoUI(bHide);
 }
 
-void UUILink::UpdateWeaponName(FName NewName)
+void UUILink::UpdateHoveredObjectCount(bool bIsRemoving)
 {
-	PlayerHudUi->UpdateNameText(NewName);
+	if (bIsRemoving)
+	{
+		HoveredOverObjectCount--;
+	}
+	else
+	{
+		HoveredOverObjectCount++;
+	}
+}
+
+void UUILink::UpdateEquippedHighlight(int EquippedHighlight, bool bIsUnEquipping)
+{
+	PlayerHudUi->UpdateEquippedWeaponHighlight(EquippedHighlight, bIsUnEquipping);
 }
 
 

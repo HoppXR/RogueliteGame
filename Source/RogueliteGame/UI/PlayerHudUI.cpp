@@ -7,6 +7,8 @@ void UPlayerHudUI::NativeConstruct()
 {
 	Super::NativeConstruct();
 	WeaponDetailPanel -> SetVisibility(ESlateVisibility::Collapsed);
+	NameBlocks = {NameBlock1, NameBlock2, NameBlock3};
+
 	
 	
 	
@@ -37,14 +39,22 @@ void UPlayerHudUI::UpdateAmmoCounterText(int NewCurAmmo, int NewReserveAmmo)
 	AmmoCounterText->SetText(FText::Format(NSLOCTEXT("Game", "AmmoCount", "{0} / {1}"),NewCurAmmo, NewReserveAmmo));
 }
 
-void UPlayerHudUI::UpdateNameText(FName NewName)
+void UPlayerHudUI::UpdateEquippedWeaponHighlight(int EquippedWeapon, bool bIsUnEquipping)
 {
-	if (!WeaponNameText)
+	if (NameBlocks[EquippedWeapon])
 	{
-		GEngine->AddOnScreenDebugMessage(-1,1.0f, FColor::Green,"WeaponName Null");
-		return;
+		FSlateFontInfo FontInfo = NameBlocks[EquippedWeapon]->GetFont();
+	
+		FontInfo.OutlineSettings.OutlineColor = FColor::Blue;
+		FontInfo.OutlineSettings.OutlineSize = 2 ;
+		if (bIsUnEquipping)
+		{
+			FontInfo.OutlineSettings.OutlineColor = FColor::Black;
+			FontInfo.OutlineSettings.OutlineSize = 1;
+		}
+		NameBlocks[EquippedWeapon]-> SetFont(FontInfo);
 	}
-	WeaponNameText->SetText(FText::FromName(NewName));
+	
 }
 
 

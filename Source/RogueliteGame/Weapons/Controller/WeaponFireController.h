@@ -6,9 +6,7 @@
 #include "WeaponFireController.generated.h"
 
 
-
-
-UCLASS(ClassGroup=(Custom), meta=(BlueprintSpawnableComponent))
+UCLASS()
 class ROGUELITEGAME_API UWeaponFireController : public UWeaponController
 {
 	GENERATED_BODY()
@@ -16,13 +14,9 @@ class ROGUELITEGAME_API UWeaponFireController : public UWeaponController
 public:
 	UWeaponFireController();
 	
+	
+	
 	virtual void BeginPlay() override;
-	
-	UPROPERTY()
-	bool FireCD;
-	
-	UPROPERTY()
-	FTimerHandle FireCDHandle;
 
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType,FActorComponentTickFunction* ThisTickFunction) override;
 	
@@ -32,5 +26,4 @@ public:
 	
 	virtual void TriggerComponent() override;
 	
-	void EndCD();
 };

@@ -19,4 +19,7 @@ public:
 	virtual void SetUpController(APlayerCharacterBase* Owner, USkeletalMeshComponent* OwnerSkeletalMesh) override;
 	
 	virtual void TriggerComponent() override;
+	
+	UFUNCTION(BlueprintCallable)
+	void ReloadMag(ARangedWeaponComp* CurWeapon);
 };

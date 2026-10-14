@@ -32,3 +32,21 @@ void UWeaponReloadController::TriggerComponent()
 		OwnerPlayer->GetAbilitySystemComponent()->HandleGameplayEvent(Data.EventTag, &Data);
 	}
 }
+
+void UWeaponReloadController::ReloadMag(ARangedWeaponComp* CurWeapon)
+{
+	CurWeapon->RemainingAmmo = CurWeapon->CurAmmo;
+	
+	if (CurWeapon->RemainingAmmo < CurWeapon->CurMagSize  && !CurWeapon->CurReserveAmmo - (CurWeapon->CurMagSize - CurWeapon->RemainingAmmo) < 0 )
+	{
+		CurWeapon->CurAmmo = CurWeapon->CurMagSize;
+		CurWeapon->CurReserveAmmo -= CurWeapon->CurMagSize - CurWeapon->RemainingAmmo;
+	}
+	else
+	{
+		CurWeapon->CurAmmo = CurWeapon->CurReserveAmmo;
+		CurWeapon->CurReserveAmmo = 0;
+	}
+	OwnerPlayer->UpdateAmmo.Broadcast(CurWeapon->CurAmmo, CurWeapon->CurReserveAmmo);
+
+}

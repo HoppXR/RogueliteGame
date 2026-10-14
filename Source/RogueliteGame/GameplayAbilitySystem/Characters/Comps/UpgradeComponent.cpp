@@ -3,6 +3,7 @@
 #include "UpgradeComponent.h"
 #include "RogueliteGame/Game/CustomGameInstance.h"
 #include "RogueliteGame/Game/UpgradeSystem/UpgradeSystemManager.h"
+#include "RogueliteGame/Weapons/Controller/WeaponReloadController.h"
 
 
 UUpgradeComponent::UUpgradeComponent()
@@ -34,7 +35,6 @@ void UUpgradeComponent::ApplyModifiers(FUpgradeData UpgradeData, ABaseWeaponComp
 		CurWeapon->WeaponUpgradeData.ProjectileCountModifer += UpgradeData.ModValue;
 		break;
 	case EUpgradeType::MagazineSize:
-		
 		CurWeapon->WeaponUpgradeData.MagazineSizeIncrease += UpgradeData.ModValue;
 		break;
 	case EUpgradeType::ReserveAmmo:
@@ -58,8 +58,10 @@ void UUpgradeComponent::CalculateUpgradeModifiers(FWeaponUpgradeData UpgradeData
 	if (CurWeapon->Implements<URangedWeapon>())
 	{
 		Cast<ARangedWeaponComp>(CurWeapon)->CurShotsPerClick = Cast<ARangedWeaponComp>(CurWeapon)->RangedWeaponData-> ShotsPerClick + UpgradeData.ProjectileCountModifer;
-		Cast<ARangedWeaponComp>(CurWeapon)->CurMagSize = Cast<ARangedWeaponComp>(CurWeapon)->RangedWeaponData->MagSize + UpgradeData.MagazineSizeIncrease;
 		
+		if (Cast<ARangedWeaponComp>(CurWeapon)->CurMagSize >= Cast<ARangedWeaponComp>(CurWeapon)->RangedWeaponData->MagSize + UpgradeData.MagazineSizeIncrease) return;
+		Cast<ARangedWeaponComp>(CurWeapon)->CurMagSize = Cast<ARangedWeaponComp>(CurWeapon)->RangedWeaponData->MagSize + UpgradeData.MagazineSizeIncrease;
+		Cast<ARangedWeaponComp>(CurWeapon)->ReloadController->ReloadMag(Cast<ARangedWeaponComp>(CurWeapon));
 	}
 }
 

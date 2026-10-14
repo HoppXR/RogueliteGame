@@ -17,7 +17,6 @@ APlayerCharacterBase::APlayerCharacterBase()
 	GetCharacterMovement()->BrakingDecelerationFalling = 1500.0f;
 	
 	/** TODO: Remove */
-	BaseAttributeSet = CreateDefaultSubobject<UCharacterBaseAttribute>(TEXT("BaseAttributeSet"));
 	AbilitySystemComponent = CreateDefaultSubobject<UAbilitySystemComponent>(TEXT("AbilitySystemComponent"));
 	UpgradeComponent = CreateDefaultSubobject<UUpgradeComponent>(TEXT("UpgradeComponent"));
 
@@ -188,7 +187,7 @@ void APlayerCharacterBase::SetupPlayerInputComponent(UInputComponent* PlayerInpu
 	UEnhancedInputLocalPlayerSubsystem* Subsystem = ULocalPlayer::GetSubsystem<UEnhancedInputLocalPlayerSubsystem>(PlayerController->GetLocalPlayer());
 	Subsystem->ClearAllMappings();
 	Subsystem->AddMappingContext(InputMappingContext, 1);
-
+	
 	UEnhancedInputComponent* EnhancedInputComponent = Cast<UEnhancedInputComponent>(PlayerInputComponent);
 	
 	if (!InputDataAsset) return;
@@ -201,6 +200,8 @@ void APlayerCharacterBase::SetupPlayerInputComponent(UInputComponent* PlayerInpu
 	EnhancedInputComponent->BindAction(InputDataAsset->Dash, ETriggerEvent::Started, this, &APlayerCharacterBase::Dash);
 	
 	PlayerController->SetShowMouseCursor(true);
+	PlayerController-> bEnableMouseOverEvents = true;
+	PlayerController-> bEnableClickEvents = true;
 }
 
 FVector APlayerCharacterBase::ReturnCursorPosition()
@@ -222,6 +223,10 @@ void APlayerCharacterBase::Equip(const FInputActionValue& Value)
 {
 	WeaponsManager->EquipWeaponFromInv(Value.Get<float>() - 1);
 	UpdateModifiers.Broadcast(WeaponsManager->CurWeapon->WeaponUpgradeData, WeaponsManager->CurWeapon);
+	
+	FGameplayTagContainer tagsToCancel;
+	tagsToCancel.AddTag(FGameplayTag::RequestGameplayTag(FName("CD.Reload")));
+	GetAbilitySystemComponent()->RemoveActiveEffectsWithGrantedTags(tagsToCancel);
 }
 
 

@@ -18,7 +18,9 @@ class ROGUELITEGAME_API UUILink : public UActorComponent
 public:
 	UUILink();
 	
-	virtual void BeginPlay() override;
+	UPROPERTY(Blueprintable, VisibleAnywhere,BlueprintReadWrite)
+	int HoveredOverObjectCount; 
+	
 
 protected:
 	UPROPERTY(Blueprintable, VisibleAnywhere,BlueprintReadWrite)
@@ -30,7 +32,12 @@ protected:
 	UPROPERTY(Blueprintable, VisibleAnywhere,BlueprintReadWrite)    
 	UCrosshairWidget* PlayerCrosshair;
 	
+	
+	
 public:
+
+	virtual void BeginPlay() override;
+
 	UFUNCTION(BlueprintCallable)
 	void UpdateAmmoUI(int NewCurAmmo, int NewReserveAmmo);
 	
@@ -38,7 +45,8 @@ public:
 	void ShowAmmoUI(bool bHide);
 	
 	UFUNCTION(BlueprintCallable)
-	void UpdateWeaponName(FName NewName);
-	
-	
+	void UpdateHoveredObjectCount(bool bIsRemoving);
+
+	UFUNCTION(BlueprintCallable)
+	void UpdateEquippedHighlight(int EquippedHighlight, bool bIsUnEquipping);
 };

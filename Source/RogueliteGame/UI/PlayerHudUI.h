@@ -11,6 +11,8 @@
  */
 
 
+class ABaseWeaponComp;
+
 UCLASS()
 class ROGUELITEGAME_API UPlayerHudUI : public UUserWidget
 {
@@ -23,8 +25,17 @@ public:
 	UPROPERTY(BlueprintReadWrite, meta = (BindWidget))
 	UCanvasPanel* WeaponDetailPanel;
 	
-	UPROPERTY(BlueprintReadWrite, meta = (BindWidget))
-	UTextBlock* WeaponNameText;
+	UPROPERTY(BlueprintReadOnly, meta = (BindWidget))
+	UTextBlock* NameBlock1;
+	
+	UPROPERTY(BlueprintReadOnly,meta = (BindWidget))
+	UTextBlock* NameBlock2;
+	
+	UPROPERTY(BlueprintReadOnly,meta = (BindWidget))
+	UTextBlock* NameBlock3;
+	
+	UPROPERTY(BlueprintReadOnly)
+	TArray<UTextBlock*> NameBlocks;
 	
 	virtual void NativeConstruct() override;
 	
@@ -34,8 +45,7 @@ public:
 	UFUNCTION(BlueprintCallable)
 	void UpdateAmmoCounterText(int NewCurAmmo, int NewReserveAmmo);
 
-	UFUNCTION(BlueprintCallable)
-	void UpdateNameText(FName NewName);
+	void UpdateEquippedWeaponHighlight(int EquippedWeapon, bool bIsUnEquipping);
 
 	
 };
