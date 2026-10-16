@@ -45,7 +45,11 @@ public:
 	UFUNCTION(BlueprintCallable)
 	void UpdateAmmoCounterText(int NewCurAmmo, int NewReserveAmmo);
 
+	UFUNCTION(BlueprintCallable)
 	void UpdateEquippedWeaponHighlight(int EquippedWeapon, bool bIsUnEquipping);
-
+	
+	UFUNCTION(BlueprintCallable)
+	void ShowAmmoCounterText(bool bIsVisible);
+	
 	
 };

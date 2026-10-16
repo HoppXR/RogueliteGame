@@ -61,6 +61,7 @@ void ABaseWeaponComp::SetUpData()
 	CurDamage = WeaponData->Damage;
 	CurAttackRate = WeaponData->AttackSpeed;
 	CurWeaponName = WeaponData->WeaponName;
+	CurWeaponSocket = WeaponData->WeaponSocket;
 }
 
 void ABaseWeaponComp::OnExpGained(int ExpGained)

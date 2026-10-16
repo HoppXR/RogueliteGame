@@ -50,7 +50,7 @@ void UUpgradeComponent::ApplyModifiers(FUpgradeData UpgradeData, ABaseWeaponComp
 
 void UUpgradeComponent::CalculateUpgradeModifiers(FWeaponUpgradeData UpgradeData, ABaseWeaponComp* CurWeapon)
 {
-	CurWeapon->CurDamage = CurWeapon->WeaponData->Damage + UpgradeData.AdditiveDamageIncrease * UpgradeData.MultiplicativeDamageIncrease; 
+	CurWeapon->CurDamage = CurWeapon->WeaponData->Damage + UpgradeData.AdditiveDamageIncrease *(1 +UpgradeData.MultiplicativeDamageIncrease) ; 
 	if (CurWeapon->WeaponData-> AttackSpeed - UpgradeData.AttackSpeedIncrease >= 0)
 	{
 		CurWeapon->CurAttackRate = CurWeapon->WeaponData-> AttackSpeed - UpgradeData.AttackSpeedIncrease;

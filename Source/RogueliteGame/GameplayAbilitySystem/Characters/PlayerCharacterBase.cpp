@@ -5,6 +5,7 @@
 #include "RogueliteGame/Game/CustomGameInstance.h"
 #include "RogueliteGame/Interfaces/RangedWeapon.h"
 #include "Comps/InteractionCompoment.h"
+#include "RogueliteGame/Interfaces/MeleeWeapon.h"
 
 APlayerCharacterBase::APlayerCharacterBase()
 {
@@ -207,11 +208,11 @@ void APlayerCharacterBase::SetupPlayerInputComponent(UInputComponent* PlayerInpu
 FVector APlayerCharacterBase::ReturnCursorPosition()
 {
 	FHitResult Result;
-	bool HasHit = PlayerController->GetHitResultUnderCursorByChannel(UEngineTypes::ConvertToTraceType(ECC_Visibility), true ,Result);
+	bool HasHit = PlayerController->GetHitResultUnderCursorByChannel(UEngineTypes::ConvertToTraceType(ECC_GameTraceChannel1), true ,Result);
 	if (HasHit)
 	{
-//		GEngine->AddOnScreenDebugMessage(-1, 1.0f ,FColor::Cyan, FString::Printf(TEXT("X: %f  Y: %f"), CursorPos.X, CursorPos.Y));
-		FVector CursorPos = FVector(Result.Location.X, Result.Location.Y, 0);
+		FVector CursorPos = FVector(Result.Location.X, Result.Location.Y,0);
+		//GEngine->AddOnScreenDebugMessage(-1, 1.0f ,FColor::Cyan, FString::Printf(TEXT("X: %f  Y: %f"), CursorPos.X, CursorPos.Y));
 		LastValidPos = CursorPos;
 		return CursorPos;
 	}
@@ -239,9 +240,9 @@ void APlayerCharacterBase::Attack(const FInputActionValue& Value)
 		{
 			IRangedWeapon::Execute_Fire(CurWeapon);
 		}
-		else
+		if (CurWeapon->Implements<UMeleeWeapon>())
 		{
-			GEngine->AddOnScreenDebugMessage(-1, 1, FColor::Cyan, "This is a melee Weapon");
+			IMeleeWeapon::Execute_Slash(CurWeapon);
 		}
 	}
 }
@@ -253,10 +254,6 @@ void APlayerCharacterBase::Reload()
 		if (CurWeapon->Implements<URangedWeapon>())
 		{
 			IRangedWeapon::Execute_Reload(CurWeapon);
-		}
-		else
-		{
-			GEngine->AddOnScreenDebugMessage(-1, 1,FColor::Cyan,"This is a melee Weapon");
 		}
 	}
 }

@@ -36,10 +36,9 @@ public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category= "Weapon Data")
 	FName WeaponSocket;
 	
+	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly, Category= "Weapon Data")
+	UTexture2D* WeaponCursor; 
 	
-	
-	
-	//TO DO : REMOVE THIS 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category= "Weapon Data")
 	TArray<TSubclassOf<UGameplayAbility>> AbilitiesToGrant;
 	

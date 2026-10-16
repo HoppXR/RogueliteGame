@@ -45,10 +45,6 @@ void ARangedWeaponComp::Reload_Implementation()
 	ReloadController->TriggerComponent();
 }
 
-URangedWeaponDataAsset* ARangedWeaponComp::GetWeaponData_Implementation()
-{
-	return RangedWeaponData;
-}
 void ARangedWeaponComp::SpendAmmo()
 {
 	 CurAmmo--; 

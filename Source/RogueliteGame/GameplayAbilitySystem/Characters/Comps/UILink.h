@@ -21,7 +21,9 @@ public:
 	UPROPERTY(Blueprintable, VisibleAnywhere,BlueprintReadWrite)
 	int HoveredOverObjectCount; 
 	
-
+	UPROPERTY(Blueprintable, VisibleAnywhere,BlueprintReadWrite)
+	bool bIsBlockingCursorChange;
+	
 protected:
 	UPROPERTY(Blueprintable, VisibleAnywhere,BlueprintReadWrite)
 	ULevelUpUI* LevelUpUI;
@@ -37,7 +39,10 @@ protected:
 public:
 
 	virtual void BeginPlay() override;
-
+	
+	UFUNCTION(BlueprintCallable,BlueprintNativeEvent)
+	void BlockCursorChange(bool bIsBlocking);
+	
 	UFUNCTION(BlueprintCallable)
 	void UpdateAmmoUI(int NewCurAmmo, int NewReserveAmmo);
 	
@@ -45,8 +50,20 @@ public:
 	void ShowAmmoUI(bool bHide);
 	
 	UFUNCTION(BlueprintCallable)
+	void ShowAmmoCounterText(bool bHide);
+	
+	UFUNCTION(BlueprintCallable)
 	void UpdateHoveredObjectCount(bool bIsRemoving);
 
 	UFUNCTION(BlueprintCallable)
 	void UpdateEquippedHighlight(int EquippedHighlight, bool bIsUnEquipping);
+	
+	UFUNCTION(BlueprintCallable)
+	void ChangeCrosshairSprite(UTexture2D* NewSprite);
+	
+	UFUNCTION(BlueprintCallable)
+	UTexture2D* ReturnPreviousCrosshairSprite();
+	
+	UFUNCTION(BlueprintCallable)
+	UTexture2D* GetCrosshairSprite(FString SpriteName);
 };

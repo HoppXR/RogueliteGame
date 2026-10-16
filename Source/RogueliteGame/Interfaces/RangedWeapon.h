@@ -28,8 +28,7 @@ public:
 	UFUNCTION(BlueprintCallable, BlueprintNativeEvent, Category = "Weapon")
 	void Reload();
 	
-	UFUNCTION(BlueprintCallable, BlueprintNativeEvent, Category = "Weapon")
-	URangedWeaponDataAsset* GetWeaponData();
+
 	
 	
 };

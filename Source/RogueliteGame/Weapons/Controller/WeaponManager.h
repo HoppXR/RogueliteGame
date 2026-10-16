@@ -29,6 +29,9 @@ public:
 	UPROPERTY(EditDefaultsOnly, Category = "Weapons")
 	TSubclassOf<ABaseWeaponComp> ShotgunClass;
 	
+	UPROPERTY(EditDefaultsOnly, Category = "Weapons")
+	TSubclassOf<ABaseWeaponComp> SwordClass;
+	
 	UPROPERTY(BlueprintReadOnly,VisibleAnywhere)
 	AObjectPoolManager* BulletPool;
 	
@@ -40,14 +43,6 @@ public:
 	
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
 	ABaseWeaponComp* MeleeSlot; 
-	
-	// move data to weapon
-	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
-	URangedWeaponDataAsset* CurRangedWeaponData;
-
-	// move data to weapon
-	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
-	UMeleeWeaponDataAsset* CurMeleeWeaponData;
 	
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
 	APlayerCharacterBase* CurOwner;

@@ -30,7 +30,7 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "WeaponController")
 	UWeaponFireController* FireController;
 	
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	UPROPERTY(BlueprintReadOnly)
 	URangedWeaponDataAsset* RangedWeaponData;
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
@@ -70,8 +70,6 @@ public:
 	UFUNCTION()
 	virtual void Reload_Implementation() override;
 	
-	UFUNCTION()
-	virtual URangedWeaponDataAsset* GetWeaponData_Implementation() override;
 	
 	UFUNCTION()
 	void SpendAmmo();

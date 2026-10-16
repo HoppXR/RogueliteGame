@@ -4,6 +4,8 @@
 #include "Kismet/GameplayStatics.h"
 #include "RogueliteGame/Game/ObjectPoolManager.h"
 #include "RogueliteGame/GameplayAbilitySystem/Characters/PlayerCharacterBase.h"
+#include "RogueliteGame/Interfaces/MeleeWeapon.h"
+#include "RogueliteGame/Weapons/Bases/MeleeWeaponComp.h"
 
 UWeaponManager::UWeaponManager()
 {
@@ -28,7 +30,6 @@ void UWeaponManager::EquipSelectedWeapon(ABaseWeaponComp* SelectedWeapon)
 		UnequipWeapon();
 		SetCurWeaponData(SelectedWeapon);
 		CurOwner->UILink->UpdateEquippedHighlight(SelectedWeapon->WeaponData->IndexVal, false);
-
 	}
 
 }
@@ -79,25 +80,18 @@ void UWeaponManager::AddWeapon(TSubclassOf<ABaseWeaponComp> WeaponToAdd)
 	SpawnParams.Owner = CurOwner;
 	bool bIsRanged = false;
 	
-	ABaseWeaponComp* TempWeapon = GetWorld()->SpawnActor<ABaseWeaponComp>(WeaponToAdd, FVector::ZeroVector, FRotator::ZeroRotator,SpawnParams);
+	ABaseWeaponComp* TempWeapon = GetWorld()->SpawnActor<ABaseWeaponComp>(WeaponToAdd, CurOwner->GetActorLocation(), FRotator::ZeroRotator,SpawnParams);
 
 	if (TempWeapon)
 	{
-		bIsRanged = CheckWeaponType(TempWeapon);
+	  CheckWeaponType(TempWeapon);
 	}
 	
-	FAttachmentTransformRules Rules(EAttachmentRule::SnapToTarget, EAttachmentRule::SnapToTarget,
-	                                EAttachmentRule::SnapToTarget, true);
-	EWeaponType TempType = {};
+	FAttachmentTransformRules Rules(EAttachmentRule::SnapToTarget, EAttachmentRule::SnapToTarget,EAttachmentRule::SnapToTarget, true);
 
-	if (bIsRanged)
-	{
-		ARangedWeaponComp* TempRangedComp = Cast<ARangedWeaponComp>(TempWeapon);
-		auto Debug = TempWeapon->AttachToComponent(CurOwner->GetMesh(), Rules, TempRangedComp->CurWeaponSocket);
-		GEngine->AddOnScreenDebugMessage(-1, 1000.0f, FColor::Cyan,FString::Printf(TEXT("Socketed %hhd"), Debug));
-		TempType = TempRangedComp->CurWeaponType;
-	}
-
+	auto Debug = TempWeapon->AttachToComponent(CurOwner->GetMesh(), Rules, TempWeapon->CurWeaponSocket);
+	GEngine->AddOnScreenDebugMessage(-1, 1000.0f, FColor::Cyan, FString::Printf(TEXT("Socketed %hhd"), Debug));
+	
 	GEngine->AddOnScreenDebugMessage(-1, 100.0f, FColor::Cyan, TempWeapon->GetName());
 
 	GEngine->AddOnScreenDebugMessage(-1, 100.0f, FColor::Cyan,FString::Printf(TEXT("Weapon Type %hhd"), TempWeapon->CurWeaponType));
@@ -105,7 +99,7 @@ void UWeaponManager::AddWeapon(TSubclassOf<ABaseWeaponComp> WeaponToAdd)
 	/** Note: if more weapons are added, a replacement system to swap a new item with the old must be added 
 	 *  This is only possible here 
 	 */
-	switch (TempType)
+	switch (TempWeapon->CurWeaponType)
 	{
 	case EWeaponType::Primary:
 		PrimarySlot = TempWeapon;
@@ -133,13 +127,20 @@ void UWeaponManager::SetCurWeaponData(ABaseWeaponComp* Weapon)
 		CurOwner->LevelUpHandler->LinkCurWeapon.Broadcast(CurWeapon);
 		CurOwner->UpdateModifiers.Broadcast(CurWeapon->WeaponUpgradeData, CurWeapon);
 		CurOwner->UILink-> ShowAmmoUI(true);
-	
+		CurOwner->UILink-> ChangeCrosshairSprite(Weapon->WeaponData->WeaponCursor);
 		if (CurWeapon->Implements<URangedWeapon>())
 		{
 			ARangedWeaponComp* CurRangedWeapon = Cast<ARangedWeaponComp>(CurWeapon);
+			CurOwner->UILink->ShowAmmoCounterText(true);
 			CurOwner->UILink->UpdateAmmoUI(CurRangedWeapon->CurAmmo,CurRangedWeapon->CurReserveAmmo );
 		}
-		CheckWeaponType(CurWeapon);
+		else
+		{
+			CurOwner->UILink->ShowAmmoCounterText(false);
+		}
+		
+		CurWeaponMesh->SetVisibility(true, true);
+		CurGrantedAbilities = CurOwner->GrantAbilites(Weapon->WeaponData->AbilitiesToGrant);	
 	}
 	else
 	{
@@ -156,7 +157,6 @@ void UWeaponManager::UnequipWeapon()
 		CurWeapon = nullptr;
 		CurWeaponMesh = nullptr;
 		CurOwner->RemoveAbilites(CurGrantedAbilities);
-
 	}
 }
 
@@ -165,10 +165,10 @@ void UWeaponManager::Delay()
 	if (UCustomGameInstance* CustomGameInstance = UCustomGameInstance::GetCustomGameInstance())
 	{
 		CurOwner = CustomGameInstance->MainPlayer;
+		AddWeapon(SwordClass);
 		AddWeapon(PistolClass);
 		AddWeapon(ShotgunClass);
 		BulletPool = UCustomGameInstance::GetPoolManager();
-		
 		EquipWeaponFromInv(0);
 	
 	}
@@ -183,14 +183,15 @@ bool UWeaponManager::CheckWeaponType(ABaseWeaponComp* SelectedWeapon)
 	}
 	if (SelectedWeapon->Implements<URangedWeapon>())
 	{
-		CurRangedWeaponData = Cast<ARangedWeaponComp>(SelectedWeapon)->RangedWeaponData;
-		if (CurWeapon)
-		{
-			CurWeaponMesh->SetVisibility(true, true);
-			CurGrantedAbilities = CurOwner->GrantAbilites(CurRangedWeaponData->AbilitiesToGrant);
-		}
+		GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Cyan, "SelectedWeapon is Ranged");
 		return true;
 	}
+	if (SelectedWeapon->Implements<UMeleeWeapon>())
+	{
+		GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Cyan, "SelectedWeapon is Melee");
+		return false;
+	}
+	GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Magenta, "SelectedWeapon is neither check code, this shouldn't happen");
 	return false;
 }
 
@@ -207,6 +208,5 @@ UObjectPool* UWeaponManager::ReturnBulletPool()
 FVector UWeaponManager::ReturnBulletSpawnPosition()
 {
 	auto SafetyCheck = CurWeapon -> WeaponTempMesh->GetSocketLocation(Cast<ARangedWeaponComp>(CurWeapon)->MuzzleSocket);
-	
 	return SafetyCheck ;
 }

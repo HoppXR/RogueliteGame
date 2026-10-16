@@ -16,6 +16,7 @@ void UPlayerHudUI::NativeConstruct()
 
 void UPlayerHudUI::ShowAmmoUI(bool bIsVisible)
 {
+	//Note making custom subclass would allow this, and Show ammo counter text to be merged 
 	ESlateVisibility bIsHidden = ESlateVisibility::Collapsed;
 
 	if (bIsVisible)
@@ -24,7 +25,7 @@ void UPlayerHudUI::ShowAmmoUI(bool bIsVisible)
 	}
 	WeaponDetailPanel -> SetVisibility(bIsHidden);
 }
-
+	
 void UPlayerHudUI::UpdateAmmoCounterText(int NewCurAmmo, int NewReserveAmmo)
 {
 	if (!AmmoCounterText)
@@ -56,6 +57,17 @@ void UPlayerHudUI::UpdateEquippedWeaponHighlight(int EquippedWeapon, bool bIsUnE
 	}
 	
 }
+
+void UPlayerHudUI::ShowAmmoCounterText(bool bIsVisible)
+{
+	ESlateVisibility bIsHidden = ESlateVisibility::Collapsed;
+	if (bIsVisible)
+	{
+		bIsHidden = ESlateVisibility::Visible;
+	}
+	AmmoCounterText->SetVisibility(bIsHidden);
+}
+
 
 
 
