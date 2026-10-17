@@ -2,8 +2,8 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
-#include "RogueliteGame/Weapons/Data/Base/BaseWeaponDataAsset.h"
 #include "RogueliteGame/Game/UpgradeSystem/UpgradeSystemStruct.h"
+#include "RogueliteGame/Weapons/Data/Base/BaseWeaponDataAsset.h"
 #include "BaseWeaponComp.generated.h"
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnExpGained, int, ExpGained);
@@ -76,6 +76,9 @@ public:
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Weapon Base")
 	FCurveTableRowHandle CurLevelUpCurve;
+	
+	UPROPERTY(VisibleAnywhere,BlueprintReadOnly, Category = "Weapon Base")
+	TArray<EUpgradeType> CurRestrictedUpgradeTypes;
 	
 	UFUNCTION()
 	void OnExpGained(int ExpGained);

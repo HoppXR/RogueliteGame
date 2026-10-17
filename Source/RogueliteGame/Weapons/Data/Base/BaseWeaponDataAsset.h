@@ -5,6 +5,7 @@
 #include "Engine/DataAsset.h"
 #include "BaseWeaponDataAsset.generated.h"
 
+enum class EUpgradeType : uint8;
 class UGameplayAbility;
 enum class EWeaponType : uint8;
 /**
@@ -46,4 +47,6 @@ public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon Data")
 	FCurveTableRowHandle CurLevelUpCurve;
 	
+	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly, Category = "Weapon Base")
+	TArray<EUpgradeType> RestrictedUpgradeTypes;
 };

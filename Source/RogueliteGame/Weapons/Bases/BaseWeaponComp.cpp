@@ -62,6 +62,7 @@ void ABaseWeaponComp::SetUpData()
 	CurAttackRate = WeaponData->AttackSpeed;
 	CurWeaponName = WeaponData->WeaponName;
 	CurWeaponSocket = WeaponData->WeaponSocket;
+	CurRestrictedUpgradeTypes = WeaponData -> RestrictedUpgradeTypes;
 }
 
 void ABaseWeaponComp::OnExpGained(int ExpGained)

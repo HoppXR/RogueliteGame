@@ -1,5 +1,7 @@
 ﻿#include "UpgradeSystemManager.h"
 
+#include "RogueliteGame/Game/CustomGameInstance.h"
+
 
 AUpgradeSystemManager::AUpgradeSystemManager()
 {
@@ -13,6 +15,7 @@ void AUpgradeSystemManager::BeginPlay()
 	{
 		TotalWeight += WeightedRarity.Value;
 	}
+	
 	for (EUpgradeType UType : TEnumRange<EUpgradeType>())
 	{
 		AvailableUpgradeTypes.Add(UType);
@@ -45,19 +48,21 @@ ERarity AUpgradeSystemManager::CheckRarity()
 		RandValue -= WeightedRarities[static_cast<ERarity>(i)];
 		if (RandValue <= 0)
 		{
-			SpawnCountTracker.Add( static_cast<ERarity>(i),WeightedRarities[static_cast<ERarity>(i)]++);
 			return static_cast<ERarity>(i);
 		}
 		
 	}
-	SpawnCountTracker.Add(ERarity::Common,WeightedRarities[ERarity::Common]++ );
 	return ERarity::Common;
 	
 }
 
 bool AUpgradeSystemManager::GetModiferValue(ERarity Rarity, EUpgradeType Type, float &Modifier)
 {
-	if (UpgradeModifiers.FindModiferValues(Rarity, Type).Rarity == ERarity::None ) return false;
+	if (UpgradeModifiers.FindModiferValues(Rarity, Type).Rarity == ERarity::None )
+	{
+		AvailableUpgradeTypes.Remove(Type);
+		return false;
+	}
 	
 	Modifier = FMath::RandRange(UpgradeModifiers.FindModiferValues(Rarity, Type).MinValue,UpgradeModifiers.FindModiferValues(Rarity, Type).MaxValue);
 	
@@ -83,6 +88,7 @@ void AUpgradeSystemManager::UpgradeGenerationLoop(bool& bSpawnedSucessfully, FUp
 		float Modifier = 0.0f;
 		bool bUseGeneratedValue =  GetModiferValue(Rarity,UpgradeType,Modifier );
 
+	
 		if (bUseGeneratedValue)
 		{
 			NewUpgradeData.ModValue = Modifier;
@@ -95,20 +101,35 @@ void AUpgradeSystemManager::UpgradeGenerationLoop(bool& bSpawnedSucessfully, FUp
 		{
 			GEngine -> AddOnScreenDebugMessage(-1, 199.0f, FColor::Black, "Dupe generated ");
 		}
+		if (Modifier == 0 && AvailableUpgradeTypes.Num() == 0)
+		{
+			GEngine->AddOnScreenDebugMessage(-1,100.0f, FColor::Red, TEXT("No Available Upgrades  found"));
+			return;
+		}
 	}
 	UpgradePool.Add(NewUpgradeData);
 	bSpawnedSucessfully = false;
 }
 
-void AUpgradeSystemManager::GenerateNewUpgrade(int Count)
+void AUpgradeSystemManager::GenerateNewUpgrade(int Count, TArray<EUpgradeType> RestrictedUpgradeTypes)
 {
 	bool bSpawnedSucessfully = false;
 	FUpgradeData NewUpgradeData;
+	
+	
+	for (auto UpgradeType : RestrictedUpgradeTypes)
+	{
+		AvailableUpgradeTypes.Remove(UpgradeType);
+	}
+	
 	for (int i = 0; i < Count; i++)
 	{
 		UpgradeGenerationLoop(bSpawnedSucessfully, NewUpgradeData);
 	}
-	
+	for (auto UpgradeType : RestrictedUpgradeTypes)
+	{
+		AvailableUpgradeTypes.Add(UpgradeType);
+	}
 }
 
 

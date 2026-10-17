@@ -30,6 +30,7 @@ public:
 	
 	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly)
 	int DefaultUpgradeCardsToGenerate;
+
 	
 protected:
 	virtual void BeginPlay() override;
@@ -50,7 +51,7 @@ public:
 	void UpgradeGenerationLoop(bool& bSpawnedSucessfully, FUpgradeData& NewUpgradeData);
 
 	UFUNCTION(BlueprintCallable)
-	void GenerateNewUpgrade(int Count);
+	void GenerateNewUpgrade(int Count, TArray<EUpgradeType> RestrictedUpgradeTypes);
 	
 	UFUNCTION(BlueprintCallable)
 	EUpgradeType GetUpgradeType();

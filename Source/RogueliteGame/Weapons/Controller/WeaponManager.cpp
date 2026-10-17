@@ -30,6 +30,8 @@ void UWeaponManager::EquipSelectedWeapon(ABaseWeaponComp* SelectedWeapon)
 		UnequipWeapon();
 		SetCurWeaponData(SelectedWeapon);
 		CurOwner->UILink->UpdateEquippedHighlight(SelectedWeapon->WeaponData->IndexVal, false);
+		CurOwner->UILink-> ChangeCrosshairSprite(SelectedWeapon->WeaponData->WeaponCursor);
+		
 	}
 
 }
@@ -127,7 +129,6 @@ void UWeaponManager::SetCurWeaponData(ABaseWeaponComp* Weapon)
 		CurOwner->LevelUpHandler->LinkCurWeapon.Broadcast(CurWeapon);
 		CurOwner->UpdateModifiers.Broadcast(CurWeapon->WeaponUpgradeData, CurWeapon);
 		CurOwner->UILink-> ShowAmmoUI(true);
-		CurOwner->UILink-> ChangeCrosshairSprite(Weapon->WeaponData->WeaponCursor);
 		if (CurWeapon->Implements<URangedWeapon>())
 		{
 			ARangedWeaponComp* CurRangedWeapon = Cast<ARangedWeaponComp>(CurWeapon);

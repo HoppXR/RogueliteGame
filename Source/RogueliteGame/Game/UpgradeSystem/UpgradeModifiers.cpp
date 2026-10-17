@@ -22,7 +22,6 @@ FRarityModiferValues FUpgradeModifiers::FindModiferValues(ERarity Rarity, EUpgra
 		{
 			return FRarityModiferValues{.Rarity = ERarity::None,.MinValue = 0,.MaxValue = 0};
 		}
-		
 		return *foundModiferValue;
 	} 
 	return FRarityModiferValues{.Rarity = ERarity::None,.MinValue = 0,.MaxValue = 0};
