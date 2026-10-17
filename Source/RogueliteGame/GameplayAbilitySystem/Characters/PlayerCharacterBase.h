@@ -27,6 +27,8 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FUpdateHoverObjCount,bool , b_IsRemo
 
 class UUILink;
 
+class UUILink;
+
 UCLASS()
 class ROGUELITEGAME_API APlayerCharacterBase : public ACharacter, public IAbilitySystemInterface
 {

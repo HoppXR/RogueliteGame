@@ -14,25 +14,28 @@ EBTNodeResult::Type UBTT_DefaultAttack::ExecuteTask(UBehaviorTreeComponent& Owne
 	
 	if (!SanityCheck(OwnerComp, AIController, PawnController)) return EBTNodeResult::Failed;
 	
+	CachedOwnerComp = &OwnerComp;
+	
 	AEnemyBase* Enemy = Cast<AEnemyBase>(PawnController);
+	
 	if (!Enemy) return EBTNodeResult::Failed;
 	
-	Enemy->OnAttackEnd.AddUObject(this, &UBTT_DefaultAttack::FinishedAttacking, &OwnerComp);
-	Enemy->DefaultAttack();
+	Enemy->OnAttackEnd.AddDynamic(this, &UBTT_DefaultAttack::FinishedAttacking);
+	IEnemyAIInterface::Execute_DefaultAttack(Enemy);
 	
 	return EBTNodeResult::InProgress;
 }
 
-void UBTT_DefaultAttack::FinishedAttacking(UBehaviorTreeComponent* OwnerComp)
+void UBTT_DefaultAttack::FinishedAttacking()
 {
-	if (!OwnerComp) return;
+	if (!CachedOwnerComp) return;
 	
-	AAIController* AIController = OwnerComp->GetAIOwner();
+	AAIController* AIController = CachedOwnerComp->GetAIOwner();
 	if (!AIController) return;
 	
 	AEnemyBase* Enemy = Cast<AEnemyBase>(AIController->GetPawn());
 	if (!Enemy) return;
 		
 	Enemy->OnAttackEnd.RemoveAll(this);
-	FinishLatentTask(*OwnerComp, EBTNodeResult::Succeeded);
+	FinishLatentTask(*CachedOwnerComp, EBTNodeResult::Succeeded);
 }

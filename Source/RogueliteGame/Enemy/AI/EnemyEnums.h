@@ -9,7 +9,7 @@ enum class EAIState : uint8
 	Passive UMETA(DisplayName = "Passive"),
 	Attacking UMETA(DisplayName = "Attacking"),
 	Dead UMETA(DisplayName = "Dead"),
-	Frozen UMETA(DisplayName = "Frozen"),
+	Frozen UMETA(DisplayName = "Frozen")
 };
 
 UENUM(BlueprintType)

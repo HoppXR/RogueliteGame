@@ -9,7 +9,7 @@ AEnemyMelee::AEnemyMelee()
 	SprintingSpeed = 250.f;
 }
 
-void AEnemyMelee::DefaultAttack()
+void AEnemyMelee::DefaultAttack_Implementation()
 {
 	UWorld* World = GetWorld();
 	if (World && AttackHitZone)

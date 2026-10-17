@@ -17,5 +17,8 @@ protected:
 	
 private:
 	UFUNCTION()
-	void FinishedAttacking(UBehaviorTreeComponent* OwnerComp);
+	void FinishedAttacking();
+	
+	UPROPERTY()
+	TObjectPtr<UBehaviorTreeComponent> CachedOwnerComp;
 };

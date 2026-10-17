@@ -25,4 +25,7 @@ public:
 	
 	UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
 	void GetIdealRange(float& OutAttackRadius, float& OutDefendRadius) const;
+	
+	UFUNCTION(BlueprintCallable, BlueprintNativeEvent)
+	void DefaultAttack();
 };
