@@ -75,7 +75,7 @@ void UWeaponFireController::TriggerComponent()
 		{
 			auto SpecHandlePointer = SpecHandle.Data.Get();
 			
-			SpecHandlePointer->SetSetByCallerMagnitude(FGameplayTag::RequestGameplayTag("CD.Fire"),CurRangedWeapon->CurAttackRate);
+			SpecHandlePointer->SetSetByCallerMagnitude(FGameplayTag::RequestGameplayTag("Data.FireCD"),CurRangedWeapon->CurAttackRate);
 			
 			OwnerPlayer->GetAbilitySystemComponent()->ApplyGameplayEffectSpecToSelf(*SpecHandle.Data.Get(), OwnerPlayer->GetAbilitySystemComponent()->GetPredictionKeyForNewAction());
 		}

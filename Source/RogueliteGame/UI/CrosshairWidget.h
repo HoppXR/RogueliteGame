@@ -21,10 +21,11 @@ public:
 	UPROPERTY(BlueprintReadOnly, EditDefaultsOnly)
 	TMap<FString,UTexture2D*> CrosshairSprites;
 
-	UPROPERTY(BlueprintReadOnly)
-	UTexture2D* PreviousSprite;
+	UPROPERTY(BlueprintReadWrite)
+	UTexture2D* PreviousCrosshairSprite;
 	
-	
+	UPROPERTY(BlueprintReadWrite)
+	UTexture2D* CurCrosshairSprite;
 	UPROPERTY(BlueprintReadOnly, meta=(BindWidget))
 	UImage* CrosshairImage;
 	

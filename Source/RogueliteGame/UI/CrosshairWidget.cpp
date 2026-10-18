@@ -12,15 +12,18 @@ void UCrosshairWidget::ChangeCrosshairColor(FLinearColor NewColor)
 
 void UCrosshairWidget::ChangeCrosshairSprite(UTexture2D* NewSprite)
 {
-	PreviousSprite = Cast<UTexture2D>(CrosshairImage->GetBrush().GetResourceObject());
+
+	PreviousCrosshairSprite = CurCrosshairSprite;
 	
-	CrosshairImage->SetBrushFromTexture(NewSprite);
+	CurCrosshairSprite = NewSprite;
+	
+	CrosshairImage->SetBrushFromTexture(CurCrosshairSprite);
 	
 }
 
 UTexture2D* UCrosshairWidget::ReturnPreviousCrosshairSprite()
 {
-	return PreviousSprite;
+	return PreviousCrosshairSprite;
 }
 
 UTexture2D* UCrosshairWidget::GetCrosshairSprite(FString SpriteName)
