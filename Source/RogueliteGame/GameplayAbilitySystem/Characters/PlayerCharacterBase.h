@@ -19,7 +19,7 @@
 #include "PlayerCharacterBase.generated.h"
 
 class UInteractionCompoment;
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FUpdateAmmoDelegate, int, NewCurAmmo, int, NewReserveAmmo);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FUpdateAmmoDelegate, bool, HasInfReserves, int, NewCurAmmo, int, NewReserveAmmo);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FUpdateModifers,FWeaponUpgradeData, NewWeaponUpgradeData, ABaseWeaponComp*, CurWeapon);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FUpdateCursor, FLinearColor, NewColor, bool , bShouldBeStored);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FUpdateHoverObjCount,bool , b_IsRemoving);
@@ -51,6 +51,8 @@ public:
 	
 	virtual void NotifyActorEndOverlap(AActor* OtherActor) override;
 	
+	UFUNCTION(BlueprintCallable)
+	void CancelAllAbilites();
 	
 	UPROPERTY(BlueprintAssignable, Category = "Events", BlueprintCallable)
 	FUpdateAmmoDelegate UpdateAmmo;

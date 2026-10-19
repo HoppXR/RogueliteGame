@@ -10,11 +10,12 @@ void UCrosshairWidget::ChangeCrosshairColor(FLinearColor NewColor)
 	CrosshairImage->SetColorAndOpacity(NewColor);
 }
 
-void UCrosshairWidget::ChangeCrosshairSprite(UTexture2D* NewSprite)
+void UCrosshairWidget::ChangeCrosshairSprite(UTexture2D* NewSprite,bool bShouldBeStored)
 {
-
-	PreviousCrosshairSprite = CurCrosshairSprite;
-	
+	if (bShouldBeStored)
+	{
+		PreviousCrosshairSprite = CurCrosshairSprite;
+	}
 	CurCrosshairSprite = NewSprite;
 	
 	CrosshairImage->SetBrushFromTexture(CurCrosshairSprite);

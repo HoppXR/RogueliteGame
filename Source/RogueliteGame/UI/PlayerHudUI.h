@@ -42,9 +42,11 @@ public:
 	UFUNCTION()
 	void ShowAmmoUI(bool bIsVisible);
 	
-	UFUNCTION(BlueprintCallable)
-	void UpdateAmmoCounterText(int NewCurAmmo, int NewReserveAmmo);
+	UFUNCTION(BlueprintCallable, meta=(AdvancedDisplay = 2))
+	void UpdateAmmoCounterText(bool bHasInfReserves, int NewCurAmmo, int NewReserveAmmo);
 
+	
+	
 	UFUNCTION(BlueprintCallable)
 	void UpdateEquippedWeaponHighlight(int EquippedWeapon, bool bIsUnEquipping);
 	

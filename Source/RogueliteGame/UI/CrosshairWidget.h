@@ -18,7 +18,7 @@ class ROGUELITEGAME_API UCrosshairWidget : public UUserWidget
 public:
 	
 
-	UPROPERTY(BlueprintReadOnly, EditDefaultsOnly)
+	UPROPERTY(BlueprintReadWrite, EditAnywhere)
 	TMap<FString,UTexture2D*> CrosshairSprites;
 
 	UPROPERTY(BlueprintReadWrite)
@@ -36,7 +36,7 @@ public:
 	void ChangeCrosshairColor(FLinearColor NewColor);
 	
 	UFUNCTION(BlueprintCallable)
-	void ChangeCrosshairSprite(UTexture2D* NewSprite);
+	void ChangeCrosshairSprite(UTexture2D* NewSprite, bool bShouldBeStored);
 	
 	UFUNCTION(BlueprintCallable)
 	UTexture2D* ReturnPreviousCrosshairSprite();

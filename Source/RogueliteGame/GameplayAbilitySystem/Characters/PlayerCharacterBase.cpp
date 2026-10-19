@@ -230,6 +230,11 @@ void APlayerCharacterBase::Equip(const FInputActionValue& Value)
 	GetAbilitySystemComponent()->RemoveActiveEffectsWithGrantedTags(tagsToCancel);
 }
 
+void APlayerCharacterBase::CancelAllAbilites()
+{
+	GetAbilitySystemComponent()->CancelAllAbilities();
+}
+
 
 
 void APlayerCharacterBase::Attack(const FInputActionValue& Value)

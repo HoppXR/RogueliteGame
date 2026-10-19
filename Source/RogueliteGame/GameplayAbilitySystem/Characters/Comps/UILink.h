@@ -43,8 +43,8 @@ public:
 	UFUNCTION(BlueprintCallable,BlueprintNativeEvent)
 	void BlockCursorChange(bool bIsBlocking);
 	
-	UFUNCTION(BlueprintCallable)
-	void UpdateAmmoUI(int NewCurAmmo, int NewReserveAmmo);
+	UFUNCTION(BlueprintCallable,meta=(AdvancedDisplay = 2))
+	void UpdateAmmoUI(bool HasInfReserves, int NewCurAmmo, int NewReserveAmmo);
 	
 	UFUNCTION(BlueprintCallable)
 	void ShowAmmoUI(bool bHide);
@@ -59,7 +59,7 @@ public:
 	void UpdateEquippedHighlight(int EquippedHighlight, bool bIsUnEquipping);
 	
 	UFUNCTION(BlueprintCallable)
-	void ChangeCrosshairSprite(UTexture2D* NewSprite);
+	void ChangeCrosshairSprite(UTexture2D* NewSprite, bool bShouldBeStored);
 	
 	UFUNCTION(BlueprintCallable)
 	UTexture2D* ReturnPreviousCrosshairSprite();

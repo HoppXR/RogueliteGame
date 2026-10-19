@@ -30,7 +30,7 @@ void UWeaponManager::EquipSelectedWeapon(ABaseWeaponComp* SelectedWeapon)
 		UnequipWeapon();
 		SetCurWeaponData(SelectedWeapon);
 		CurOwner->UILink->UpdateEquippedHighlight(SelectedWeapon->WeaponData->IndexVal, false);
-		CurOwner->UILink-> ChangeCrosshairSprite(SelectedWeapon->WeaponData->WeaponCursor);
+		CurOwner->UILink-> ChangeCrosshairSprite(SelectedWeapon->WeaponData->WeaponCursor,true);
 		
 	}
 
@@ -133,7 +133,7 @@ void UWeaponManager::SetCurWeaponData(ABaseWeaponComp* Weapon)
 		{
 			ARangedWeaponComp* CurRangedWeapon = Cast<ARangedWeaponComp>(CurWeapon);
 			CurOwner->UILink->ShowAmmoCounterText(true);
-			CurOwner->UILink->UpdateAmmoUI(CurRangedWeapon->CurAmmo,CurRangedWeapon->CurReserveAmmo );
+			CurOwner->UILink->UpdateAmmoUI(CurRangedWeapon->RangedWeaponData->bHasInfiniteReserves,CurRangedWeapon->CurAmmo,CurRangedWeapon->CurReserveAmmo );
 		}
 		else
 		{

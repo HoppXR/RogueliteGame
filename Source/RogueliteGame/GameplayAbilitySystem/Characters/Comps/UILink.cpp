@@ -22,9 +22,9 @@ void UUILink::BlockCursorChange_Implementation(bool bIsBlocking)
 }
 
 
-void UUILink::UpdateAmmoUI(int NewCurAmmo, int NewReserveAmmo)
+void UUILink::UpdateAmmoUI(bool HasInfReserves,int NewCurAmmo, int NewReserveAmmo)
 {
-	PlayerHudUi->UpdateAmmoCounterText(NewCurAmmo, NewReserveAmmo);
+	PlayerHudUi->UpdateAmmoCounterText(HasInfReserves,NewCurAmmo, NewReserveAmmo);
 }
 
 void UUILink::ShowAmmoUI(bool bHide)
@@ -55,9 +55,9 @@ void UUILink::UpdateEquippedHighlight(int EquippedHighlight, bool bIsUnEquipping
 	PlayerHudUi->UpdateEquippedWeaponHighlight(EquippedHighlight, bIsUnEquipping);
 }
 
-void UUILink::ChangeCrosshairSprite(UTexture2D* NewSprite)
+void UUILink::ChangeCrosshairSprite(UTexture2D* NewSprite, bool bShouldBeStored)
 {
-	PlayerCrosshair->ChangeCrosshairSprite(NewSprite);
+	PlayerCrosshair->ChangeCrosshairSprite(NewSprite,bShouldBeStored);
 }
 
 UTexture2D* UUILink::ReturnPreviousCrosshairSprite()

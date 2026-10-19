@@ -49,6 +49,6 @@ void ARangedWeaponComp::SpendAmmo()
 {
 	 CurAmmo--; 
 	APlayerCharacterBase* PlayerCharacter = Cast<APlayerCharacterBase>(CurWeaponOwner); 
-	PlayerCharacter->UpdateAmmo.Broadcast(CurAmmo, CurReserveAmmo);
+	PlayerCharacter->UpdateAmmo.Broadcast(RangedWeaponData->bHasInfiniteReserves,CurAmmo, CurReserveAmmo);
 }
 

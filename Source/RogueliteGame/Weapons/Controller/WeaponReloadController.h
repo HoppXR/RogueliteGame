@@ -20,6 +20,9 @@ public:
 	
 	virtual void TriggerComponent() override;
 	
+	
+	
+	
 	UFUNCTION(BlueprintCallable)
 	void ReloadMag(ARangedWeaponComp* CurWeapon);
 };

@@ -35,18 +35,21 @@ void UWeaponReloadController::TriggerComponent()
 
 void UWeaponReloadController::ReloadMag(ARangedWeaponComp* CurWeapon)
 {
-	CurWeapon->RemainingAmmo = CurWeapon->CurAmmo;
-	
-	if (CurWeapon->RemainingAmmo < CurWeapon->CurMagSize  && !CurWeapon->CurReserveAmmo - (CurWeapon->CurMagSize - CurWeapon->RemainingAmmo) < 0 )
+	if (Cast<ARangedWeaponComp>(CurWeapon)->RangedWeaponData->bHasInfiniteReserves)
 	{
 		CurWeapon->CurAmmo = CurWeapon->CurMagSize;
-		CurWeapon->CurReserveAmmo -= FMath::Clamp(CurWeapon->CurMagSize - CurWeapon->RemainingAmmo, 0.0f,CurWeapon->CurReserveAmmo);
+		
+		OwnerPlayer->UpdateAmmo.Broadcast(Cast<ARangedWeaponComp>(CurWeapon)->RangedWeaponData->bHasInfiniteReserves,CurWeapon->CurAmmo, CurWeapon->CurReserveAmmo);
+		return;
 	}
-	else
+	
+	CurWeapon->RemainingAmmo = CurWeapon->CurAmmo;
+	
+	int AmmoToLoad = CurWeapon->CurMagSize - CurWeapon->RemainingAmmo;
+	if (CurWeapon->RemainingAmmo < CurWeapon->CurMagSize  && !CurWeapon->CurReserveAmmo - (CurWeapon->CurMagSize - CurWeapon->RemainingAmmo) <= 0 && CurWeapon->CurReserveAmmo != 0 )
 	{
-		CurWeapon->CurAmmo = CurWeapon->CurReserveAmmo;
-		CurWeapon->CurReserveAmmo = 0;
+		CurWeapon->CurAmmo += AmmoToLoad;
+		CurWeapon->CurReserveAmmo -= FMath::Min(AmmoToLoad,CurWeapon->CurReserveAmmo);
 	}
-	OwnerPlayer->UpdateAmmo.Broadcast(CurWeapon->CurAmmo, CurWeapon->CurReserveAmmo);
-
+	OwnerPlayer->UpdateAmmo.Broadcast(Cast<ARangedWeaponComp>(CurWeapon)->RangedWeaponData->bHasInfiniteReserves,CurWeapon->CurAmmo, CurWeapon->CurReserveAmmo);
 }

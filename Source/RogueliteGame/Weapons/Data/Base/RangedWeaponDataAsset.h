@@ -46,6 +46,9 @@ public:
 	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly, Category = "Ranged Weapon Data")
 	int ShotsPerClick;
 	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ranged Weapon Data")
+	bool bHasInfiniteReserves;
+	
 	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly, Category = "Ranged Weapon Data", meta=(UIMax = 10.0f , UIMin = -10.0f))
 	FMinMaxValues XSpreadValues;
 
@@ -58,6 +61,5 @@ public:
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ranged Weapon Data")
 	TSubclassOf<APooledActor> NormalBullet;
-	
-	
+
 };
