@@ -113,6 +113,9 @@ bool AEnemyBase::TakeDamage_Implementation(FDamageInfo DamageInfo)
 void AEnemyBase::HandleDeath_Implementation()
 {
 	GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Yellow, TEXT("Default Enemy Death"));
+	
+	// temp death logic
+	Destroy();
 }
 
 void AEnemyBase::HandleDamageTaken_Implementation(FDamageInfo DamageInfo)
