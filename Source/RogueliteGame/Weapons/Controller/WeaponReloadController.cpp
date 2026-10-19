@@ -40,7 +40,7 @@ void UWeaponReloadController::ReloadMag(ARangedWeaponComp* CurWeapon)
 	if (CurWeapon->RemainingAmmo < CurWeapon->CurMagSize  && !CurWeapon->CurReserveAmmo - (CurWeapon->CurMagSize - CurWeapon->RemainingAmmo) < 0 )
 	{
 		CurWeapon->CurAmmo = CurWeapon->CurMagSize;
-		CurWeapon->CurReserveAmmo -= CurWeapon->CurMagSize - CurWeapon->RemainingAmmo;
+		CurWeapon->CurReserveAmmo -= FMath::Clamp(CurWeapon->CurMagSize - CurWeapon->RemainingAmmo, 0.0f,CurWeapon->CurReserveAmmo);
 	}
 	else
 	{

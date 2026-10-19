@@ -3,9 +3,9 @@
 
 #include "CoreMinimal.h"
 #include "Engine/DataAsset.h"
+#include "RogueliteGame/Game/UpgradeSystem/UpgradeSystemStruct.h"
 #include "BaseWeaponDataAsset.generated.h"
 
-enum class EUpgradeType : uint8;
 class UGameplayAbility;
 enum class EWeaponType : uint8;
 /**
@@ -49,4 +49,7 @@ public:
 	
 	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly, Category = "Weapon Base")
 	TArray<EUpgradeType> RestrictedUpgradeTypes;
+	
+	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly, Category = "Weapon Base")
+	FWeaponUpgradeData MaxUpgradeValues; 
 };
