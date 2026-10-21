@@ -29,8 +29,8 @@ void UWeaponFireController::SetUpController(APlayerCharacterBase* Owner, USkelet
 void UWeaponFireController::SetBulletSpread(ARangedWeaponComp* CurRangedWeapon, FRotator& BulletDir)
 {
 	BulletDir += FRotator(
-		FMath::FRandRange(CurRangedWeapon->CurXSpreadValues.Min, CurRangedWeapon->CurXSpreadValues.Max),
-		FMath::FRandRange(CurRangedWeapon->CurYSpreadValues.Min, CurRangedWeapon->CurYSpreadValues.Max), 0.0f);
+		FMath::FRandRange(CurRangedWeapon->CurYSpreadValues.Min, CurRangedWeapon->CurYSpreadValues.Max),
+		FMath::FRandRange(CurRangedWeapon->CurXSpreadValues.Min, CurRangedWeapon->CurXSpreadValues.Max), 0.0f);
 }
 
 void UWeaponFireController::TriggerComponent()

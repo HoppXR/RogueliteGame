@@ -55,6 +55,11 @@ void UUILink::UpdateEquippedHighlight(int EquippedHighlight, bool bIsUnEquipping
 	PlayerHudUi->UpdateEquippedWeaponHighlight(EquippedHighlight, bIsUnEquipping);
 }
 
+void UUILink::SetCrosshairSprite()
+{
+	PlayerCrosshair->SetCrosshairSprite();
+}
+
 void UUILink::ChangeCrosshairSprite(UTexture2D* NewSprite, bool bShouldBeStored)
 {
 	PlayerCrosshair->ChangeCrosshairSprite(NewSprite,bShouldBeStored);

@@ -43,4 +43,5 @@ public:
 	
 	UFUNCTION(BlueprintCallable)
 	UTexture2D* GetCrosshairSprite(FString SpriteName);
+	void SetCrosshairSprite();
 };

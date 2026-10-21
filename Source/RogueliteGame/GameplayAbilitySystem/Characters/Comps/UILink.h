@@ -59,6 +59,9 @@ public:
 	void UpdateEquippedHighlight(int EquippedHighlight, bool bIsUnEquipping);
 	
 	UFUNCTION(BlueprintCallable)
+	void SetCrosshairSprite();
+	
+	UFUNCTION(BlueprintCallable)
 	void ChangeCrosshairSprite(UTexture2D* NewSprite, bool bShouldBeStored);
 	
 	UFUNCTION(BlueprintCallable)

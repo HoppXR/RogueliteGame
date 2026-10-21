@@ -30,6 +30,7 @@ void UWeaponManager::EquipSelectedWeapon(ABaseWeaponComp* SelectedWeapon)
 		UnequipWeapon();
 		SetCurWeaponData(SelectedWeapon);
 		CurOwner->UILink->UpdateEquippedHighlight(SelectedWeapon->WeaponData->IndexVal, false);
+		CurOwner->UILink-> SetCrosshairSprite();
 		CurOwner->UILink-> ChangeCrosshairSprite(SelectedWeapon->WeaponData->WeaponCursor,true);
 		
 	}
