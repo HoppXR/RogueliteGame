@@ -1,6 +1,8 @@
 ﻿#include "UpgradeSystemManager.h"
 
+#include "VREditorMode.h"
 #include "RogueliteGame/Game/CustomGameInstance.h"
+#include "UObject/PropertyIterator.h"
 
 
 AUpgradeSystemManager::AUpgradeSystemManager()
@@ -56,55 +58,40 @@ ERarity AUpgradeSystemManager::CheckRarity()
 	
 }
 
-bool AUpgradeSystemManager::GetModiferValue(ERarity Rarity, EUpgradeType Type, float &Modifier)
+EUpgradeType AUpgradeSystemManager::GetUpgradeType()
 {
-	if (UpgradeModifiers.FindModiferValues(Rarity, Type).Rarity == ERarity::None )
-	{
-		AvailableUpgradeTypes.Remove(Type);
-		return false;
-	}
-	
-	Modifier = FMath::RandRange(UpgradeModifiers.FindModiferValues(Rarity, Type).MinValue,UpgradeModifiers.FindModiferValues(Rarity, Type).MaxValue);
-	
-	if (Type == EUpgradeType::ProjectileCount || Type == EUpgradeType::MagazineSize)
-	{
-		Modifier = FMath::RoundToInt(Modifier);
-		return true;
-	}
-	
-	Modifier = FMath::RoundToFloat(Modifier * 1000 ) / 1000 ;
-	return true;
+	if (AvailableUpgradeTypes.Num() == 0) return EUpgradeType::FlatDamage;
+	int UpgradeChosen = FMath::RandRange(0, AvailableUpgradeTypes.Num() - 1);
+	EUpgradeType UpgradeType = AvailableUpgradeTypes[UpgradeChosen];
+	return UpgradeType;
 }
 
 
-void AUpgradeSystemManager::UpgradeGenerationLoop(bool& bSpawnedSucessfully, FUpgradeData& NewUpgradeData)
+
+void AUpgradeSystemManager::UpgradeGenerationLoop(bool& bSpawnedSucessfully, FWeaponUpgradeData& NewUpgradeData)
 {
 	while (!bSpawnedSucessfully)
 	{
 		ERarity Rarity = CheckRarity();
 	
 		EUpgradeType UpgradeType =  GetUpgradeType();
-
-		float Modifier = 0.0f;
-		bool bUseGeneratedValue =  GetModiferValue(Rarity,UpgradeType,Modifier );
-
+		 ;
+		bool bUseGeneratedValue =  UpgradeModifiers.FindModiferValues(Rarity,UpgradeType,GeneratedUpgradeData);
 	
 		if (bUseGeneratedValue)
 		{
-			NewUpgradeData.ModValue = Modifier;
-			NewUpgradeData.UpgradeType = UpgradeType;
-			NewUpgradeData.Rarity = Rarity;
-			RemoveFromAvailableUpgradeTypes(NewUpgradeData.UpgradeType);
+			NewUpgradeData = GeneratedUpgradeData;
+			RemoveFromAvailableUpgradeTypes(UpgradeType);
 			bSpawnedSucessfully = true;
 		}
 		else
 		{
 			GEngine -> AddOnScreenDebugMessage(-1, 199.0f, FColor::Black, "Dupe generated ");
 		}
-		if (Modifier == 0 && AvailableUpgradeTypes.Num() == 0)
+		if (AvailableUpgradeTypes.Num() == 0 && !bSpawnedSucessfully)
 		{
-			GEngine->AddOnScreenDebugMessage(-1,100.0f, FColor::Red, TEXT("No Available Upgrades  found"));
-			return;
+			GEngine->AddOnScreenDebugMessage(-1,100.0f, FColor::Red, TEXT("No Available Upgrades  found, Generating Dupe"));
+			AvailableUpgradeTypes.Add(EUpgradeType::FlatDamage);
 		}
 	}
 	UpgradePool.Add(NewUpgradeData);
@@ -114,8 +101,7 @@ void AUpgradeSystemManager::UpgradeGenerationLoop(bool& bSpawnedSucessfully, FUp
 void AUpgradeSystemManager::GenerateNewUpgrade(int Count, TArray<EUpgradeType> RestrictedUpgradeTypes)
 {
 	bool bSpawnedSucessfully = false;
-	FUpgradeData NewUpgradeData;
-	
+	FWeaponUpgradeData NewUpgradeData;
 	
 	for (auto UpgradeType : RestrictedUpgradeTypes)
 	{
@@ -130,17 +116,6 @@ void AUpgradeSystemManager::GenerateNewUpgrade(int Count, TArray<EUpgradeType> R
 	{
 		AvailableUpgradeTypes.Add(UpgradeType);
 	}
-}
-
-
-
-
-EUpgradeType AUpgradeSystemManager::GetUpgradeType()
-{
-	if (AvailableUpgradeTypes.Num() == 0) return EUpgradeType::FlatDamage;
-	int UpgradeChosen = FMath::RandRange(0, AvailableUpgradeTypes.Num() - 1);
-	EUpgradeType UpgradeType = AvailableUpgradeTypes[UpgradeChosen];
-	return UpgradeType;
 }
 
 void AUpgradeSystemManager::CheckSpawnedCount()
@@ -160,4 +135,9 @@ void AUpgradeSystemManager::RemoveFromAvailableUpgradeTypes(EUpgradeType Type)
 void AUpgradeSystemManager::ReturnToAvailableUpgradeTypes(EUpgradeType Type)
 {
 	AvailableUpgradeTypes.Add(Type);
+}
+
+void AUpgradeSystemManager::Test(FWeaponUpgradeData NewUpgradeData)
+{
+	
 }

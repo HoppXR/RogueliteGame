@@ -1,4 +1,6 @@
 #include "PlayerCharacterBase.h"
+
+#include "Abilities/Async/AbilityAsync_WaitGameplayTagCountChanged.h"
 #include "Kismet/KismetMathLibrary.h"
 #include "Components/CapsuleComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -37,10 +39,14 @@ void APlayerCharacterBase::BeginPlay()
 	Super::BeginPlay();
 	
 	// Blueprint implementation
-	WeaponsManager = FindComponentByClass<UWeaponManager>();
-	InteractionComponent = FindComponentByClass<UInteractionCompoment>();
-	LevelUpHandler = FindComponentByClass<ULevelUpHandler>();
-	UILink = FindComponentByClass<UUILink>();
+	WeaponsManager = GetComponentByClass<UWeaponManager>();
+	InteractionComponent = GetComponentByClass<UInteractionCompoment>();
+	LevelUpHandler = GetComponentByClass<ULevelUpHandler>();
+	UILink = GetComponentByClass<UUILink>();
+	
+	UAbilityAsync_WaitGameplayTagCountChanged* WaitReloadChanged = UAbilityAsync_WaitGameplayTagCountChanged::WaitGameplayTagCountChangedOnActor(this,FGameplayTag::RequestGameplayTag(FName("CD.Reload")));
+	WaitReloadChanged->TagCountChanged.AddUniqueDynamic(this,&APlayerCharacterBase::UpdateReloadingCursor);
+
 	/*if (WeaponsManager)
 	{
 		GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Cyan, "WeaponsManager");
@@ -66,10 +72,7 @@ void APlayerCharacterBase::Tick(float DeltaTime)
 		WeaponsManager->LookAtDir = UKismetMathLibrary::FindLookAtRotation(CharacterPos,CursorPos);
 		
 	  SetActorRotation(WeaponsManager->LookAtDir);
-		
-		// debug
-		float Yaw = WeaponsManager->LookAtDir.Yaw;
-//		GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Black, FString::Printf(TEXT("Yaw: %f"), Yaw));
+	
 	}
 }
 
@@ -158,6 +161,8 @@ TArray<FGameplayAbilitySpecHandle> APlayerCharacterBase::GrantAbilites(TArray<TS
 	return AbilitiesHandles;
 }
 
+
+
 void APlayerCharacterBase::RemoveAbilites(TArray<FGameplayAbilitySpecHandle> AbilitiesToRemove)
 {
 	if (!AbilitySystemComponent)
@@ -178,6 +183,35 @@ void APlayerCharacterBase::SendAbilitesChangedEvent()
 	EventData.Target = this; 
 	
 	//UAbilitySystemBlueprintLibrary::SendGameplayEventToActor(this, EventData.EventTag, EventData);
+}
+
+void APlayerCharacterBase::UpdateReloadingCursor(int32 TagCount)
+{
+	UTexture2D* LastCursor = nullptr;
+	switch (TagCount)
+	{
+	//Removed 
+	case 0:
+		UpdateCursor.Broadcast(FLinearColor::White,false);
+		
+		UILink->BlockCursorChange(false);
+		
+		LastCursor = UILink->ReturnPreviousCrosshairSprite();
+		
+		UILink->ChangeCrosshairSprite(LastCursor,false);
+		
+		break;
+		
+	//Added
+	case 1:	
+		UpdateCursor.Broadcast(FLinearColor::Blue,false);
+		
+		UILink->BlockCursorChange(true);
+		
+		UILink->ChangeCrosshairSprite(UILink->GetCrosshairSprite("Reload"),false);
+		
+		break;
+	}
 }
 
 void APlayerCharacterBase::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
@@ -219,6 +253,9 @@ FVector APlayerCharacterBase::ReturnCursorPosition()
 	// GEngine->AddOnScreenDebugMessage(-1, 1,FColor::Cyan,"No Hits");
 	return LastValidPos;
 }
+
+
+
 
 void APlayerCharacterBase::Equip(const FInputActionValue& Value)
 {

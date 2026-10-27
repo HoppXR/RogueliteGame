@@ -19,7 +19,9 @@ protected:
 	virtual void BeginPlay() override;
 	
 public:
-
+	UPROPERTY(EditDefaultsOnly)
+	UObjectPool* BulletPool;
+	
 	virtual void Tick(float DeltaTime) override;
 	
 	UFUNCTION(BlueprintCallable)

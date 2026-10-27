@@ -9,7 +9,7 @@
 //THis class handles all the code behind level ups
 class APlayerCharacterBase;
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FLinkCurWeapon, ABaseWeaponComp*, Weapon);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FUpdateUpgradeCards,FUpgradeData, UpgradeData, int , Selected);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FUpdateUpgradeCards,FWeaponUpgradeData, UpgradeData, int , Selected);
 
 UCLASS(Blueprintable, BlueprintType )
 class ROGUELITEGAME_API ULevelUpHandler : public UActorComponent

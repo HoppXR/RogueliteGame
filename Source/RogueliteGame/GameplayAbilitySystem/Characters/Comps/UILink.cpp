@@ -1,5 +1,7 @@
 ﻿#include "UILink.h"
 #include "RogueliteGame/Game/CustomGameInstance.h"
+#include "RogueliteGame/UI/PlayerUI/CrosshairWidget.h"
+#include "RogueliteGame/UI/PlayerUI/PlayerHudUI.h"
 
 UUILink::UUILink()
 {

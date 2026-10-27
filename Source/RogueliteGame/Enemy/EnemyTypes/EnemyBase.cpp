@@ -20,10 +20,10 @@ void AEnemyBase::BeginPlay()
 	
 	if (HealthSystemComponent)
 	{
-		HealthSystemComponent->OnDeath.AddDynamic(this, &AEnemyBase::HandleDeath);
-		HealthSystemComponent->OnDamageTaken.AddDynamic(this, &AEnemyBase::HandleDamageTaken);
-		HealthSystemComponent->OnDamageAvoided.AddDynamic(this, &AEnemyBase::HandleDamageAvoided);
-		HealthSystemComponent->OnHealReceived.AddDynamic(this, &AEnemyBase::HandleHealReceived);
+//		HealthSystemComponent->OnDeath.AddDynamic(this, &AEnemyBase::HandleDeath);
+//		HealthSystemComponent->OnDamageTaken.AddDynamic(this, &AEnemyBase::HandleDamageTaken);
+//		HealthSystemComponent->OnDamageAvoided.AddDynamic(this, &AEnemyBase::HandleDamageAvoided);
+//		HealthSystemComponent->OnHealReceived.AddDynamic(this, &AEnemyBase::HandleHealReceived);
 	}
 	
 	HealthBarWidgetComponent->SetWidgetClass(HealthBarWidgetClass);

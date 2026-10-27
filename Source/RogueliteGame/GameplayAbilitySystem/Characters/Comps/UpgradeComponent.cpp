@@ -18,49 +18,27 @@ void UUpgradeComponent::BeginPlay()
 	Cast<APlayerCharacterBase>(GetOwner())-> UpdateModifiers.AddUniqueDynamic(this, &UUpgradeComponent::CalculateUpgradeModifiers);
 }
 
-void UUpgradeComponent::ApplyModifiers(FUpgradeData UpgradeData, ABaseWeaponComp* CurWeapon)
+void UUpgradeComponent::ApplyModifiers(FWeaponUpgradeData UpgradeData, ABaseWeaponComp* CurWeapon)
 {
-	switch (UpgradeData.UpgradeType)
-	{
-	case EUpgradeType::FlatDamage:
-		CurWeapon->WeaponUpgradeData.AdditiveDamageIncrease += UpgradeData.ModValue;
-		break;
-	case EUpgradeType::MultiplicativeDamage:
-		CurWeapon->WeaponUpgradeData.MultiplicativeDamageIncrease += UpgradeData.ModValue;
-		break;
-	case EUpgradeType::AttackSpeed:
-		CurWeapon->WeaponUpgradeData.AttackSpeedIncrease += UpgradeData.ModValue;
-		break;
-	case EUpgradeType::ProjectileCount:
-		CurWeapon->WeaponUpgradeData.ProjectileCountModifer += UpgradeData.ModValue;
-		break;
-	case EUpgradeType::MagazineSize:
-		CurWeapon->WeaponUpgradeData.MagazineSizeIncrease += UpgradeData.ModValue;
-		break;
-	case EUpgradeType::ReserveAmmo:
-		break;
-	case EUpgradeType::HomingProjectiles:
-		break;
-	default: 
-		break;
-	}
+	CurWeapon->WeaponUpgradeData += UpgradeData.WeaponUpgradeData;
 	UCustomGameInstance::GetUpgradeSystemManager()->ReturnToAvailableUpgradeTypes(UpgradeData.UpgradeType);
 }
 
 
-void UUpgradeComponent::CalculateUpgradeModifiers(FWeaponUpgradeData UpgradeData, ABaseWeaponComp* CurWeapon)
+void UUpgradeComponent::CalculateUpgradeModifiers(FWeaponUpgradeDataValues CurWeaponUpgradeData, ABaseWeaponComp* CurWeapon)
 {
-	CurWeapon->CurDamage = CurWeapon->WeaponData->Damage + UpgradeData.AdditiveDamageIncrease *(1 +UpgradeData.MultiplicativeDamageIncrease) ; 
-	if (CurWeapon->WeaponData-> AttackSpeed - UpgradeData.AttackSpeedIncrease >= 0)
+	CurWeapon->CurDamage = CurWeapon->WeaponData->Damage + CurWeaponUpgradeData.AdditiveDamageIncrease *(1 +CurWeaponUpgradeData.MultiplicativeDamageIncrease) ; 
+	if (CurWeapon->WeaponData-> AttackSpeed - CurWeaponUpgradeData.AttackSpeedIncrease >= 0)
 	{
-		CurWeapon->CurAttackRate = CurWeapon->WeaponData-> AttackSpeed - UpgradeData.AttackSpeedIncrease;
+		CurWeapon->CurAttackRate = CurWeapon->WeaponData-> AttackSpeed - CurWeaponUpgradeData.AttackSpeedIncrease;
 	}
 	if (CurWeapon->Implements<URangedWeapon>())
 	{
-		Cast<ARangedWeaponComp>(CurWeapon)->CurShotsPerClick = Cast<ARangedWeaponComp>(CurWeapon)->RangedWeaponData-> ShotsPerClick + UpgradeData.ProjectileCountModifer;
+		Cast<ARangedWeaponComp>(CurWeapon)->CurShotsPerClick = Cast<ARangedWeaponComp>(CurWeapon)->RangedWeaponData-> ShotsPerClick + CurWeaponUpgradeData.ProjectileCountModifer;
 		
-		if (Cast<ARangedWeaponComp>(CurWeapon)->CurMagSize >= Cast<ARangedWeaponComp>(CurWeapon)->RangedWeaponData->MagSize + UpgradeData.MagazineSizeIncrease) return;
-		Cast<ARangedWeaponComp>(CurWeapon)->CurMagSize = Cast<ARangedWeaponComp>(CurWeapon)->RangedWeaponData->MagSize + UpgradeData.MagazineSizeIncrease;
+		if (Cast<ARangedWeaponComp>(CurWeapon)->CurMagSize >= Cast<ARangedWeaponComp>(CurWeapon)->RangedWeaponData->MagSize + CurWeaponUpgradeData.MagazineSizeIncrease) return;
+		
+		Cast<ARangedWeaponComp>(CurWeapon)->CurMagSize = Cast<ARangedWeaponComp>(CurWeapon)->RangedWeaponData->MagSize + CurWeaponUpgradeData.MagazineSizeIncrease;
 		Cast<ARangedWeaponComp>(CurWeapon)->ReloadController->ReloadMag(Cast<ARangedWeaponComp>(CurWeapon));
 	}
 }

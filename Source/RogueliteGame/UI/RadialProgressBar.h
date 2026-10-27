@@ -15,7 +15,11 @@ class ROGUELITEGAME_API URadialProgressBar : public UUserWidget
 {
 	GENERATED_BODY()
 
+
 public:
+	
+	virtual void NativeConstruct() override;
+
 	UPROPERTY(BlueprintReadWrite)
 	UMaterialInstanceDynamic* RadialProgressBar;
 	
@@ -24,6 +28,7 @@ public:
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	UMaterialInterface* BarMaterial;
+	
 	
 	UFUNCTION(BlueprintCallable)
 	void UpdatePercentage(float Percentage);

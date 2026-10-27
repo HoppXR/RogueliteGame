@@ -1,11 +1,18 @@
 ﻿#include "CustomGameInstance.h"
-
 #include "Kismet/GameplayStatics.h"
+#include "ObjectPool/ObjectPoolManager.h"
 #include "UpgradeSystem/UpgradeSystemManager.h"
 
 UCustomGameInstance::UCustomGameInstance() 
 {
 	CustomGameInstance = this;
+}
+
+void UCustomGameInstance::Init()
+{
+	Super::Init();
+	FActorSpawnParameters SpawnParams;
+	ObjectPoolManagerRef = Cast<AObjectPoolManager>(GetWorld()->SpawnActor<AObjectPoolManager>(ObjectPoolManagerClass, SpawnParams));  
 }
 
 AUpgradeSystemManager* UCustomGameInstance::GetUpgradeSystemManager()
@@ -20,7 +27,7 @@ UCustomGameInstance* UCustomGameInstance::GetCustomGameInstance()
 
 AObjectPoolManager* UCustomGameInstance::GetPoolManager()
 {
-	return Cast<AObjectPoolManager>(UGameplayStatics::GetActorOfClass(CustomGameInstance, AObjectPoolManager :: StaticClass()));
+	return CustomGameInstance->ObjectPoolManagerRef; 
 }
 
 APlayerCharacterBase* UCustomGameInstance::GetMainPlayer()
@@ -32,3 +39,5 @@ void UCustomGameInstance::SetMainPlayer(APlayerCharacterBase* TargetCharacter)
 {
 	MainPlayer = TargetCharacter;
 }
+
+

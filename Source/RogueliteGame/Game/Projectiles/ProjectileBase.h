@@ -1,9 +1,9 @@
 ﻿#pragma once
 
 #include "CoreMinimal.h"
-#include "PooledActor.h"
 #include "GameFramework/ProjectileMovementComponent.h"
 #include "Components/BoxComponent.h"
+#include "RogueliteGame/Game/ObjectPool/PooledActor.h"
 #include "ProjectileBase.generated.h"
 
 UCLASS()

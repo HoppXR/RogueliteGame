@@ -48,7 +48,7 @@ public:
 	UBaseWeaponDataAsset* WeaponData;
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Weapon Base")
-	FWeaponUpgradeData WeaponUpgradeData;
+	FWeaponUpgradeDataValues WeaponUpgradeData;
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
 	EWeaponType CurWeaponType;

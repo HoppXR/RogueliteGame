@@ -3,7 +3,6 @@
 #include "RogueliteGame/Interfaces/RangedWeapon.h"
 #include "CoreMinimal.h"
 #include "BaseWeaponComp.h"
-#include "RogueliteGame/Game/PooledActor.h"
 #include "RogueliteGame/Weapons/Data/Base/RangedWeaponDataAsset.h"
 #include "RangedWeaponComp.generated.h"
 

@@ -4,6 +4,7 @@
 AObjectPoolManager::AObjectPoolManager()
 {
 	PrimaryActorTick.bCanEverTick = true;
+	BulletPool = CreateDefaultSubobject<UObjectPool>(TEXT("BulletPool"));
 }
 
 void AObjectPoolManager::BeginPlay()

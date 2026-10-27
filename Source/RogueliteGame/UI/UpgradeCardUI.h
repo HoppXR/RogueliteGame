@@ -6,6 +6,8 @@
 #include "Blueprint/UserWidget.h"
 #include "UpgradeCardUI.generated.h"
 
+struct FWeaponUpgradeDataValues;
+class UTextBlock;
 /**
  * 
  */
@@ -13,4 +15,11 @@ UCLASS()
 class ROGUELITEGAME_API UUpgradeCardUI : public UUserWidget
 {
 	GENERATED_BODY()
+	
+	
+	UPROPERTY(meta = (BindWidget))
+	UTextBlock* ModiferTypeValueText;
+	
+	UFUNCTION(BlueprintCallable)
+	void UpdateModiferValueText(FWeaponUpgradeDataValues UpgradeData);
 };

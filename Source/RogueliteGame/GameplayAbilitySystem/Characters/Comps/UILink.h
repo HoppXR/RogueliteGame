@@ -3,12 +3,13 @@
 
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
-#include "RogueliteGame/UI/CrosshairWidget.h"
-#include "RogueliteGame/UI/LevelUpUI.h"
-#include "RogueliteGame/UI/PlayerHudUI.h"
+
 #include "UILink.generated.h"
 
 
+class UCrosshairWidget;
+class UPlayerHudUI;
+class ULevelUpUI;
 //This class is to link UI to the player, all UI connected to the player should be found here 
 UCLASS(Blueprintable)
 class ROGUELITEGAME_API UUILink : public UActorComponent

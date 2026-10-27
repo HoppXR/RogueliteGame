@@ -2,7 +2,7 @@
 #include "RogueliteGame/Game/CustomGameInstance.h"
 #include "RogueliteGame/Weapons/Bases/RangedWeaponComp.h"
 #include "Kismet/GameplayStatics.h"
-#include "RogueliteGame/Game/ObjectPoolManager.h"
+#include "RogueliteGame/Game/ObjectPool/ObjectPoolManager.h"
 #include "RogueliteGame/GameplayAbilitySystem/Characters/PlayerCharacterBase.h"
 #include "RogueliteGame/Interfaces/MeleeWeapon.h"
 #include "RogueliteGame/Weapons/Bases/MeleeWeaponComp.h"
@@ -81,7 +81,6 @@ void UWeaponManager::AddWeapon(TSubclassOf<ABaseWeaponComp> WeaponToAdd)
 
 	FActorSpawnParameters SpawnParams;
 	SpawnParams.Owner = CurOwner;
-	bool bIsRanged = false;
 	
 	ABaseWeaponComp* TempWeapon = GetWorld()->SpawnActor<ABaseWeaponComp>(WeaponToAdd, CurOwner->GetActorLocation(), FRotator::ZeroRotator,SpawnParams);
 
@@ -164,15 +163,14 @@ void UWeaponManager::UnequipWeapon()
 
 void UWeaponManager::Delay()
 {
-	if (UCustomGameInstance* CustomGameInstance = UCustomGameInstance::GetCustomGameInstance())
+	if (UCustomGameInstance::GetCustomGameInstance())
 	{
-		CurOwner = CustomGameInstance->MainPlayer;
+		CurOwner = UCustomGameInstance::GetMainPlayer();
 		AddWeapon(SwordClass);
 		AddWeapon(PistolClass);
 		AddWeapon(ShotgunClass);
 		BulletPool = UCustomGameInstance::GetPoolManager();
-		EquipWeaponFromInv(0);
-	
+		EquipSelectedWeapon(PrimarySlot);
 	}
 }
 

@@ -5,6 +5,7 @@
 #include "RogueliteGame/GameplayAbilitySystem/Characters/PlayerCharacterBase.h"
 #include "CustomGameInstance.generated.h"
 
+class AObjectPoolManager;
 class AUpgradeSystemManager;
 
 UCLASS()
@@ -13,18 +14,19 @@ class ROGUELITEGAME_API UCustomGameInstance : public UGameInstance
 	GENERATED_BODY()
 	UCustomGameInstance();
 
-public:
-	UPROPERTY(VisibleAnywhere,BlueprintReadOnly)
+private:
+	UPROPERTY(VisibleAnywhere)
 	APlayerCharacterBase* MainPlayer;
 
+
+public:
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	TSubclassOf<AObjectPoolManager> ObjectPoolManagerClass;
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	AObjectPoolManager* ObjectPoolManagerRef;
+	
 	static inline UCustomGameInstance* CustomGameInstance;
-	
-	
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	float FlatDamageModifer;
-	
-	UPROPERTY(EditAnywhere,BlueprintReadWrite)
-	float MultiplicativeDamageModifer;
 	
 	UFUNCTION(BlueprintCallable)
 	static UCustomGameInstance* GetCustomGameInstance();
@@ -36,9 +38,12 @@ public:
 	static APlayerCharacterBase* GetMainPlayer();
 
 	UFUNCTION(BlueprintCallable)
-	static  AUpgradeSystemManager* GetUpgradeSystemManager();
+	static AUpgradeSystemManager* GetUpgradeSystemManager();
 
 	
 	UFUNCTION()
 	void SetMainPlayer(APlayerCharacterBase* TargetCharacter);
+	
+	void Init() override;
+	
 };

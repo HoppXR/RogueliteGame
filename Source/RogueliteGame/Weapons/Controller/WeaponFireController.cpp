@@ -1,6 +1,7 @@
 ﻿#include "WeaponFireController.h"
 
 #include "Kismet/KismetMathLibrary.h"
+#include "RogueliteGame/Game/ObjectPool/ObjectPool.h"
 
 
 UWeaponFireController::UWeaponFireController()

@@ -20,14 +20,18 @@
 
 class UInteractionCompoment;
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FUpdateAmmoDelegate, bool, HasInfReserves, int, NewCurAmmo, int, NewReserveAmmo);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FUpdateModifers,FWeaponUpgradeData, NewWeaponUpgradeData, ABaseWeaponComp*, CurWeapon);
+
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FUpdateModifers,FWeaponUpgradeDataValues, NewWeaponUpgradeDataValues, ABaseWeaponComp*, CurWeapon);
+
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FUpdateCursor, FLinearColor, NewColor, bool , bShouldBeStored);
+
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FUpdateHoverObjCount,bool , b_IsRemoving);
 
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FUpdateReloadUI,float , UIPercentage );
+
 
 class UUILink;
 
-class UUILink;
 
 UCLASS()
 class ROGUELITEGAME_API APlayerCharacterBase : public ACharacter, public IAbilitySystemInterface
@@ -37,6 +41,7 @@ class ROGUELITEGAME_API APlayerCharacterBase : public ACharacter, public IAbilit
 public:
 	APlayerCharacterBase();
 	
+	UFUNCTION()
 	virtual void BeginPlay() override;
 	
 	virtual void PossessedBy(AController* NewController) override;
@@ -62,8 +67,12 @@ public:
 
 	UPROPERTY(BlueprintAssignable, Category = "Events", BlueprintCallable)
 	FUpdateCursor UpdateCursor;
+	
 	UPROPERTY(BlueprintAssignable, Category = "Events", BlueprintCallable)
 	FUpdateHoverObjCount UpdateHoverObjCount;
+
+	UPROPERTY(BlueprintAssignable, Category = "Events", BlueprintCallable)
+	FUpdateReloadUI UpdateReloadUI;
 	
 	//This is temp
 	FVector LastValidPos; 
@@ -97,7 +106,10 @@ public:
 	
 	UFUNCTION(BlueprintCallable, Category = "Cursor")
 	FVector ReturnCursorPosition();
-
+	
+	UFUNCTION()
+	void UpdateReloadingCursor(int32 TagCount);
+	
 	UFUNCTION()
 	void Reload();
 protected:
@@ -120,7 +132,6 @@ protected:
 	
 	
 	
-/** TODO: Remove these functions and properties */
 public:	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "AbilitySystem")
 	UAbilitySystemComponent* AbilitySystemComponent;

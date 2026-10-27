@@ -20,15 +20,15 @@ class ROGUELITEGAME_API UUpgradeComponent : public UActorComponent
 public:
 	UUpgradeComponent();
 	
-	UFUNCTION(BlueprintCallable, Category= "Calculation")
-	void CalculateUpgradeModifiers(FWeaponUpgradeData WeaponUpgradeData,ABaseWeaponComp* CurWeapon);
-
+	
 protected:
+	
 	virtual void BeginPlay() override;
+
+	UFUNCTION(BlueprintCallable, Category= "Calculation")
+	void ApplyModifiers(FWeaponUpgradeData UpgradeData, ABaseWeaponComp* CurWeapon);
 	
 	UFUNCTION(BlueprintCallable, Category= "Calculation")
-	void ApplyModifiers(FUpgradeData UpgradeData,ABaseWeaponComp* CurWeapon);
+	void CalculateUpgradeModifiers(FWeaponUpgradeDataValues CurWeaponUpgradeData,ABaseWeaponComp* CurWeapon);
 
-	
-	
 };

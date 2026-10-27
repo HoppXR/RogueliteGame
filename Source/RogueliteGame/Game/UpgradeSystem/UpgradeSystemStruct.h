@@ -14,7 +14,7 @@ enum class ERarity : uint8
 	Rare,
 	Epic,
 	Legendary,
-	None
+	None UMETA(Hidden)
 };
 ENUM_RANGE_BY_COUNT(ERarity,ERarity::Legendary)
 
@@ -37,15 +37,11 @@ struct FRarityModiferValues
 	GENERATED_BODY()
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	ERarity Rarity = ERarity::None;
-	
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	float MinValue = 0 ;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	float MaxValue = 0;
 };
-
 
 UENUM(Blueprintable,BlueprintType)
 enum class EUpgradeType : uint8
@@ -63,10 +59,9 @@ enum class EUpgradeType : uint8
 ENUM_RANGE_BY_COUNT(EUpgradeType,EUpgradeType::UpgradeTypeCount)
 
 USTRUCT(BlueprintType)
-struct FWeaponUpgradeData
+struct FWeaponUpgradeDataValues
 {
 	GENERATED_BODY()
-	
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	float AdditiveDamageIncrease = 0;
@@ -85,12 +80,23 @@ struct FWeaponUpgradeData
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	bool bHasHomingProjectiles = false;
+	
+	
+	
+	FWeaponUpgradeDataValues& operator +=(const FWeaponUpgradeDataValues& Modifiers)
+	{
+		AdditiveDamageIncrease += Modifiers.AdditiveDamageIncrease;
+		MultiplicativeDamageIncrease += Modifiers.MultiplicativeDamageIncrease;
+		AttackSpeedIncrease += Modifiers.AttackSpeedIncrease;
+		MagazineSizeIncrease += Modifiers.MagazineSizeIncrease;
+		ProjectileCountModifer += Modifiers.ProjectileCountModifer;
+		bHasHomingProjectiles = Modifiers.bHasHomingProjectiles || bHasHomingProjectiles;
+		return *this;
+	}
 };
 
-
-
 USTRUCT(BlueprintType, Blueprintable)
-struct FUpgradeData
+struct FWeaponUpgradeData
 {
 	GENERATED_BODY()
 	
@@ -101,10 +107,45 @@ struct FUpgradeData
 	ERarity Rarity = ERarity::None;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	float ModValue = 0;
-	
-	
+	FWeaponUpgradeDataValues WeaponUpgradeData{};
 };
+
+USTRUCT(BlueprintType, Blueprintable)
+struct  FArrayFRarityModiferValues 
+{
+	GENERATED_BODY()
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	TMap<ERarity,FRarityModiferValues> RarityModiferValues =
+	{
+		{ERarity::Common, FRarityModiferValues(0, 0)},
+		{ERarity::Uncommon, FRarityModiferValues(0, 0)},
+		{ERarity::Rare, FRarityModiferValues(0, 0)},
+		{ERarity::Epic, FRarityModiferValues(0, 0)},
+		{ERarity::Legendary, FRarityModiferValues(0, 0)},
+
+	};
+};
+
+USTRUCT(BlueprintType, Blueprintable)
+struct FUpgradeModifiers
+{
+	GENERATED_BODY()
+	
+	FUpgradeModifiers()
+	{
+		for (EUpgradeType UType : TEnumRange<EUpgradeType>())
+		{
+			UpgradeTypeModiferValues.Add(UType, FArrayFRarityModiferValues());
+		}
+	}
+
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	TMap<EUpgradeType,FArrayFRarityModiferValues> UpgradeTypeModiferValues;
+	
+	bool FindModiferValues(ERarity Rarity,EUpgradeType Type,FWeaponUpgradeData&);
+};
+
 
 
 

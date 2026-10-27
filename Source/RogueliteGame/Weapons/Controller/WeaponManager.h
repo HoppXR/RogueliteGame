@@ -8,10 +8,11 @@
 #include "RogueliteGame/Weapons/Data/Base/MeleeWeaponDataAsset.h"
 #include "RogueliteGame/Weapons/Data/Base/RangedWeaponDataAsset.h"
 
-#include "RogueliteGame/Game/ObjectPoolManager.h"
 
 #include "WeaponManager.generated.h"
 
+class AObjectPoolManager;
+class UObjectPool;
 struct FGameplayAbilitySpecHandle;
 class APlayerCharacterBase;
 
