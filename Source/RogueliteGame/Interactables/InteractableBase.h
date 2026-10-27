@@ -5,7 +5,7 @@
 #include "Components/WidgetComponent.h"
 #include "GameFramework/Actor.h"
 #include "RogueliteGame/MouseInteractions.h"
-#include "RogueliteGame/Interfaces/Interactable.h"
+#include "RogueliteGame/Interfaces/InteractableInterface.h"
 #include "RogueliteGame/Game/CustomGameInstance.h"
 #include "RogueliteGame/UI/InteractableUI.h"
 #include "RogueliteGame/Weapons/Controller/WeaponManager.h"
@@ -13,7 +13,7 @@
 #include "InteractableBase.generated.h"
 
 UCLASS()
-class ROGUELITEGAME_API AInteractableBase : public AActor , public IInteractable
+class ROGUELITEGAME_API AInteractableBase : public AActor , public IInteractableInterface
 {
 	GENERATED_BODY()
 

@@ -4,7 +4,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "RogueliteGame/Game/ObjectPool/ObjectPoolManager.h"
 #include "RogueliteGame/GameplayAbilitySystem/Characters/PlayerCharacterBase.h"
-#include "RogueliteGame/Interfaces/MeleeWeapon.h"
+#include "RogueliteGame/Interfaces/MeleeWeaponInterface.h"
 #include "RogueliteGame/Weapons/Bases/MeleeWeaponComp.h"
 
 UWeaponManager::UWeaponManager()
@@ -129,7 +129,7 @@ void UWeaponManager::SetCurWeaponData(ABaseWeaponComp* Weapon)
 		CurOwner->LevelUpHandler->LinkCurWeapon.Broadcast(CurWeapon);
 		CurOwner->UpdateModifiers.Broadcast(CurWeapon->WeaponUpgradeData, CurWeapon);
 		CurOwner->UILink-> ShowAmmoUI(true);
-		if (CurWeapon->Implements<URangedWeapon>())
+		if (CurWeapon->Implements<URangedWeaponInterface>())
 		{
 			ARangedWeaponComp* CurRangedWeapon = Cast<ARangedWeaponComp>(CurWeapon);
 			CurOwner->UILink->ShowAmmoCounterText(true);
@@ -181,12 +181,12 @@ bool UWeaponManager::CheckWeaponType(ABaseWeaponComp* SelectedWeapon)
 		GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Cyan, "SelectedWeapon inval");
 		return false;
 	}
-	if (SelectedWeapon->Implements<URangedWeapon>())
+	if (SelectedWeapon->Implements<URangedWeaponInterface>())
 	{
 		GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Cyan, "SelectedWeapon is Ranged");
 		return true;
 	}
-	if (SelectedWeapon->Implements<UMeleeWeapon>())
+	if (SelectedWeapon->Implements<UMeleeWeaponInterface>())
 	{
 		GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Cyan, "SelectedWeapon is Melee");
 		return false;

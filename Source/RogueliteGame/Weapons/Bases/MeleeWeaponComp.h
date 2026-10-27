@@ -4,14 +4,14 @@
 
 #include "CoreMinimal.h"
 #include "BaseWeaponComp.h"
-#include "RogueliteGame/Interfaces/MeleeWeapon.h"
+#include "RogueliteGame/Interfaces/MeleeWeaponInterface.h"
 #include "MeleeWeaponComp.generated.h"
 
 class UWeaponMeleeController;
 class UMeleeWeaponDataAsset;
 
 UCLASS()
-class ROGUELITEGAME_API AMeleeWeaponComp : public ABaseWeaponComp, public IMeleeWeapon
+class ROGUELITEGAME_API AMeleeWeaponComp : public ABaseWeaponComp, public IMeleeWeaponInterface
 {
 	GENERATED_BODY()
 

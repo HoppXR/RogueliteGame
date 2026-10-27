@@ -5,7 +5,7 @@
 #include "Components/ActorComponent.h"
 #include "RogueliteGame/Game/UpgradeSystem/UpgradeSystemStruct.h"
 #include "RogueliteGame/Weapons/Bases/BaseWeaponComp.h"
-#include "RogueliteGame/Interfaces/RangedWeapon.h"
+#include "RogueliteGame/Interfaces/RangedWeaponInterface.h"
 #include "RogueliteGame/Weapons/Bases/RangedWeaponComp.h"
 #include "UpgradeComponent.generated.h"
 

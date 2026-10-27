@@ -3,10 +3,10 @@
 
 #include "CoreMinimal.h"
 #include "UObject/Interface.h"
-#include "Interactable.generated.h"
+#include "InteractableInterface.generated.h"
 
 UINTERFACE()
-class UInteractable : public UInterface
+class UInteractableInterface : public UInterface
 {
 	GENERATED_BODY()
 };
@@ -14,7 +14,7 @@ class UInteractable : public UInterface
 /**
  * 
  */
-class ROGUELITEGAME_API IInteractable
+class ROGUELITEGAME_API IInteractableInterface
 {
 	GENERATED_BODY()
 

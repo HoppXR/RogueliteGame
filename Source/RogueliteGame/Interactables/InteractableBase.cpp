@@ -40,7 +40,7 @@ void AInteractableBase::HideInteractPrompt()
 
 void AInteractableBase::Interact_Implementation(AActor* Initializer)
 {
-	IInteractable::Interact_Implementation(Initializer);
+	IInteractableInterface::Interact_Implementation(Initializer);
 	if ( ABaseWeaponComp* EquippedWeapon = Initializer -> GetComponentByClass<UWeaponManager>() -> CurWeapon )
 	{
 	//	UCustomGameInstance::GetMainPlayer()->InteractionComponent->CheckForClosestInteractableDelegate.RemoveAll(this);

@@ -32,7 +32,7 @@ void UUpgradeComponent::CalculateUpgradeModifiers(FWeaponUpgradeDataValues CurWe
 	{
 		CurWeapon->CurAttackRate = CurWeapon->WeaponData-> AttackSpeed - CurWeaponUpgradeData.AttackSpeedIncrease;
 	}
-	if (CurWeapon->Implements<URangedWeapon>())
+	if (CurWeapon->Implements<URangedWeaponInterface>())
 	{
 		Cast<ARangedWeaponComp>(CurWeapon)->CurShotsPerClick = Cast<ARangedWeaponComp>(CurWeapon)->RangedWeaponData-> ShotsPerClick + CurWeaponUpgradeData.ProjectileCountModifer;
 		

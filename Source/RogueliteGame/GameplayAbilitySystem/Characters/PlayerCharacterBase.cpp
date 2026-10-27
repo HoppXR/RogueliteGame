@@ -5,9 +5,9 @@
 #include "Components/CapsuleComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "RogueliteGame/Game/CustomGameInstance.h"
-#include "RogueliteGame/Interfaces/RangedWeapon.h"
+#include "RogueliteGame/Interfaces/RangedWeaponInterface.h"
 #include "Comps/InteractionCompoment.h"
-#include "RogueliteGame/Interfaces/MeleeWeapon.h"
+#include "RogueliteGame/Interfaces/MeleeWeaponInterface.h"
 
 APlayerCharacterBase::APlayerCharacterBase()
 {
@@ -278,13 +278,13 @@ void APlayerCharacterBase::Attack(const FInputActionValue& Value)
 {
 	if (ABaseWeaponComp* CurWeapon = WeaponsManager->CurWeapon)
 	{
-		if (CurWeapon->Implements<URangedWeapon>())
+		if (CurWeapon->Implements<URangedWeaponInterface>())
 		{
-			IRangedWeapon::Execute_Fire(CurWeapon);
+			IRangedWeaponInterface::Execute_Fire(CurWeapon);
 		}
-		if (CurWeapon->Implements<UMeleeWeapon>())
+		if (CurWeapon->Implements<UMeleeWeaponInterface>())
 		{
-			IMeleeWeapon::Execute_Slash(CurWeapon);
+			IMeleeWeaponInterface::Execute_Slash(CurWeapon);
 		}
 	}
 }
@@ -293,9 +293,9 @@ void APlayerCharacterBase::Reload()
 {
 	if (ABaseWeaponComp* CurWeapon = WeaponsManager->CurWeapon)
 	{
-		if (CurWeapon->Implements<URangedWeapon>())
+		if (CurWeapon->Implements<URangedWeaponInterface>())
 		{
-			IRangedWeapon::Execute_Reload(CurWeapon);
+			IRangedWeaponInterface::Execute_Reload(CurWeapon);
 		}
 	}
 }

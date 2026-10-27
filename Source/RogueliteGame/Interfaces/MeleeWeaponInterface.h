@@ -3,16 +3,16 @@
 
 #include "CoreMinimal.h"
 #include "UObject/Interface.h"
-#include "MeleeWeapon.generated.h"
+#include "MeleeWeaponInterface.generated.h"
 
 UINTERFACE()
-class UMeleeWeapon : public UInterface
+class UMeleeWeaponInterface : public UInterface
 {
 	GENERATED_BODY()
 };
 
 
-class ROGUELITEGAME_API IMeleeWeapon
+class ROGUELITEGAME_API IMeleeWeaponInterface
 {
 	GENERATED_BODY()
 

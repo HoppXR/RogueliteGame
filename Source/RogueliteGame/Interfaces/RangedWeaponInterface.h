@@ -3,12 +3,12 @@
 
 #include "CoreMinimal.h"
 #include "UObject/Interface.h"
-#include "RangedWeapon.generated.h"
+#include "RangedWeaponInterface.generated.h"
 
 class URangedWeaponDataAsset;
 
 UINTERFACE()
-class URangedWeapon : public UInterface
+class URangedWeaponInterface : public UInterface
 {
 	GENERATED_BODY()
 };
@@ -16,7 +16,7 @@ class URangedWeapon : public UInterface
 /**
  * 
  */
-class ROGUELITEGAME_API IRangedWeapon
+class ROGUELITEGAME_API IRangedWeaponInterface
 {
 	GENERATED_BODY()
 	

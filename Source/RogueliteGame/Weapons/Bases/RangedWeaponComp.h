@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include "RogueliteGame/Interfaces/RangedWeapon.h"
+#include "RogueliteGame/Interfaces/RangedWeaponInterface.h"
 #include "CoreMinimal.h"
 #include "BaseWeaponComp.h"
 #include "RogueliteGame/Weapons/Data/Base/RangedWeaponDataAsset.h"
@@ -10,7 +10,7 @@ class UWeaponFireController;
 class UWeaponReloadController;
 
 UCLASS()
-class ROGUELITEGAME_API ARangedWeaponComp : public ABaseWeaponComp , public IRangedWeapon
+class ROGUELITEGAME_API ARangedWeaponComp : public ABaseWeaponComp , public IRangedWeaponInterface
 {
 	GENERATED_BODY()
 	
