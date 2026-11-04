@@ -17,17 +17,25 @@ void UUpgradeCardUI::UpdateModiferValueText(FWeaponUpgradeDataValues UpgradeData
 	{
 		ModiferText += FString::Printf(TEXT("Attack Speed \n  +%.3f "), UpgradeData.AttackSpeedIncrease);
 	}
-	if (UpgradeData.MultiplicativeDamageIncrease > 0)
+	if (UpgradeData.AttackDamageIncrease)
 	{
-		ModiferText += FString::Printf(TEXT("Damage \n +%.3f%% "), UpgradeData.MultiplicativeDamageIncrease);
+		ModiferText += FString::Printf(TEXT("Damage \n +%.3f"), UpgradeData.AttackDamageIncrease);
 	}
-	if (UpgradeData.AdditiveDamageIncrease)
+	if (UpgradeData.CritRateIncrease > 0)
 	{
-		ModiferText += FString::Printf(TEXT("Damage \n +%.3f"), UpgradeData.AdditiveDamageIncrease);
+		ModiferText += FString::Printf(TEXT("CritRate \n +%.3f"), UpgradeData.CritRateIncrease);
 	}
-	if (UpgradeData.bHasHomingProjectiles)
+	if (UpgradeData.CritDamageIncrease > 0)
 	{
-		ModiferText += FString::Printf(TEXT("Homing Projectiles \n"));
+		ModiferText += FString::Printf(TEXT("CritDamage \n +%.3f"), UpgradeData.CritDamageIncrease);
 	}
+	if (UpgradeData.ReserveAmmoIncrease > 0)
+	{
+		ModiferText += FString::Printf(TEXT("ReserveAmmo \n +%.3f"), UpgradeData.AttackDamageIncrease);
+	}
+	// if (UpgradeData.bHasHomingProjectiles)
+	// {
+	// 	ModiferText += FString::Printf(TEXT("Homing Projectiles \n"));
+	// }
 	ModiferTypeValueText->SetText(FText::FromString(ModiferText));
 }

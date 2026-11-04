@@ -75,6 +75,11 @@ void UPlayerHudUI::ShowAmmoCounterText(bool bIsVisible)
 	AmmoCounterText->SetVisibility(bIsHidden);
 }
 
+void UPlayerHudUI::UpdateExpBar(float CurExp, float ExpForNextLevel)
+{
+	ExpBar->SetPercent(CurExp / ExpForNextLevel);
+}
+
 
 
 

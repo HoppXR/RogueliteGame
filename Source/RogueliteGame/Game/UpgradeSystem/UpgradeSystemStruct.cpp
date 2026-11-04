@@ -14,43 +14,41 @@ bool FUpgradeModifiers::FindModiferValues(ERarity Rarity, EUpgradeType Type,FWea
 			NewWeaponUpgradeData.UpgradeType = Type;
 			
 			FRarityModiferValues MinMaxValues = UpgradeTypeModiferValues[Type].RarityModiferValues[Rarity];
-			
+			if (MinMaxValues.MaxValue == 0 ) return false;
 			float GeneratedValue = FMath::RandRange(MinMaxValues.MinValue, MinMaxValues.MaxValue);
 			
-			if (Type == EUpgradeType::ProjectileCount || Type == EUpgradeType::MagazineSize)
+			if (Type == EUpgradeType::MagazineSize)
 			{
 				GeneratedValue = FMath::RoundToInt(GeneratedValue);
 			}
 			
-			GeneratedValue = FMath::RoundToFloat(GeneratedValue * 1000) / 1000;
+			GeneratedValue = FMath::RoundToFloat(GeneratedValue * 100) / 100;
 			
 			switch (Type)
 			{
-			case EUpgradeType::FlatDamage: 
-				NewWeaponUpgradeData.WeaponUpgradeData.AdditiveDamageIncrease += GeneratedValue;
-				break;
-			case EUpgradeType::MultiplicativeDamage :
-				NewWeaponUpgradeData.WeaponUpgradeData.MultiplicativeDamageIncrease += GeneratedValue;
+			case EUpgradeType::AttackDamage: 
+				NewWeaponUpgradeData.WeaponUpgradeData.AttackDamageIncrease += GeneratedValue;
 				break;
 			case EUpgradeType::AttackSpeed:
 				NewWeaponUpgradeData.WeaponUpgradeData.AttackSpeedIncrease += GeneratedValue;
 				break;
-				
-				
-			case EUpgradeType::ProjectileCount:
-				NewWeaponUpgradeData.WeaponUpgradeData.ProjectileCountModifer += GeneratedValue;
+			case EUpgradeType::ReloadSpeed:
+				NewWeaponUpgradeData.WeaponUpgradeData.ReloadSpeedIncrease += GeneratedValue;
 				break;
 			case EUpgradeType::MagazineSize:
-				NewWeaponUpgradeData.WeaponUpgradeData.MagazineSizeIncrease += FMath::RoundToInt(GeneratedValue);
+				NewWeaponUpgradeData.WeaponUpgradeData.MagazineSizeIncrease += GeneratedValue;
 				break;
 			case EUpgradeType::ReserveAmmo:
-				//NewWeaponUpgradeData.WeaponUpgradeData.AdditiveDamageIncrease += FMath::RoundToInt(GeneratedValue);
+				NewWeaponUpgradeData.WeaponUpgradeData.ReserveAmmoIncrease += GeneratedValue;
 				break;
-			case EUpgradeType::HomingProjectiles:
-				//NewWeaponUpgradeData.WeaponUpgradeData.AdditiveDamageIncrease += GeneratedValue;
+			case EUpgradeType::CritRate:
+				NewWeaponUpgradeData.WeaponUpgradeData.CritRateIncrease += GeneratedValue;
 				break;
+			case EUpgradeType::CritDamage:
+				NewWeaponUpgradeData.WeaponUpgradeData.CritDamageIncrease += GeneratedValue;
 			default:
 				break;
+		
 			}
 			return true;
 		}

@@ -46,13 +46,13 @@ struct FRarityModiferValues
 UENUM(Blueprintable,BlueprintType)
 enum class EUpgradeType : uint8
 {
-	FlatDamage,
-	MultiplicativeDamage,
+	AttackDamage,
 	AttackSpeed,
-	ProjectileCount,
+	ReloadSpeed,
 	MagazineSize,
-	ReserveAmmo, 
-	HomingProjectiles,
+	ReserveAmmo,
+	CritRate,
+	CritDamage,
 	UpgradeTypeCount UMETA(Hidden),
 	None UMETA(Hidden)
 };
@@ -64,33 +64,38 @@ struct FWeaponUpgradeDataValues
 	GENERATED_BODY()
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	float AdditiveDamageIncrease = 0;
-	
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	float MultiplicativeDamageIncrease = 0;
+	float AttackDamageIncrease = 0;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	float AttackSpeedIncrease = 0;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	int ProjectileCountModifer = 0;
+	float ReloadSpeedIncrease = 0;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	int MagazineSizeIncrease = 0;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	bool bHasHomingProjectiles = false;
+	int ReserveAmmoIncrease = 0;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float CritRateIncrease = 0;
+	
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float CritDamageIncrease = 0;
 	
 	
 	
 	FWeaponUpgradeDataValues& operator +=(const FWeaponUpgradeDataValues& Modifiers)
 	{
-		AdditiveDamageIncrease += Modifiers.AdditiveDamageIncrease;
-		MultiplicativeDamageIncrease += Modifiers.MultiplicativeDamageIncrease;
+		AttackDamageIncrease += Modifiers.AttackDamageIncrease;
 		AttackSpeedIncrease += Modifiers.AttackSpeedIncrease;
+		ReloadSpeedIncrease += Modifiers.ReloadSpeedIncrease;
 		MagazineSizeIncrease += Modifiers.MagazineSizeIncrease;
-		ProjectileCountModifer += Modifiers.ProjectileCountModifer;
-		bHasHomingProjectiles = Modifiers.bHasHomingProjectiles || bHasHomingProjectiles;
+		ReserveAmmoIncrease += Modifiers.ReserveAmmoIncrease;
+		CritRateIncrease += Modifiers.CritRateIncrease;
+		CritDamageIncrease += Modifiers.CritDamageIncrease;
+
 		return *this;
 	}
 };
@@ -101,7 +106,7 @@ struct FWeaponUpgradeData
 	GENERATED_BODY()
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	EUpgradeType UpgradeType = EUpgradeType::FlatDamage;
+	EUpgradeType UpgradeType = EUpgradeType::AttackDamage;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	ERarity Rarity = ERarity::None;

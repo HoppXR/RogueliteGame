@@ -19,7 +19,7 @@ class ROGUELITEGAME_API UPistolData : public URangedWeaponDataAsset
 		
 		Damage = 10;
 		
-		AttackSpeed = 0.9f;
+		AttackSpeed = 2.0f;
 		
 		MagSize = 17;
 		

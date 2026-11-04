@@ -60,7 +60,7 @@ ERarity AUpgradeSystemManager::CheckRarity()
 
 EUpgradeType AUpgradeSystemManager::GetUpgradeType()
 {
-	if (AvailableUpgradeTypes.Num() == 0) return EUpgradeType::FlatDamage;
+	if (AvailableUpgradeTypes.Num() == 0) return EUpgradeType::AttackDamage;
 	int UpgradeChosen = FMath::RandRange(0, AvailableUpgradeTypes.Num() - 1);
 	EUpgradeType UpgradeType = AvailableUpgradeTypes[UpgradeChosen];
 	return UpgradeType;
@@ -87,12 +87,15 @@ void AUpgradeSystemManager::UpgradeGenerationLoop(bool& bSpawnedSucessfully, FWe
 		else
 		{
 			GEngine -> AddOnScreenDebugMessage(-1, 199.0f, FColor::Black, "Dupe generated ");
+			RemoveFromAvailableUpgradeTypes(UpgradeType);
 		}
 		if (AvailableUpgradeTypes.Num() == 0 && !bSpawnedSucessfully)
 		{
 			GEngine->AddOnScreenDebugMessage(-1,100.0f, FColor::Red, TEXT("No Available Upgrades  found, Generating Dupe"));
-			AvailableUpgradeTypes.Add(EUpgradeType::FlatDamage);
-		}
+			AvailableUpgradeTypes.Add(UpgradePool[0].UpgradeType);	
+		} 
+		    
+		
 	}
 	UpgradePool.Add(NewUpgradeData);
 	bSpawnedSucessfully = false;
@@ -129,6 +132,7 @@ void AUpgradeSystemManager::CheckSpawnedCount()
 
 void AUpgradeSystemManager::RemoveFromAvailableUpgradeTypes(EUpgradeType Type)
 {
+	if (AvailableUpgradeTypes.Num() == 0) return;
 	AvailableUpgradeTypes.Remove(Type);
 }
 

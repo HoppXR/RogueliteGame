@@ -70,4 +70,8 @@ public:
 	
 	UFUNCTION(BlueprintCallable)
 	UTexture2D* GetCrosshairSprite(FString SpriteName);
+	
+	UFUNCTION(BlueprintCallable)
+	void UpdateExpBar(float CurExp, float ExpForNextLevel);
+
 };

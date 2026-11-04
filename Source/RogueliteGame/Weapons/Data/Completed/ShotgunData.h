@@ -19,7 +19,7 @@ class ROGUELITEGAME_API UShotgunData : public URangedWeaponDataAsset
 		
 		Damage = 5; 
 		
-		AttackSpeed = 0.8;
+		AttackSpeed = 4;
 		
 		MagSize = 5;
 		

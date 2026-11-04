@@ -4,6 +4,7 @@
 #include "CoreMinimal.h"
 #include "Blueprint/UserWidget.h"
 #include "Components/CanvasPanel.h"
+#include "Components/ProgressBar.h"
 #include "PlayerHudUI.generated.h"
 
 /**
@@ -37,6 +38,9 @@ public:
 	UPROPERTY(BlueprintReadOnly)
 	TArray<UTextBlock*> NameBlocks;
 	
+	UPROPERTY(BlueprintReadOnly, meta = (BindWidget))
+	UProgressBar* ExpBar;
+	
 	virtual void NativeConstruct() override;
 	
 	UFUNCTION()
@@ -53,5 +57,6 @@ public:
 	UFUNCTION(BlueprintCallable)
 	void ShowAmmoCounterText(bool bIsVisible);
 	
-	
+	UFUNCTION(BlueprintCallable)
+	void UpdateExpBar(float CurExp, float ExpForNextLevel);
 };

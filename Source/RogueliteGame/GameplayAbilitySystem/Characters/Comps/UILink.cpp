@@ -77,6 +77,11 @@ UTexture2D* UUILink::GetCrosshairSprite(FString SpriteName)
  return	PlayerCrosshair-> GetCrosshairSprite(SpriteName);
 }
 
+void UUILink::UpdateExpBar(float CurExp, float ExpForNextLevel)
+{
+	PlayerHudUi->UpdateExpBar(CurExp, ExpForNextLevel);
+}
+
 
 
 

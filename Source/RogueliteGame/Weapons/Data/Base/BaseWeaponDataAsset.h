@@ -45,11 +45,11 @@ public:
 	
 	//This is the Level UP Curve Table, Set in Editor
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon Data")
-	FCurveTableRowHandle CurLevelUpCurve;
+	FCurveTableRowHandle LevelUpCurve;
 	
 	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly, Category = "Weapon Base")
 	TArray<EUpgradeType> RestrictedUpgradeTypes;
 	
 	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly, Category = "Weapon Base")
-	FWeaponUpgradeData MaxUpgradeValues; 
+	TMap<EUpgradeType,FRarityModiferValues> MaxUpgradeValues; 
 };

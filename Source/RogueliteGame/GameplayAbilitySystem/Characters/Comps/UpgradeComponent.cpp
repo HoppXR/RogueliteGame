@@ -27,15 +27,12 @@ void UUpgradeComponent::ApplyModifiers(FWeaponUpgradeData UpgradeData, ABaseWeap
 
 void UUpgradeComponent::CalculateUpgradeModifiers(FWeaponUpgradeDataValues CurWeaponUpgradeData, ABaseWeaponComp* CurWeapon)
 {
-	CurWeapon->CurDamage = CurWeapon->WeaponData->Damage + CurWeaponUpgradeData.AdditiveDamageIncrease *(1 +CurWeaponUpgradeData.MultiplicativeDamageIncrease) ; 
-	if (CurWeapon->WeaponData-> AttackSpeed - CurWeaponUpgradeData.AttackSpeedIncrease >= 0)
-	{
-		CurWeapon->CurAttackRate = CurWeapon->WeaponData-> AttackSpeed - CurWeaponUpgradeData.AttackSpeedIncrease;
-	}
+	CurWeapon->CurDamage = CurWeapon->WeaponData->Damage + CurWeaponUpgradeData.AttackDamageIncrease; 
+	
+	CurWeapon->CurAttackRate = 1 / FMath::Abs(CurWeapon->WeaponData-> AttackSpeed + CurWeaponUpgradeData.AttackSpeedIncrease);
+	
 	if (CurWeapon->Implements<URangedWeaponInterface>())
 	{
-		Cast<ARangedWeaponComp>(CurWeapon)->CurShotsPerClick = Cast<ARangedWeaponComp>(CurWeapon)->RangedWeaponData-> ShotsPerClick + CurWeaponUpgradeData.ProjectileCountModifer;
-		
 		if (Cast<ARangedWeaponComp>(CurWeapon)->CurMagSize >= Cast<ARangedWeaponComp>(CurWeapon)->RangedWeaponData->MagSize + CurWeaponUpgradeData.MagazineSizeIncrease) return;
 		
 		Cast<ARangedWeaponComp>(CurWeapon)->CurMagSize = Cast<ARangedWeaponComp>(CurWeapon)->RangedWeaponData->MagSize + CurWeaponUpgradeData.MagazineSizeIncrease;

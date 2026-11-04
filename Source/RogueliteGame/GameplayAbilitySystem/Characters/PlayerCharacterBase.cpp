@@ -80,7 +80,7 @@ void APlayerCharacterBase::NotifyActorBeginOverlap(AActor* OtherActor)
 {
 	Super::NotifyActorBeginOverlap(OtherActor);
 
-	GEngine->AddOnScreenDebugMessage(-1, 1.0f,FColor::Cyan,"Overlapping");
+//	GEngine->AddOnScreenDebugMessage(-1, 1.0f,FColor::Cyan,"Overlapping");
 
 	if (AInteractableBase* Interactable = Cast<AInteractableBase>(OtherActor))
 	{	
@@ -107,7 +107,7 @@ void APlayerCharacterBase::NotifyActorEndOverlap(AActor* OtherActor)
 {
 	Super::NotifyActorEndOverlap(OtherActor);
 	
-	GEngine->AddOnScreenDebugMessage(-1, 1.0f,FColor::Cyan,"Stopped Overlapping");
+//	GEngine->AddOnScreenDebugMessage(-1, 1.0f,FColor::Cyan,"Stopped Overlapping");
 	
 	if (AInteractableBase* Interactable = Cast<AInteractableBase>(OtherActor))
 	{
@@ -125,7 +125,7 @@ void APlayerCharacterBase::AlertCheckForClosest()
 {
 	if (!InteractionComponent->HasMultipleInteractables()) GetWorldTimerManager().ClearTimer(ClosestCheckTimer);
 	InteractionComponent->CheckForClosestInteractableDelegate.Broadcast();
-	GEngine->AddOnScreenDebugMessage(-1, 1.0f,FColor::Cyan,"Checking for closest");
+//	GEngine->AddOnScreenDebugMessage(-1, 1.0f,FColor::Cyan,"Checking for closest");
 }
 
 

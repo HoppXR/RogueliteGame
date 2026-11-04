@@ -69,12 +69,12 @@ public:
 	int WeaponLevel;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
-	int CurWeaponExp;
+	float CurWeaponExp;
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
-	int ExpForNextLevel;
+	float ExpForNextLevel;
 	
-	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Weapon Base")
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
 	FCurveTableRowHandle CurLevelUpCurve;
 	
 	UPROPERTY(VisibleAnywhere,BlueprintReadOnly, Category = "Weapon Base")

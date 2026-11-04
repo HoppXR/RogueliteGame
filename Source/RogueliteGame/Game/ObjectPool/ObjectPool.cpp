@@ -21,14 +21,20 @@ void UObjectPool::TickComponent(float DeltaTime, ELevelTick TickType, FActorComp
 	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
 }
 
+APooledActor* UObjectPool::SpawnPoolObject()
+{
+	FActorSpawnParameters SpawnParams;
+	APooledActor* Object = Cast<APooledActor>(GetWorld()->SpawnActor<APooledActor>(PooledActor, SpawnParams));
+	Object->LifeSpan = TimeToLive;
+	ObjectPool.AddUnique(Object);
+	return Object;
+}
+
 void UObjectPool::InitPool()
 {
 	for (int i = 0; i < PoolSize - 1; i++)
 	{
-		FActorSpawnParameters SpawnParams;
-		APooledActor* Object = Cast<APooledActor>(GetWorld()->SpawnActor<APooledActor>(PooledActor, SpawnParams));
-		Object->LifeSpan = TimeToLive;
-		ObjectPool.AddUnique(Object);
+		APooledActor* Object = SpawnPoolObject();
 		Object->SetInUse(false);
 	}
 }
@@ -39,8 +45,9 @@ APooledActor* UObjectPool::FindFirstAvailableActor()
 	{
 		if (!Element->InUse) return Element;
 	}
-	GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Cyan, "Failed to find any Actors");
-	return nullptr;
+	auto PoolActor = SpawnPoolObject(); 
+	PoolActor->SetInUse(true);
+	return PoolActor;
 }
 
 APooledActor* UObjectPool::SpawnFromPool(FTransform SpawnTransform)

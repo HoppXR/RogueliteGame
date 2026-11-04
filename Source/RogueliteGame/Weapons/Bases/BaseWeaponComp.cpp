@@ -63,11 +63,16 @@ void ABaseWeaponComp::SetUpData()
 	CurWeaponName = WeaponData->WeaponName;
 	CurWeaponSocket = WeaponData->WeaponSocket;
 	CurRestrictedUpgradeTypes = WeaponData -> RestrictedUpgradeTypes;
+	CurLevelUpCurve = WeaponData->LevelUpCurve;
 }
 
 void ABaseWeaponComp::OnExpGained(int ExpGained)
 {
-	CurWeaponExp = ExpGained += CurWeaponExp;
+	CurWeaponExp += ExpGained;
+	if (ExpForNextLevel > 0)
+	{
+		UCustomGameInstance::GetMainPlayer()->UILink-> UpdateExpBar(CurWeaponExp, ExpForNextLevel);
+	}
 	if (HasLeveled())
 	{
 		SetExpForCurrentLevel();

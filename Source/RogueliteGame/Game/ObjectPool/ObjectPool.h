@@ -32,6 +32,7 @@ public:
 
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType,
 	                           FActorComponentTickFunction* ThisTickFunction) override;
+	APooledActor* SpawnPoolObject();
 	void InitPool();
 
 	APooledActor* FindFirstAvailableActor();
