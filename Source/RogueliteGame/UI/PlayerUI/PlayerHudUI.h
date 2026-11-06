@@ -20,25 +20,25 @@ class ROGUELITEGAME_API UPlayerHudUI : public UUserWidget
 	GENERATED_BODY()
 	
 public: 
-	UPROPERTY(BlueprintReadWrite, meta = (BindWidget))
+	UPROPERTY(BlueprintReadWrite, meta = (BindWidgetOptional))
 	UTextBlock* AmmoCounterText;
 	
-	UPROPERTY(BlueprintReadWrite, meta = (BindWidget))
+	UPROPERTY(BlueprintReadWrite, meta = (BindWidgetOptional))
 	UCanvasPanel* WeaponDetailPanel;
 	
-	UPROPERTY(BlueprintReadOnly, meta = (BindWidget))
+	UPROPERTY(BlueprintReadOnly, meta = (BindWidgetOptional))
 	UTextBlock* NameBlock1;
 	
-	UPROPERTY(BlueprintReadOnly,meta = (BindWidget))
+	UPROPERTY(BlueprintReadOnly,meta = (BindWidgetOptional))
 	UTextBlock* NameBlock2;
 	
-	UPROPERTY(BlueprintReadOnly,meta = (BindWidget))
+	UPROPERTY(BlueprintReadOnly,meta = (BindWidgetOptional))
 	UTextBlock* NameBlock3;
 	
 	UPROPERTY(BlueprintReadOnly)
 	TArray<UTextBlock*> NameBlocks;
 	
-	UPROPERTY(BlueprintReadOnly, meta = (BindWidget))
+	UPROPERTY(BlueprintReadOnly, meta = (BindWidgetOptional))
 	UProgressBar* ExpBar;
 	
 	virtual void NativeConstruct() override;

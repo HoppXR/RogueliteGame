@@ -6,7 +6,10 @@
 void UPlayerHudUI::NativeConstruct()
 {
 	Super::NativeConstruct();
-	WeaponDetailPanel -> SetVisibility(ESlateVisibility::Collapsed);
+	if (WeaponDetailPanel)
+	{
+		WeaponDetailPanel -> SetVisibility(ESlateVisibility::Collapsed);
+	}
 	NameBlocks = {NameBlock1, NameBlock2, NameBlock3};
 
 	
@@ -30,11 +33,6 @@ void UPlayerHudUI::UpdateAmmoCounterText(bool bHasInfReserves,int NewCurAmmo, in
 {
 	if (!AmmoCounterText)
 	{
-		GetWorld()->GetTimerManager() .SetTimerForNextTick(FTimerDelegate::CreateWeakLambda(this,[this,bHasInfReserves,NewCurAmmo,NewReserveAmmo]()
-		{
-			GEngine->AddOnScreenDebugMessage(-1,1.0f, FColor::Green,"AmmoCounterText Null on this tick");
-			UpdateAmmoCounterText(bHasInfReserves,NewCurAmmo,NewReserveAmmo);
-		}));
 		return;
 	}
 	if (!bHasInfReserves)
@@ -72,6 +70,7 @@ void UPlayerHudUI::ShowAmmoCounterText(bool bIsVisible)
 	{
 		bIsHidden = ESlateVisibility::Visible;
 	}
+	if (!AmmoCounterText) return;
 	AmmoCounterText->SetVisibility(bIsHidden);
 }
 
