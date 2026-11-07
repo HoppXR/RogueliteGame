@@ -42,17 +42,18 @@ void ABaseWeaponComp::BeginPlay()
 
 bool ABaseWeaponComp::HasLeveled()
 {
-	bool GainedLevel = CurWeaponExp >= ExpForNextLevel;
+	bool GainedLevel = CurWeaponExp >= CurExpForNextLevel;
 	if (GainedLevel)
 	{
-		WeaponLevel++;
+		CurWeaponLevel++;
 	}
 	return GainedLevel;
 }
 
 void ABaseWeaponComp::SetExpForCurrentLevel()
 {
-	ExpForNextLevel = CurLevelUpCurve.Eval(WeaponLevel, "");
+	PreviousWeaponExp = CurExpForNextLevel;
+	CurExpForNextLevel = CurLevelUpCurve.Eval(CurWeaponLevel, "");
 }
 
 void ABaseWeaponComp::SetUpData()
@@ -64,18 +65,26 @@ void ABaseWeaponComp::SetUpData()
 	CurWeaponSocket = WeaponData->WeaponSocket;
 	CurRestrictedUpgradeTypes = WeaponData -> RestrictedUpgradeTypes;
 	CurLevelUpCurve = WeaponData->LevelUpCurve;
+	CurWeaponLevel = 1;
 }
 
 void ABaseWeaponComp::OnExpGained(int ExpGained)
 {
 	CurWeaponExp += ExpGained;
-	if (ExpForNextLevel > 0)
+	if (CurExpForNextLevel > 0)
 	{
-		UCustomGameInstance::GetMainPlayer()->UILink-> UpdateExpBar(CurWeaponExp, ExpForNextLevel);
+		UCustomGameInstance::GetMainPlayer()->UILink-> UpdateExpBar(CurWeaponExp, CurExpForNextLevel);
 	}
 	if (HasLeveled())
 	{
 		SetExpForCurrentLevel();
 		FOnLevelGained.Broadcast();
+		if (CurWeaponExp / CurExpForNextLevel == 1)
+		{
+			UCustomGameInstance::GetMainPlayer()->UILink-> UpdateExpBar(0, CurExpForNextLevel);
+			return;
+		}
+		UCustomGameInstance::GetMainPlayer()->UILink-> UpdateExpBar(CurWeaponExp, CurExpForNextLevel);
+
 	}
 }

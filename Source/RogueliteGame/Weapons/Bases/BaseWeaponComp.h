@@ -66,13 +66,16 @@ public:
 	AActor* CurWeaponOwner;
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
-	int WeaponLevel;
+	int CurWeaponLevel;
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
 	float CurWeaponExp;
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
-	float ExpForNextLevel;
+	float PreviousWeaponExp;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
+	float CurExpForNextLevel;
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
 	FCurveTableRowHandle CurLevelUpCurve;

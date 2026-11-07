@@ -2,7 +2,9 @@
 
 #include "PlayerHudUI.h"
 
-	
+#include "RogueliteGame/Game/CustomGameInstance.h"
+
+
 void UPlayerHudUI::NativeConstruct()
 {
 	Super::NativeConstruct();
@@ -14,8 +16,8 @@ void UPlayerHudUI::NativeConstruct()
 
 	
 	
-	
 }
+
 
 void UPlayerHudUI::ShowAmmoUI(bool bIsVisible)
 {
@@ -31,17 +33,20 @@ void UPlayerHudUI::ShowAmmoUI(bool bIsVisible)
 	
 void UPlayerHudUI::UpdateAmmoCounterText(bool bHasInfReserves,int NewCurAmmo, int NewReserveAmmo)
 {
-	if (!AmmoCounterText)
+	if (!CurAmmoText || !ReserveAmmoText)
 	{
 		return;
 	}
 	if (!bHasInfReserves)
 	{
-		AmmoCounterText->SetText(FText::Format(NSLOCTEXT("Game", "AmmoCount", "{0} / {1}"),NewCurAmmo, NewReserveAmmo));
+		
+		CurAmmoText->SetText(FText::AsNumber(NewCurAmmo));
+		ReserveAmmoText->SetText(FText::AsNumber(NewReserveAmmo));
 	}
 	else
 	{
-		AmmoCounterText->SetText(FText::Format(NSLOCTEXT("Game", "AmmoCountInf", "{0} / ∞"),NewCurAmmo));
+		CurAmmoText->SetText(FText::AsNumber(NewCurAmmo));
+		ReserveAmmoText -> SetText(FText::FromString(TEXT("∞")));
 	}
 }
 
@@ -70,13 +75,22 @@ void UPlayerHudUI::ShowAmmoCounterText(bool bIsVisible)
 	{
 		bIsHidden = ESlateVisibility::Visible;
 	}
-	if (!AmmoCounterText) return;
-	AmmoCounterText->SetVisibility(bIsHidden);
+	if (!CurAmmoText || !ReserveAmmoText ) return;
+	CurAmmoText->SetVisibility(bIsHidden);
+	ReserveAmmoText->SetVisibility(bIsHidden);
 }
 
 void UPlayerHudUI::UpdateExpBar(float CurExp, float ExpForNextLevel)
 {
-	ExpBar->SetPercent(CurExp / ExpForNextLevel);
+	//needs pervious level 
+	auto CurPercent = FMath::GetRangePct(UCustomGameInstance::GetMainPlayer()->WeaponsManager->CurWeapon->PreviousWeaponExp, ExpForNextLevel, CurExp);
+	PlayerLevelText->SetText(FText::AsNumber(UCustomGameInstance::GetMainPlayer()->WeaponsManager->CurWeapon->CurWeaponLevel));
+	if (CurPercent == 1)
+	{
+		CurPercent = 0;
+	}
+	ExpBar->SetPercent(CurPercent);
+	
 }
 
 

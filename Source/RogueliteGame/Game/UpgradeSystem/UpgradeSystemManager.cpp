@@ -121,14 +121,6 @@ void AUpgradeSystemManager::GenerateNewUpgrade(int Count, TArray<EUpgradeType> R
 	}
 }
 
-void AUpgradeSystemManager::CheckSpawnedCount()
-{
-	for (auto Element : SpawnCountTracker )
-	{
-		GEngine-> AddOnScreenDebugMessage(-1, 199.0f, FColor::Black, FString::Printf(TEXT("Rarity %d got %i spawns"),Element.Key,Element.Value));
-	}
-}
-
 
 void AUpgradeSystemManager::RemoveFromAvailableUpgradeTypes(EUpgradeType Type)
 {

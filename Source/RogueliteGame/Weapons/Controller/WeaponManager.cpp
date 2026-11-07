@@ -142,6 +142,8 @@ void UWeaponManager::SetCurWeaponData(ABaseWeaponComp* Weapon)
 		
 		CurWeaponMesh->SetVisibility(true, true);
 		CurGrantedAbilities = CurOwner->GrantAbilites(Weapon->WeaponData->AbilitiesToGrant);	
+		CurOwner->UILink->UpdateExpBar(CurWeapon->CurWeaponExp, CurWeapon->CurExpForNextLevel);
+
 	}
 	else
 	{

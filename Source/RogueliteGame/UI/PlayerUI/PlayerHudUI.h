@@ -20,8 +20,15 @@ class ROGUELITEGAME_API UPlayerHudUI : public UUserWidget
 	GENERATED_BODY()
 	
 public: 
+
 	UPROPERTY(BlueprintReadWrite, meta = (BindWidgetOptional))
-	UTextBlock* AmmoCounterText;
+	UTextBlock* ReserveAmmoText;
+	
+	UPROPERTY(BlueprintReadWrite, meta = (BindWidgetOptional))
+	UTextBlock* CurAmmoText;
+	
+	UPROPERTY(BlueprintReadWrite, meta = (BindWidgetOptional))
+	UTextBlock* PlayerLevelText; 
 	
 	UPROPERTY(BlueprintReadWrite, meta = (BindWidgetOptional))
 	UCanvasPanel* WeaponDetailPanel;

@@ -40,8 +40,6 @@ protected:
 private:
 	int TotalWeight;
 
-	TMap<ERarity, int> SpawnCountTracker;
-	
 public:
 	UFUNCTION()
 	ERarity CheckRarity();
