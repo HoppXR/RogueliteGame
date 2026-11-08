@@ -29,23 +29,23 @@ struct FDamageInfo
 	GENERATED_BODY()
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	float DamageAmount;
+	float DamageAmount = 0.0f;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	EDamageType DamageType;
+	EDamageType DamageType = EDamageType::None;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	EDamageResponse DamageResponse;
+	EDamageResponse DamageResponse = EDamageResponse::None;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	bool bShouldDamageInvulnerable;
+	bool bShouldDamageInvulnerable = false;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	bool bCanBeBlocked;
+	bool bCanBeBlocked = false;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	bool bCanBeParried;
+	bool bCanBeParried = false;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	bool bShouldForceInterrupt;
+	bool bShouldForceInterrupt = false;
 };
