@@ -11,16 +11,16 @@ struct FProgressBarInterpInfo
 	GENERATED_BODY()
 	
 	UPROPERTY()
-	UProgressBar* ProgressBar;
+	UProgressBar* ProgressBar = nullptr;
 	
 	UPROPERTY()
-	float CurrentPercent;
+	float CurrentPercent = 0.0f;
 	
 	UPROPERTY()
-	float TargetPercent;
+	float TargetPercent = 0.0f;
 	
 	UPROPERTY()
-	float LerpSpeed;
+	float LerpSpeed = 0.0f;
 	
 	UPROPERTY()
 	FTimerHandle LerpTimerHandle;
