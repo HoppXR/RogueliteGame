@@ -27,6 +27,7 @@ void ARangedWeaponComp::SetUpData()
 	CurAmmo = RangedWeaponData->MagSize;
 	CurMagSize = CurAmmo;
 	CurReserveAmmo = RangedWeaponData->ReserveAmmo;
+	MaxReserveAmmo = CurReserveAmmo;
 	CurReloadTime = RangedWeaponData->ReloadTime;
 	CurShotsPerClick = RangedWeaponData->ShotsPerClick;
 	CurNormalBullet = RangedWeaponData->NormalBullet;

@@ -1,12 +1,14 @@
 #include "PlayerCharacterBase.h"
 
 #include "Abilities/Async/AbilityAsync_WaitGameplayTagCountChanged.h"
+#include "Components/AudioComponent.h"
 #include "Kismet/KismetMathLibrary.h"
 #include "Components/CapsuleComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "RogueliteGame/Game/CustomGameInstance.h"
 #include "RogueliteGame/Interfaces/RangedWeaponInterface.h"
 #include "Comps/InteractionCompoment.h"
+#include "Kismet/GameplayStatics.h"
 #include "RogueliteGame/Interfaces/MeleeWeaponInterface.h"
 
 APlayerCharacterBase::APlayerCharacterBase()
@@ -22,6 +24,9 @@ APlayerCharacterBase::APlayerCharacterBase()
 	/** TODO: Remove */
 	AbilitySystemComponent = CreateDefaultSubobject<UAbilitySystemComponent>(TEXT("AbilitySystemComponent"));
 	UpgradeComponent = CreateDefaultSubobject<UUpgradeComponent>(TEXT("UpgradeComponent"));
+	AudioComponent = CreateDefaultSubobject<UAudioComponent>(TEXT("AudioComponent"));
+	
+	AudioComponent->SetupAttachment(RootComponent);
 
 }
 
@@ -43,9 +48,8 @@ void APlayerCharacterBase::BeginPlay()
 	InteractionComponent = GetComponentByClass<UInteractionCompoment>();
 	LevelUpHandler = GetComponentByClass<ULevelUpHandler>();
 	UILink = GetComponentByClass<UUILink>();
-	
-	UAbilityAsync_WaitGameplayTagCountChanged* WaitReloadChanged = UAbilityAsync_WaitGameplayTagCountChanged::WaitGameplayTagCountChangedOnActor(this,FGameplayTag::RequestGameplayTag(FName("CD.Reload")));
-	WaitReloadChanged->TagCountChanged.AddUniqueDynamic(this,&APlayerCharacterBase::UpdateReloadingCursor);
+	AudioComponent->Sound = WalkingSound;
+	GetAbilitySystemComponent()->RegisterGameplayTagEvent(FGameplayTag::RequestGameplayTag(FName("CD.Reload")), EGameplayTagEventType::NewOrRemoved).AddUObject(this, &APlayerCharacterBase::UpdateReloadingCursor);
 
 	/*if (WeaponsManager)
 	{
@@ -185,7 +189,7 @@ void APlayerCharacterBase::SendAbilitesChangedEvent()
 	//UAbilitySystemBlueprintLibrary::SendGameplayEventToActor(this, EventData.EventTag, EventData);
 }
 
-void APlayerCharacterBase::UpdateReloadingCursor(int32 TagCount)
+void APlayerCharacterBase::UpdateReloadingCursor(const FGameplayTag Tag, int32 TagCount)
 {
 	UTexture2D* LastCursor = nullptr;
 	switch (TagCount)
@@ -197,20 +201,24 @@ void APlayerCharacterBase::UpdateReloadingCursor(int32 TagCount)
 		UILink->BlockCursorChange(false);
 		
 		LastCursor = UILink->ReturnPreviousCrosshairSprite();
-		
+		GEngine->AddOnScreenDebugMessage(-1, 100.0f , FColor::Yellow,"Reload Complete");
+
 		UILink->ChangeCrosshairSprite(LastCursor,false);
 		
 		break;
 		
 	//Added
 	case 1:	
-		UpdateCursor.Broadcast(FLinearColor::Blue,false);
+		UpdateCursor.Broadcast(FLinearColor::Gray,false);
 		
 		UILink->BlockCursorChange(true);
 		
 		UILink->ChangeCrosshairSprite(UILink->GetCrosshairSprite("Reload"),false);
-		
+		GEngine->AddOnScreenDebugMessage(-1, 100.0f , FColor::Yellow,"InReloading");
+
 		break;
+	default: ;
+		GEngine->AddOnScreenDebugMessage(-1, 100.0f , FColor::Yellow,"PAIN");
 	}
 }
 
@@ -232,6 +240,8 @@ void APlayerCharacterBase::SetupPlayerInputComponent(UInputComponent* PlayerInpu
 	EnhancedInputComponent->BindAction(InputDataAsset->Reload, ETriggerEvent::Triggered, this, &APlayerCharacterBase::Reload);
 	EnhancedInputComponent->BindAction(InputDataAsset->Interact, ETriggerEvent::Triggered, this, &APlayerCharacterBase::Interact);
 	EnhancedInputComponent->BindAction(InputDataAsset->Move, ETriggerEvent::Triggered, this, &APlayerCharacterBase::Move);
+	EnhancedInputComponent->BindAction(InputDataAsset->Move, ETriggerEvent::Completed, this, &APlayerCharacterBase::StopMove);
+
 	EnhancedInputComponent->BindAction(InputDataAsset->Dash, ETriggerEvent::Started, this, &APlayerCharacterBase::Dash);
 	
 	PlayerController->SetShowMouseCursor(true);
@@ -326,7 +336,20 @@ void APlayerCharacterBase::Move(const FInputActionValue& Value)
 		// applies the result
 		AddMovementInput(DirectionX, MovementValue.X);
 		AddMovementInput(DirectionY, MovementValue.Y);
+		if (MovementValue == FVector2D::ZeroVector || GetAbilitySystemComponent()-> HasMatchingGameplayTag(FGameplayTag::RequestGameplayTag(FName("CD.Dash"))))
+		{
+			AudioComponent->Stop();
+			return;
+		}
+		AudioComponent->VolumeMultiplier = 2; 
+		if (!AudioComponent->IsPlaying()) AudioComponent->Play();
 	}
+}
+
+
+void APlayerCharacterBase::StopMove(const FInputActionValue& Value)
+{
+	AudioComponent->Stop();
 }
 
 void APlayerCharacterBase::Dash()

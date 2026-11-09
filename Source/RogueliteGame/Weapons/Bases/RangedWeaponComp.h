@@ -50,11 +50,17 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite)
 	int CurReserveAmmo;
 	
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite)
+	int MaxReserveAmmo;
+	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	int CurMagSize;
 	
 	UPROPERTY(BlueprintReadOnly)
 	int RemainingAmmo;
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category= "Weapon Sounds")
+	USoundWave* FireSound;
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	TSubclassOf<APooledActor> CurNormalBullet;

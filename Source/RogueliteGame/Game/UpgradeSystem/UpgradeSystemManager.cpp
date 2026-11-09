@@ -8,14 +8,20 @@
 AUpgradeSystemManager::AUpgradeSystemManager()
 {
 	PrimaryActorTick.bCanEverTick = false;
+	for (auto UpgradeType : UGameplayTagsManager::Get().RequestGameplayTagChildren(FGameplayTag::RequestGameplayTag(FName("Rarity"))))
+	{
+		WeightedRarities.Add(FWeightedRarities(UpgradeType, 0));
+	}
+	
 }
+
 
 void AUpgradeSystemManager::BeginPlay()
 {
 	Super::BeginPlay();
-	for (TTuple WeightedRarity : WeightedRarities)
+	for (auto WeightedRarity : WeightedRarities)
 	{
-		TotalWeight += WeightedRarity.Value;
+		TotalWeight += WeightedRarity.Weight;
 	}
 	
 	for (EUpgradeType UType : TEnumRange<EUpgradeType>())
@@ -47,7 +53,7 @@ ERarity AUpgradeSystemManager::CheckRarity()
 
 	for (int i = 0; i < WeightedRarities.Num(); i++)
 	{
-		RandValue -= WeightedRarities[static_cast<ERarity>(i)];
+		RandValue -= WeightedRarities[i].Weight;
 		if (RandValue <= 0)
 		{
 			return static_cast<ERarity>(i);

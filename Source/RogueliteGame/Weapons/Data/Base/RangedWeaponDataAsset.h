@@ -38,7 +38,7 @@ public:
 	
 	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly, Category = "Ranged Weapon Data")
 	int ReserveAmmo;
-	
+
 	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly, Category = "Ranged Weapon Data")
 	float ReloadTime;
 	

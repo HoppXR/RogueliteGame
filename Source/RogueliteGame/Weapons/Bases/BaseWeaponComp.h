@@ -65,23 +65,27 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
 	AActor* CurWeaponOwner;
 	
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Exp")
 	int CurWeaponLevel;
 
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Exp")
 	float CurWeaponExp;
 	
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Exp")
 	float PreviousWeaponExp;
 	
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Exp")
 	float CurExpForNextLevel;
 	
-	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Exp")
 	FCurveTableRowHandle CurLevelUpCurve;
 	
-	UPROPERTY(VisibleAnywhere,BlueprintReadOnly, Category = "Weapon Base")
+	UPROPERTY(VisibleAnywhere,BlueprintReadOnly, Category = "Weapon Upgrades")
 	TArray<EUpgradeType> CurRestrictedUpgradeTypes;
+	
+	
+	
+	
 	
 	UFUNCTION()
 	void OnExpGained(int ExpGained);

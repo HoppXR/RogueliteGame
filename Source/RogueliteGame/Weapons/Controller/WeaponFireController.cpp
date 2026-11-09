@@ -1,5 +1,6 @@
 ﻿#include "WeaponFireController.h"
 
+#include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetMathLibrary.h"
 #include "RogueliteGame/Game/ObjectPool/ObjectPool.h"
 
@@ -79,6 +80,7 @@ void UWeaponFireController::TriggerComponent()
 			SpecHandlePointer->SetSetByCallerMagnitude(FGameplayTag::RequestGameplayTag("Data.FireCD"),CurRangedWeapon->CurAttackRate);
 			
 			OwnerPlayer->GetAbilitySystemComponent()->ApplyGameplayEffectSpecToSelf(*SpecHandle.Data.Get(), OwnerPlayer->GetAbilitySystemComponent()->GetPredictionKeyForNewAction());
+			UGameplayStatics::PlaySound2D(this, CurRangedWeapon->FireSound);
 		}
 		else
 		{

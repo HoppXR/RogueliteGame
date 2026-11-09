@@ -13,6 +13,7 @@
 #include "RogueliteGame/Weapons/Controller/WeaponManager.h"
 
 #include "CoreMinimal.h"
+#include "Abilities/Async/AbilityAsync_WaitGameplayTagCountChanged.h"
 #include "Comps/UpgradeComponent.h"
 #include "GameFramework/Character.h"
 #include "PlayerCharacterBase.generated.h"
@@ -73,6 +74,8 @@ public:
 	UPROPERTY(BlueprintAssignable, Category = "Events", BlueprintCallable)
 	FUpdateReloadUI UpdateReloadUI;
 	
+	UPROPERTY()
+	UAbilityAsync_WaitGameplayTagCountChanged* WaitReloadChanged;
 	//This is temp
 	FVector LastValidPos; 
 	
@@ -100,14 +103,20 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Interaction")
 	FTimerHandle ClosestCheckTimer;
 	
+	UPROPERTY( BlueprintReadOnly, Category = "Sound")
+	TObjectPtr<UAudioComponent> AudioComponent;
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Sound")
+	USoundWave* WalkingSound;
 	UPROPERTY()
 	APlayerController* PlayerController;
 	
+
 	UFUNCTION(BlueprintCallable, Category = "Cursor")
 	FVector ReturnCursorPosition();
 	
 	UFUNCTION()
-	void UpdateReloadingCursor(int32 TagCount);
+	void UpdateReloadingCursor(const FGameplayTag Tag,int32 TagCount);
 	
 	UFUNCTION()
 	void Reload();
@@ -127,6 +136,10 @@ protected:
 	UFUNCTION()
 	void Move(const FInputActionValue& InputActionValue);
 	
+	UFUNCTION()
+	void StopMove(const FInputActionValue& Value);
+
+	UFUNCTION()
 	void Dash();
 	
 	

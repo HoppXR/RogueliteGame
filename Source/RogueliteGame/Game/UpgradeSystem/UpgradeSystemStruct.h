@@ -2,6 +2,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "GameplayTagContainer.h"
 #include "UpgradeSystemStruct.generated.h"
 
 
@@ -23,8 +24,8 @@ struct FWeightedRarities
 {
 	GENERATED_BODY()
 	
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	ERarity Rarity = ERarity::None;
+	UPROPERTY(EditDefaultsOnly, Category= Rarity, meta=( Categories = "Rarity"))
+	FGameplayTag RarityTag; 
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	float Weight = 0;

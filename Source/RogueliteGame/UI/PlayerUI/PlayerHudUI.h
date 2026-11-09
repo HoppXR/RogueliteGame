@@ -22,15 +22,6 @@ class ROGUELITEGAME_API UPlayerHudUI : public UUserWidget
 public: 
 
 	UPROPERTY(BlueprintReadWrite, meta = (BindWidgetOptional))
-	UTextBlock* ReserveAmmoText;
-	
-	UPROPERTY(BlueprintReadWrite, meta = (BindWidgetOptional))
-	UTextBlock* CurAmmoText;
-	
-	UPROPERTY(BlueprintReadWrite, meta = (BindWidgetOptional))
-	UTextBlock* PlayerLevelText; 
-	
-	UPROPERTY(BlueprintReadWrite, meta = (BindWidgetOptional))
 	UCanvasPanel* WeaponDetailPanel;
 	
 	UPROPERTY(BlueprintReadOnly, meta = (BindWidgetOptional))
@@ -44,6 +35,18 @@ public:
 	
 	UPROPERTY(BlueprintReadOnly)
 	TArray<UTextBlock*> NameBlocks;
+	
+	UPROPERTY(BlueprintReadWrite, meta = (BindWidgetOptional))
+	UTextBlock* CurAmmoText;
+	
+	UPROPERTY(BlueprintReadWrite, meta = (BindWidgetOptional))
+	UTextBlock* ReserveAmmoText;
+	
+	UPROPERTY(BlueprintReadWrite, meta = (BindWidgetOptional))
+	UTextBlock* ExpProgressText;
+	
+	UPROPERTY(BlueprintReadWrite, meta = (BindWidgetOptional))
+	UTextBlock* PlayerLevelText; 
 	
 	UPROPERTY(BlueprintReadOnly, meta = (BindWidgetOptional))
 	UProgressBar* ExpBar;

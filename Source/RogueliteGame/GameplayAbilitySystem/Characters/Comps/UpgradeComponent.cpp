@@ -33,10 +33,23 @@ void UUpgradeComponent::CalculateUpgradeModifiers(FWeaponUpgradeDataValues CurWe
 	
 	if (CurWeapon->Implements<URangedWeaponInterface>())
 	{
-		if (Cast<ARangedWeaponComp>(CurWeapon)->CurMagSize >= Cast<ARangedWeaponComp>(CurWeapon)->RangedWeaponData->MagSize + CurWeaponUpgradeData.MagazineSizeIncrease) return;
-		
-		Cast<ARangedWeaponComp>(CurWeapon)->CurMagSize = Cast<ARangedWeaponComp>(CurWeapon)->RangedWeaponData->MagSize + CurWeaponUpgradeData.MagazineSizeIncrease;
-		Cast<ARangedWeaponComp>(CurWeapon)->ReloadController->ReloadMag(Cast<ARangedWeaponComp>(CurWeapon));
+		auto RangedWeapon = Cast<ARangedWeaponComp>(CurWeapon);
+		bool bShouldReload = false;
+		if (RangedWeapon->CurMagSize <= RangedWeapon->RangedWeaponData->MagSize + CurWeaponUpgradeData.MagazineSizeIncrease)
+		{
+			RangedWeapon->CurMagSize = RangedWeapon->RangedWeaponData->MagSize + CurWeaponUpgradeData.MagazineSizeIncrease;
+			bShouldReload = true;
+		}
+		if (RangedWeapon->MaxReserveAmmo < RangedWeapon->RangedWeaponData->ReserveAmmo + CurWeaponUpgradeData.ReserveAmmoIncrease)
+		{
+			if (RangedWeapon->CurReserveAmmo == RangedWeapon->MaxReserveAmmo )
+			{
+				RangedWeapon->CurReserveAmmo = RangedWeapon->RangedWeaponData->ReserveAmmo + CurWeaponUpgradeData.ReserveAmmoIncrease;
+			}
+			RangedWeapon->MaxReserveAmmo = RangedWeapon->RangedWeaponData->ReserveAmmo + CurWeaponUpgradeData.ReserveAmmoIncrease;
+		}
+		if (!bShouldReload) return;
+		RangedWeapon->ReloadController->ReloadMag(RangedWeapon);
 	}
 }
 

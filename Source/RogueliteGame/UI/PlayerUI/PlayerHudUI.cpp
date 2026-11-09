@@ -82,9 +82,12 @@ void UPlayerHudUI::ShowAmmoCounterText(bool bIsVisible)
 
 void UPlayerHudUI::UpdateExpBar(float CurExp, float ExpForNextLevel)
 {
-	//needs pervious level 
-	auto CurPercent = FMath::GetRangePct(UCustomGameInstance::GetMainPlayer()->WeaponsManager->CurWeapon->PreviousWeaponExp, ExpForNextLevel, CurExp);
+	if (UCustomGameInstance::GetMainPlayer() == nullptr) return;
+	if (UCustomGameInstance::GetMainPlayer()->WeaponsManager == nullptr) return;
+	if (UCustomGameInstance::GetMainPlayer()->WeaponsManager->CurWeapon == nullptr) return;
+	float CurPercent = FMath::GetRangePct(UCustomGameInstance::GetMainPlayer()->WeaponsManager->CurWeapon->PreviousWeaponExp, ExpForNextLevel, CurExp);
 	PlayerLevelText->SetText(FText::AsNumber(UCustomGameInstance::GetMainPlayer()->WeaponsManager->CurWeapon->CurWeaponLevel));
+	ExpProgressText->SetText(FText::Format(NSLOCTEXT("Game", "ExpProgress", "{0} / {1}") , CurExp, ExpForNextLevel));
 	if (CurPercent == 1)
 	{
 		CurPercent = 0;

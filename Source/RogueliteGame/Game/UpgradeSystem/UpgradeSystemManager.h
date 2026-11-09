@@ -17,7 +17,7 @@ public:
 	AUpgradeSystemManager();
 	
 	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly)
-	TMap<ERarity, int> WeightedRarities ;
+	TArray<FWeightedRarities> WeightedRarities;
 	
 	UPROPERTY(EditDefaultsOnly)
 	FUpgradeModifiers UpgradeModifiers; 
@@ -53,9 +53,6 @@ public:
 	
 	UFUNCTION(BlueprintCallable)
 	EUpgradeType GetUpgradeType();
-	
-	UFUNCTION()
-	void CheckSpawnedCount();
 	
 	UFUNCTION(BlueprintCallable)
 	void RemoveFromAvailableUpgradeTypes(EUpgradeType Type);
