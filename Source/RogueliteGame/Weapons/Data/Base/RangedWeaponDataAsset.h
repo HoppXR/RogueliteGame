@@ -61,5 +61,8 @@ public:
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Ranged Weapon Data")
 	TSubclassOf<APooledActor> NormalBullet;
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category= "Weapon Sounds")
+	USoundWave* FireSound;
 
 };
