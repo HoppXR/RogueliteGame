@@ -145,6 +145,13 @@ protected:
 	
 	
 public:	
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	TSubclassOf<AObjectPoolManager> ObjectPoolManagerClass;
+	
+	UPROPERTY(BlueprintReadOnly)
+	AObjectPoolManager* ObjectPoolManagerRef;
+	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "AbilitySystem")
 	UAbilitySystemComponent* AbilitySystemComponent;
 	

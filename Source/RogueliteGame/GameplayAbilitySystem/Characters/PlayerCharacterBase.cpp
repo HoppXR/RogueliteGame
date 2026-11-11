@@ -9,6 +9,7 @@
 #include "RogueliteGame/Interfaces/RangedWeaponInterface.h"
 #include "Comps/InteractionCompoment.h"
 #include "Kismet/GameplayStatics.h"
+#include "RogueliteGame/Game/ObjectPool/ObjectPoolManager.h"
 #include "RogueliteGame/Interfaces/MeleeWeaponInterface.h"
 
 APlayerCharacterBase::APlayerCharacterBase()
@@ -49,6 +50,8 @@ void APlayerCharacterBase::BeginPlay()
 	LevelUpHandler = GetComponentByClass<ULevelUpHandler>();
 	UILink = GetComponentByClass<UUILink>();
 	AudioComponent->Sound = WalkingSound;
+	
+	ObjectPoolManagerRef = Cast<AObjectPoolManager>(GetWorld()->SpawnActor<AObjectPoolManager>(ObjectPoolManagerClass));  
 	GetAbilitySystemComponent()->RegisterGameplayTagEvent(FGameplayTag::RequestGameplayTag(FName("CD.Reload")), EGameplayTagEventType::NewOrRemoved).AddUObject(this, &APlayerCharacterBase::UpdateReloadingCursor);
 
 	/*if (WeaponsManager)

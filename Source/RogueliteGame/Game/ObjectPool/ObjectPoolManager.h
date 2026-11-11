@@ -19,8 +19,13 @@ protected:
 	virtual void BeginPlay() override;
 	
 public:
-	UPROPERTY(EditDefaultsOnly)
-	UObjectPool* BulletPool;
+	
+	UPROPERTY(BlueprintReadOnly)
+	TArray<TObjectPtr<UObjectPool>> CachedPools;
+	
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
+	TObjectPtr<UObjectPool> BulletPool;
 	
 	virtual void Tick(float DeltaTime) override;
 	

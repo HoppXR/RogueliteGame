@@ -20,11 +20,6 @@ private:
 
 
 public:
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
-	TSubclassOf<AObjectPoolManager> ObjectPoolManagerClass;
-	
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
-	AObjectPoolManager* ObjectPoolManagerRef;
 	
 	static inline UCustomGameInstance* CustomGameInstance;
 	

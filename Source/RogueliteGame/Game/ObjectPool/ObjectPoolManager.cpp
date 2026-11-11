@@ -10,6 +10,9 @@ AObjectPoolManager::AObjectPoolManager()
 void AObjectPoolManager::BeginPlay()
 {
 	Super::BeginPlay();
+    GetComponents<UObjectPool>(CachedPools);
+
+	
 }
 
 void AObjectPoolManager::Tick(float DeltaTime)
@@ -19,9 +22,7 @@ void AObjectPoolManager::Tick(float DeltaTime)
 
 UObjectPool* AObjectPoolManager::FindObjectPool(TSubclassOf<APooledActor> TargetClass)
 {
-	TArray<UObjectPool*> Pools;
-	GetComponents<UObjectPool>(Pools);
-	for (UObjectPool* Pool : Pools)
+	for (UObjectPool* Pool : CachedPools)
 	{
 		if (Pool && Pool->PooledActor == TargetClass)
 		{

@@ -1,8 +1,6 @@
 ﻿#include "UpgradeSystemManager.h"
 
-#include "VREditorMode.h"
 #include "RogueliteGame/Game/CustomGameInstance.h"
-#include "UObject/PropertyIterator.h"
 
 
 AUpgradeSystemManager::AUpgradeSystemManager()

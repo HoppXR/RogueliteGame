@@ -11,8 +11,7 @@ UCustomGameInstance::UCustomGameInstance()
 void UCustomGameInstance::Init()
 {
 	Super::Init();
-	FActorSpawnParameters SpawnParams;
-	ObjectPoolManagerRef = Cast<AObjectPoolManager>(GetWorld()->SpawnActor<AObjectPoolManager>(ObjectPoolManagerClass, SpawnParams));  
+	
 }
 
 AUpgradeSystemManager* UCustomGameInstance::GetUpgradeSystemManager()
@@ -27,7 +26,7 @@ UCustomGameInstance* UCustomGameInstance::GetCustomGameInstance()
 
 AObjectPoolManager* UCustomGameInstance::GetPoolManager()
 {
-	return CustomGameInstance->ObjectPoolManagerRef; 
+	return CustomGameInstance->MainPlayer -> ObjectPoolManagerRef; 
 }
 
 APlayerCharacterBase* UCustomGameInstance::GetMainPlayer()

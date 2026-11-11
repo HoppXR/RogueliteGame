@@ -75,5 +75,3 @@ Plugins/**/Intermediate/*
 
 # Cache files for the editor to use
 DerivedDataCache/*
-Source/RogueliteGame/Weapons/Bases/RangedWeaponComp.h
-Source/RogueliteGame/Weapons/Data/Base/BaseWeaponDataAsset.h

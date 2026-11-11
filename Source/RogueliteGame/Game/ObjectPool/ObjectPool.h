@@ -8,7 +8,7 @@
 
 class APooledActor;
 
-UCLASS(Blueprintable)
+UCLASS(Blueprintable, BlueprintType)
 class ROGUELITEGAME_API UObjectPool : public UActorComponent
 {
 	GENERATED_BODY()
