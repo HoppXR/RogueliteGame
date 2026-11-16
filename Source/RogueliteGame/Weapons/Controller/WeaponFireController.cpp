@@ -3,6 +3,7 @@
 #include "Kismet/GameplayStatics.h"
 #include "Kismet/KismetMathLibrary.h"
 #include "RogueliteGame/Game/ObjectPool/ObjectPool.h"
+#include "RogueliteGame/Game/Projectiles/ProjectileBase.h"
 
 
 UWeaponFireController::UWeaponFireController()
@@ -66,7 +67,8 @@ void UWeaponFireController::TriggerComponent()
 
 			SpawnTransform.SetRotation(FRotator(BulletDir).Quaternion());
 
-			WeaponManager->ReturnBulletPool()->SpawnFromPool(SpawnTransform);
+			APooledActor* Bullet = 	WeaponManager->ReturnBulletPool()->SpawnFromPool(SpawnTransform);
+			Cast<AProjectileBase>(Bullet) -> SetProjectileDamage.Broadcast(FDamageInfo(CurRangedWeapon->CurDamage));
 		}
 		
 		FGameplayEffectContextHandle ContextHandle = OwnerPlayer->GetAbilitySystemComponent()->MakeEffectContext();
