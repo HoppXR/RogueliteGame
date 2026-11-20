@@ -65,7 +65,22 @@ void ABaseWeaponComp::SetUpData()
 	CurWeaponSocket = WeaponData->WeaponSocket;
 	CurRestrictedUpgradeTypes = WeaponData -> RestrictedUpgradeTypes;
 	CurLevelUpCurve = WeaponData->LevelUpCurve;
+	CurCritRate = WeaponData->CritRate; 
+	CurCritDamage = WeaponData ->CritDamage;
 	CurWeaponLevel = 1;
+}
+
+float ABaseWeaponComp::CheckForCrit()
+{
+	if (CurCritRate <= 0.0f) return CurDamage;
+	float TempDamageVal = FMath::RandRange(0.0f,100.0f);
+	if (TempDamageVal < CurCritDamage)
+	{
+		TempDamageVal = CurDamage * CurCritDamage;
+		GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Yellow, FString::Printf(TEXT("%f"), TempDamageVal));
+		return TempDamageVal;
+	}
+	return CurDamage;
 }
 
 void ABaseWeaponComp::OnExpGained(int ExpGained)

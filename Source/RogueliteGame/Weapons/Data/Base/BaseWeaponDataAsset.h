@@ -29,6 +29,12 @@ public:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category= "Weapon Data")
 	float AttackSpeed;
 
+	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly, Category= "Weapon Base Data")
+	float CritRate;
+	
+	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly, Category= "Weapon Base Data")
+	float CritDamage;
+	
 	//Used to track position in DataBase 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category= "Weapon Data")
 	int IndexVal;

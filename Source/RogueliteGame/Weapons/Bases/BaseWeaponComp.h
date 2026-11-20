@@ -54,6 +54,12 @@ public:
 	EWeaponType CurWeaponType;
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	float CurCritRate;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	float CurCritDamage;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
 	float CurDamage;
 	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
@@ -97,4 +103,8 @@ public:
 	
 	UFUNCTION(BlueprintCallable, Category = "Weapon Base")
 	virtual void SetUpData();
+	
+	
+	UFUNCTION(BlueprintCallable, Category = "Weapon Base")
+	float CheckForCrit();
 };

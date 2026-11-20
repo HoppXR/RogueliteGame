@@ -15,19 +15,19 @@ void UUpgradeCardUI::UpdateModiferValueText(FWeaponUpgradeDataValues UpgradeData
 	}
 	if (UpgradeData.AttackSpeedIncrease > 0)
 	{
-		ModiferText += FString::Printf(TEXT("Attack Speed \n  +%.2f%%"), UpgradeData.AttackSpeedIncrease);
+		ModiferText += FString::Printf(TEXT("Attack Speed \n  +%.2f%%"), UpgradeData.AttackSpeedIncrease * 100);
 	}
 	if (UpgradeData.AttackDamageIncrease)
 	{
-		ModiferText += FString::Printf(TEXT("Damage \n +%.2f %%"), UpgradeData.AttackDamageIncrease);
+		ModiferText += FString::Printf(TEXT("Damage \n +%.2f "), UpgradeData.AttackDamageIncrease);
 	}
 	if (UpgradeData.CritRateIncrease > 0)
 	{
-		ModiferText += FString::Printf(TEXT("CritRate \n +%.2f %%"), UpgradeData.CritRateIncrease);
+		ModiferText += FString::Printf(TEXT("CritRate \n +%.2f %%"), UpgradeData.CritRateIncrease * 100);
 	}
 	if (UpgradeData.CritDamageIncrease > 0)
 	{
-		ModiferText += FString::Printf(TEXT("CritDamage \n +%.2f %%"), UpgradeData.CritDamageIncrease);
+		ModiferText += FString::Printf(TEXT("CritDamage \n +%.2f %%"), UpgradeData.CritDamageIncrease * 100);
 	}
 	if (UpgradeData.ReserveAmmoIncrease > 0)
 	{

@@ -68,7 +68,8 @@ void UWeaponFireController::TriggerComponent()
 			SpawnTransform.SetRotation(FRotator(BulletDir).Quaternion());
 
 			APooledActor* Bullet = 	WeaponManager->ReturnBulletPool()->SpawnFromPool(SpawnTransform);
-			Cast<AProjectileBase>(Bullet) -> SetProjectileDamage.Broadcast(FDamageInfo(CurRangedWeapon->CurDamage));
+			
+			Cast<AProjectileBase>(Bullet) -> SetProjectileDamage.Broadcast(FDamageInfo(CurRangedWeapon->CheckForCrit()));
 		}
 		
 		FGameplayEffectContextHandle ContextHandle = OwnerPlayer->GetAbilitySystemComponent()->MakeEffectContext();
