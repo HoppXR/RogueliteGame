@@ -74,7 +74,7 @@ float ABaseWeaponComp::CheckForCrit()
 {
 	if (CurCritRate <= 0.0f) return CurDamage;
 	float TempDamageVal = FMath::RandRange(0.0f,100.0f);
-	if (TempDamageVal < CurCritDamage)
+	if (TempDamageVal < CurCritRate)
 	{
 		TempDamageVal = CurDamage * CurCritDamage;
 		GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Yellow, FString::Printf(TEXT("%f"), TempDamageVal));

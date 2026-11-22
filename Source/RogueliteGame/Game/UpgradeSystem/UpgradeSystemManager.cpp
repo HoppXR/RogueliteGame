@@ -137,7 +137,4 @@ void AUpgradeSystemManager::ReturnToAvailableUpgradeTypes(EUpgradeType Type)
 	AvailableUpgradeTypes.Add(Type);
 }
 
-void AUpgradeSystemManager::Test(FWeaponUpgradeData NewUpgradeData)
-{
-	
-}
+

@@ -31,6 +31,10 @@ void UUpgradeComponent::CalculateUpgradeModifiers(FWeaponUpgradeDataValues CurWe
 	
 	CurWeapon->CurAttackRate = 1 / FMath::Abs(CurWeapon->WeaponData-> AttackSpeed + CurWeaponUpgradeData.AttackSpeedIncrease);
 	
+	CurWeapon->CurCritRate = CurWeapon-> WeaponData-> CritRate + CurWeaponUpgradeData.CritRateIncrease;
+	
+	CurWeapon->CurCritDamage = 1 + (CurWeapon-> WeaponData->CritDamage + CurWeaponUpgradeData.CritDamageIncrease);
+	
 	if (CurWeapon->Implements<URangedWeaponInterface>())
 	{
 		auto RangedWeapon = Cast<ARangedWeaponComp>(CurWeapon);

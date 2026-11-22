@@ -60,6 +60,4 @@ public:
 	UFUNCTION(BlueprintCallable)
 	void ReturnToAvailableUpgradeTypes(EUpgradeType Type);
 	
-	UFUNCTION(BlueprintCallable)
-	void Test(FWeaponUpgradeData NewUpgradeData);
 };
