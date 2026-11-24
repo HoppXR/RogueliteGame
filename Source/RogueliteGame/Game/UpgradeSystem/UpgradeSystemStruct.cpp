@@ -4,7 +4,7 @@
 
 
 
-bool FUpgradeModifiers::FindModiferValues(ERarity Rarity, EUpgradeType Type,FWeaponUpgradeData& NewWeaponUpgradeData)
+bool FPassiveUpgradeModifiers::FindModiferValues(ERarity Rarity, EPassiveUpgradeType Type,FWeaponUpgradeData& NewWeaponUpgradeData)
 {
 	NewWeaponUpgradeData = FWeaponUpgradeData();
 	if (UpgradeTypeModiferValues.Contains(Type))
@@ -20,7 +20,7 @@ bool FUpgradeModifiers::FindModiferValues(ERarity Rarity, EUpgradeType Type,FWea
 			if (MinMaxValues.MaxValue == 0 ) return false;
 			float GeneratedValue = FMath::RandRange(MinMaxValues.MinValue, MinMaxValues.MaxValue);
 			
-			if (Type == EUpgradeType::MagazineSize)
+			if (Type == EPassiveUpgradeType::MagazineSize)
 			{
 				GeneratedValue = FMath::RoundToInt(GeneratedValue);
 			}
@@ -29,25 +29,25 @@ bool FUpgradeModifiers::FindModiferValues(ERarity Rarity, EUpgradeType Type,FWea
 			
 			switch (Type)
 			{
-			case EUpgradeType::AttackDamage: 
+			case EPassiveUpgradeType::AttackDamage: 
 				NewWeaponUpgradeData.WeaponUpgradeData.AttackDamageIncrease += GeneratedValue;
 				break;
-			case EUpgradeType::AttackSpeed:
+			case EPassiveUpgradeType::AttackSpeed:
 				NewWeaponUpgradeData.WeaponUpgradeData.AttackSpeedIncrease += GeneratedValue;
 				break;
-			case EUpgradeType::ReloadSpeed:
+			case EPassiveUpgradeType::ReloadSpeed:
 				NewWeaponUpgradeData.WeaponUpgradeData.ReloadSpeedIncrease += GeneratedValue;
 				break;
-			case EUpgradeType::MagazineSize:
+			case EPassiveUpgradeType::MagazineSize:
 				NewWeaponUpgradeData.WeaponUpgradeData.MagazineSizeIncrease += GeneratedValue;
 				break;
-			case EUpgradeType::ReserveAmmo:
+			case EPassiveUpgradeType::ReserveAmmo:
 				NewWeaponUpgradeData.WeaponUpgradeData.ReserveAmmoIncrease += GeneratedValue;
 				break;
-			case EUpgradeType::CritRate:
+			case EPassiveUpgradeType::CritRate:
 				NewWeaponUpgradeData.WeaponUpgradeData.CritRateIncrease += GeneratedValue;
 				break;
-			case EUpgradeType::CritDamage:
+			case EPassiveUpgradeType::CritDamage:
 				NewWeaponUpgradeData.WeaponUpgradeData.CritDamageIncrease += GeneratedValue;
 			default:
 				break;

@@ -6,6 +6,7 @@
 #include "UpgradeSystemStruct.generated.h"
 
 
+class UBaseWeaponDataAsset;
 
 UENUM(Blueprintable,BlueprintType)
 enum class ERarity : uint8
@@ -45,7 +46,7 @@ struct FRarityModiferValues
 };
 
 UENUM(Blueprintable,BlueprintType)
-enum class EUpgradeType : uint8
+enum class EPassiveUpgradeType : uint8
 {
 	AttackDamage,
 	AttackSpeed,
@@ -54,10 +55,11 @@ enum class EUpgradeType : uint8
 	ReserveAmmo,
 	CritRate,
 	CritDamage,
-	UpgradeTypeCount UMETA(Hidden),
+	PassiveUpgradeTypeCount UMETA(Hidden),
 	None UMETA(Hidden)
 };
-ENUM_RANGE_BY_COUNT(EUpgradeType,EUpgradeType::UpgradeTypeCount)
+ENUM_RANGE_BY_COUNT(EPassiveUpgradeType,EPassiveUpgradeType::PassiveUpgradeTypeCount)
+
 
 USTRUCT(BlueprintType)
 struct FWeaponUpgradeDataValues
@@ -107,7 +109,7 @@ struct FWeaponUpgradeData
 	GENERATED_BODY()
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	EUpgradeType UpgradeType = EUpgradeType::AttackDamage;
+	EPassiveUpgradeType UpgradeType = EPassiveUpgradeType::AttackDamage;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	ERarity Rarity = ERarity::None;
@@ -133,13 +135,13 @@ struct  FArrayFRarityModiferValues
 };
 
 USTRUCT(BlueprintType, Blueprintable)
-struct FUpgradeModifiers
+struct FPassiveUpgradeModifiers
 {
 	GENERATED_BODY()
 	
-	FUpgradeModifiers()
+	FPassiveUpgradeModifiers()
 	{
-		for (EUpgradeType UType : TEnumRange<EUpgradeType>())
+		for (EPassiveUpgradeType UType : TEnumRange<EPassiveUpgradeType>())
 		{
 			UpgradeTypeModiferValues.Add(UType, FArrayFRarityModiferValues());
 		}
@@ -147,11 +149,30 @@ struct FUpgradeModifiers
 
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	TMap<EUpgradeType,FArrayFRarityModiferValues> UpgradeTypeModiferValues;
+	TMap<EPassiveUpgradeType,FArrayFRarityModiferValues> UpgradeTypeModiferValues;
 	
-	bool FindModiferValues(ERarity Rarity,EUpgradeType Type,FWeaponUpgradeData&);
+	bool FindModiferValues(ERarity Rarity,EPassiveUpgradeType Type,FWeaponUpgradeData&);
 };
 
+
+
+USTRUCT(BlueprintType, Blueprintable)
+struct FActiveUpgradeData
+{
+	GENERATED_BODY()
+	
+	
+};
+
+
+USTRUCT(BlueprintType, Blueprintable)
+struct FActiveUpgradeModifiers
+{
+	GENERATED_BODY()
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	TMap<UBaseWeaponDataAsset*, FActiveUpgradeData> ActiveUpgradeModifiers;
+};
 
 
 

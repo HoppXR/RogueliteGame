@@ -20,10 +20,13 @@ public:
 	TArray<FWeightedRarities> WeightedRarities;
 	
 	UPROPERTY(EditDefaultsOnly)
-	FUpgradeModifiers UpgradeModifiers; 
+	FPassiveUpgradeModifiers UpgradeModifiers; 
+	
+	UPROPERTY(EditDefaultsOnly)
+	FActiveUpgradeModifiers ActiveUpgradeModifiers;
 	
 	UPROPERTY(BlueprintReadOnly)
-	TArray<EUpgradeType> AvailableUpgradeTypes;
+	TArray<EPassiveUpgradeType> AvailableUpgradeTypes;
 	
 	UPROPERTY(BlueprintReadOnly)
 	TArray<FWeaponUpgradeData> UpgradePool;
@@ -49,15 +52,15 @@ public:
 	void UpgradeGenerationLoop(bool& bSpawnedSucessfully, FWeaponUpgradeData& NewUpgradeData);
 
 	UFUNCTION(BlueprintCallable)
-	void GenerateNewUpgrade(int Count, TArray<EUpgradeType> RestrictedUpgradeTypes);
+	void GenerateNewUpgrade(int Count, TArray<EPassiveUpgradeType> RestrictedUpgradeTypes);
 	
 	UFUNCTION(BlueprintCallable)
-	EUpgradeType GetUpgradeType();
+	EPassiveUpgradeType GetUpgradeType();
 	
 	UFUNCTION(BlueprintCallable)
-	void RemoveFromAvailableUpgradeTypes(EUpgradeType Type);
+	void RemoveFromAvailableUpgradeTypes(EPassiveUpgradeType Type);
 	
 	UFUNCTION(BlueprintCallable)
-	void ReturnToAvailableUpgradeTypes(EUpgradeType Type);
+	void ReturnToAvailableUpgradeTypes(EPassiveUpgradeType Type);
 	
 };

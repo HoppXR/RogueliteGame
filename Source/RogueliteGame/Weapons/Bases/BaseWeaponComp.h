@@ -16,6 +16,67 @@ enum class EWeaponType : uint8
 	Secondary,
 	Melee
 };
+USTRUCT(BlueprintType, Blueprintable)
+struct FCurWeaponStats
+{
+	GENERATED_BODY()
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
+	FName CurWeaponName;
+	
+	//Temp Static Mesh,Set in Editor (TO DO : SWITCH TO SKELETAL WHEN CREATED)
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon Data")
+	UStaticMeshComponent* WeaponTempMesh;
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon Data")
+	USkeletalMeshComponent* WeaponMesh;
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite, Category = "Weapon Base")
+	UBaseWeaponDataAsset* WeaponData;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Weapon Base")
+	FWeaponUpgradeDataValues WeaponUpgradeData;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
+	EWeaponType CurWeaponType;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	float CurCritRate;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	float CurCritDamage;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	float CurDamage;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	float CurAttackRate;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
+	FName CurWeaponSocket;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Base")
+	AActor* CurWeaponOwner;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Exp")
+	int CurWeaponLevel;
+
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Exp")
+	float CurWeaponExp;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Exp")
+	float PreviousWeaponExp;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Exp")
+	float CurExpForNextLevel;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapon Exp")
+	FCurveTableRowHandle CurLevelUpCurve;
+	
+	UPROPERTY(VisibleAnywhere,BlueprintReadOnly, Category = "Weapon Upgrades")
+	TArray<EPassiveUpgradeType> CurRestrictedUpgradeTypes;
+	
+};
 
 UCLASS()
 class ROGUELITEGAME_API ABaseWeaponComp : public AActor
@@ -87,10 +148,10 @@ public:
 	FCurveTableRowHandle CurLevelUpCurve;
 	
 	UPROPERTY(VisibleAnywhere,BlueprintReadOnly, Category = "Weapon Upgrades")
-	TArray<EUpgradeType> CurRestrictedUpgradeTypes;
+	TArray<EPassiveUpgradeType> CurRestrictedUpgradeTypes;
 	
-	
-	
+	UPROPERTY(VisibleAnywhere,BlueprintReadOnly, Category = "Weapon Upgrades")
+	FCurWeaponStats  CurWeaponStats;
 	
 	
 	UFUNCTION()
@@ -107,4 +168,7 @@ public:
 	
 	UFUNCTION(BlueprintCallable, Category = "Weapon Base")
 	float CheckForCrit();
+	
+	
+	
 };

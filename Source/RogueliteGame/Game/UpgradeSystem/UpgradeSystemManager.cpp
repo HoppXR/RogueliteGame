@@ -22,7 +22,7 @@ void AUpgradeSystemManager::BeginPlay()
 		TotalWeight += WeightedRarity.Weight;
 	}
 	
-	for (EUpgradeType UType : TEnumRange<EUpgradeType>())
+	for (EPassiveUpgradeType UType : TEnumRange<EPassiveUpgradeType>())
 	{
 		AvailableUpgradeTypes.Add(UType);
 	}
@@ -62,11 +62,11 @@ ERarity AUpgradeSystemManager::CheckRarity()
 	
 }
 
-EUpgradeType AUpgradeSystemManager::GetUpgradeType()
+EPassiveUpgradeType AUpgradeSystemManager::GetUpgradeType()
 {
-	if (AvailableUpgradeTypes.Num() == 0) return EUpgradeType::AttackDamage;
+	if (AvailableUpgradeTypes.Num() == 0) return EPassiveUpgradeType::AttackDamage;
 	int UpgradeChosen = FMath::RandRange(0, AvailableUpgradeTypes.Num() - 1);
-	EUpgradeType UpgradeType = AvailableUpgradeTypes[UpgradeChosen];
+	EPassiveUpgradeType UpgradeType = AvailableUpgradeTypes[UpgradeChosen];
 	return UpgradeType;
 }
 
@@ -78,7 +78,7 @@ void AUpgradeSystemManager::UpgradeGenerationLoop(bool& bSpawnedSucessfully, FWe
 	{
 		ERarity Rarity = CheckRarity();
 	
-		EUpgradeType UpgradeType =  GetUpgradeType();
+		EPassiveUpgradeType UpgradeType =  GetUpgradeType();
 		 ;
 		bool bUseGeneratedValue =  UpgradeModifiers.FindModiferValues(Rarity,UpgradeType,GeneratedUpgradeData);
 	
@@ -105,7 +105,7 @@ void AUpgradeSystemManager::UpgradeGenerationLoop(bool& bSpawnedSucessfully, FWe
 	bSpawnedSucessfully = false;
 }
 
-void AUpgradeSystemManager::GenerateNewUpgrade(int Count, TArray<EUpgradeType> RestrictedUpgradeTypes)
+void AUpgradeSystemManager::GenerateNewUpgrade(int Count, TArray<EPassiveUpgradeType> RestrictedUpgradeTypes)
 {
 	bool bSpawnedSucessfully = false;
 	FWeaponUpgradeData NewUpgradeData;
@@ -126,13 +126,13 @@ void AUpgradeSystemManager::GenerateNewUpgrade(int Count, TArray<EUpgradeType> R
 }
 
 
-void AUpgradeSystemManager::RemoveFromAvailableUpgradeTypes(EUpgradeType Type)
+void AUpgradeSystemManager::RemoveFromAvailableUpgradeTypes(EPassiveUpgradeType Type)
 {
 	if (AvailableUpgradeTypes.Num() == 0) return;
 	AvailableUpgradeTypes.Remove(Type);
 }
 
-void AUpgradeSystemManager::ReturnToAvailableUpgradeTypes(EUpgradeType Type)
+void AUpgradeSystemManager::ReturnToAvailableUpgradeTypes(EPassiveUpgradeType Type)
 {
 	AvailableUpgradeTypes.Add(Type);
 }
