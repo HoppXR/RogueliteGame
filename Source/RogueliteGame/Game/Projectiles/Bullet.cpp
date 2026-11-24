@@ -28,6 +28,7 @@ void ABullet::SetInUse(bool bInUse)
 
 		//	GEngine -> AddOnScreenDebugMessage(-1, 1.0f , FColor::Blue, "SetVelo");
 		ProjectileMovement->Velocity = GetActorForwardVector() * ProjectileSpeed;
+	//	ProjectileMovement->Velocity.Z = 0.0f;
 	}
 	else
 	{

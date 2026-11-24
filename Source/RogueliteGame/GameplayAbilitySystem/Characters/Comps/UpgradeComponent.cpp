@@ -39,7 +39,7 @@ void UUpgradeComponent::CalculateUpgradeModifiers(FWeaponUpgradeDataValues CurWe
 	{
 		auto RangedWeapon = Cast<ARangedWeaponComp>(CurWeapon);
 		bool bShouldReload = false;
-		if (RangedWeapon->CurMagSize <= RangedWeapon->RangedWeaponData->MagSize + CurWeaponUpgradeData.MagazineSizeIncrease)
+		if (RangedWeapon->CurMagSize < RangedWeapon->RangedWeaponData->MagSize + CurWeaponUpgradeData.MagazineSizeIncrease)
 		{
 			RangedWeapon->CurMagSize = RangedWeapon->RangedWeaponData->MagSize + CurWeaponUpgradeData.MagazineSizeIncrease;
 			bShouldReload = true;

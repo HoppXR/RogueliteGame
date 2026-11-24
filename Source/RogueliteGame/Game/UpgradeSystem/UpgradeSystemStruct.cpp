@@ -25,7 +25,7 @@ bool FUpgradeModifiers::FindModiferValues(ERarity Rarity, EUpgradeType Type,FWea
 				GeneratedValue = FMath::RoundToInt(GeneratedValue);
 			}
 			
-			GeneratedValue = FMath::RoundToFloat(GeneratedValue * 100) / 100;
+			GeneratedValue = FMath::RoundToFloat(GeneratedValue * 100.0f) / 100.0f;
 			
 			switch (Type)
 			{

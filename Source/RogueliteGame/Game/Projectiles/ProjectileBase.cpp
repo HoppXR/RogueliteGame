@@ -8,6 +8,11 @@ void AProjectileBase::OnOverlapBegin(UPrimitiveComponent* OverlappedComponent, A
 	if (OtherActor->Implements<UDamageableInterface>())
 	{
 		IDamageableInterface::Execute_TakeDamage(OtherActor,ProjectileDamageInfo );
+		ReturnToPool();
+	}
+	if (OtherActor->ActorHasTag(FName("Terrain")))
+	{
+		ReturnToPool();
 	}
 }
 
