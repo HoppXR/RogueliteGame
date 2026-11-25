@@ -3,6 +3,7 @@
 
 #include "CoreMinimal.h"
 #include "BaseWeaponDataAsset.h"
+#include "HelperStructs.h"
 #include "RogueliteGame/Weapons/Bases/BaseWeaponComp.h"
 #include "RogueliteGame/Weapons/Data/Base/RangedWeaponDataAsset.h"
 #include "RangedWeaponDataAsset.generated.h"
@@ -12,17 +13,6 @@
 
 class APooledActor;
 
-USTRUCT(BlueprintType)
-struct FMinMaxValues
-{
-	GENERATED_BODY()
-	
-	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly)
-	float Min = 0;
-	
-	UPROPERTY(EditDefaultsOnly,BlueprintReadOnly)
-	float Max = 0;
-};
 
 
 UCLASS()
