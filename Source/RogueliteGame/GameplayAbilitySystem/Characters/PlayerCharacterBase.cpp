@@ -355,7 +355,7 @@ void APlayerCharacterBase::Move(const FInputActionValue& Value)
 		// applies the result
 		AddMovementInput(DirectionX, MovementValue.X);
 		AddMovementInput(DirectionY, MovementValue.Y);
-		if (MovementValue == FVector2D::ZeroVector || GetAbilitySystemComponent()-> HasMatchingGameplayTag(FGameplayTag::RequestGameplayTag(FName("CD.Dash"))))
+		if (bIsPaused || MovementValue == FVector2D::ZeroVector || GetAbilitySystemComponent()-> HasMatchingGameplayTag(FGameplayTag::RequestGameplayTag(FName("CD.Dash"))))
 		{
 			AudioComponent->Stop();
 			return;
@@ -381,7 +381,8 @@ void APlayerCharacterBase::Dash()
 void APlayerCharacterBase::Pause()
 {
 	bIsPaused = !bIsPaused;
-	UILink-> ChangeCrosshairSprite(bIsPaused ? UILink->GetCrosshairSprite("Default") : WeaponsManager->CurWeapon->WeaponData->WeaponCursor,true);
+	UILink-> ChangeCrosshairSprite(bIsPaused ? UILink->GetCrosshairSprite("Default") : WeaponsManager->CurWeapon->WeaponData->WeaponCursor,!bIsPaused);
 	GetWorldSettings()->SetTimeDilation(bIsPaused ?  0 : 1);
+	SetActorTickEnabled(!bIsPaused);
 	UILink-> ShowPauseMenu(bIsPaused);
 }
