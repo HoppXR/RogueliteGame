@@ -2,15 +2,24 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "Components/WidgetComponent.h"
 #include "GameFramework/Actor.h"
-#include "RogueliteGame/MouseInteractions.h"
 #include "RogueliteGame/Interfaces/InteractableInterface.h"
-#include "RogueliteGame/Game/CustomGameInstance.h"
-#include "RogueliteGame/UI/InteractableUI.h"
-#include "RogueliteGame/Weapons/Controller/WeaponManager.h"
+
 
 #include "InteractableBase.generated.h"
+
+class UBoxComponent;
+class UWidgetComponent;
+
+UENUM(BlueprintType)
+enum class EInteractType : uint8
+{
+	Press,
+	Hold,
+	Collide,
+	None,
+};
+
 
 UCLASS()
 class ROGUELITEGAME_API AInteractableBase : public AActor , public IInteractableInterface
@@ -19,27 +28,33 @@ class ROGUELITEGAME_API AInteractableBase : public AActor , public IInteractable
 
 public:
 	AInteractableBase();
-
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	EInteractType CurInteractType;
+	
 protected:
 	virtual void BeginPlay() override;
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
-	UWidgetComponent* InteractPrompt;
-	
-	UPROPERTY(EditDefaultsOnly, BlueprintReadWrite)
-	FHoverOverProperties FHoverOverProperties;
+	TWeakObjectPtr<UWidgetComponent> InteractPrompt;
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	FName InteractableName; 
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	UBoxComponent* InteractionPromptArea;
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
+	UStaticMeshComponent* InteractableMesh;
+	
 public:
 	virtual void Tick(float DeltaTime) override;
 
 	UFUNCTION(BlueprintCallable)
-	void ShowInteractPrompt();
+	virtual void ShowInteractPrompt();
 	
 	UFUNCTION(BlueprintCallable)
-	void HideInteractPrompt();
-	
+	virtual void HideInteractPrompt();
 	
 	virtual void Interact_Implementation(AActor* Initializer) override;
 };

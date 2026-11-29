@@ -1,10 +1,7 @@
 
 #pragma once
-#include "Components/TextBlock.h"
 #include "CoreMinimal.h"
 #include "Blueprint/UserWidget.h"
-#include "Components/CanvasPanel.h"
-#include "Components/ProgressBar.h"
 #include "PlayerHudUI.generated.h"
 
 /**
@@ -12,6 +9,12 @@
  */
 
 
+class UPlayerPauseMenu;
+class ULevelUpUI;
+class UProgressBar;
+class UTextBlock;
+class UCanvasPanel;
+class UImage;
 class ABaseWeaponComp;
 
 UCLASS()
@@ -24,17 +27,17 @@ public:
 	UPROPERTY(BlueprintReadWrite, meta = (BindWidgetOptional))
 	UCanvasPanel* WeaponDetailPanel;
 	
-	UPROPERTY(BlueprintReadOnly, meta = (BindWidgetOptional))
-	UTextBlock* NameBlock1;
+	UPROPERTY(BlueprintReadOnly,meta = (BindWidgetOptional))
+	UImage* SelectionBlock_1;
 	
 	UPROPERTY(BlueprintReadOnly,meta = (BindWidgetOptional))
-	UTextBlock* NameBlock2;
+	UImage* SelectionBlock_2;
 	
 	UPROPERTY(BlueprintReadOnly,meta = (BindWidgetOptional))
-	UTextBlock* NameBlock3;
+	UImage* SelectionBlock_3;
 	
 	UPROPERTY(BlueprintReadOnly)
-	TArray<UTextBlock*> NameBlocks;
+	TArray<UImage*> SelectionBlocks;
 	
 	UPROPERTY(BlueprintReadWrite, meta = (BindWidgetOptional))
 	UTextBlock* CurAmmoText;
@@ -50,6 +53,18 @@ public:
 	
 	UPROPERTY(BlueprintReadOnly, meta = (BindWidgetOptional))
 	UProgressBar* ExpBar;
+	
+	UPROPERTY(BlueprintReadWrite, meta = (BindWidgetOptional))
+	UTextBlock* HealthNumber; 
+	
+	UPROPERTY(BlueprintReadOnly, meta = (BindWidgetOptional))
+	UProgressBar* HealthBar;
+	
+	UPROPERTY(BlueprintReadOnly, meta = (BindWidgetOptional))
+	ULevelUpUI* LevelUpUI;
+	
+	UPROPERTY(BlueprintReadOnly, meta = (BindWidgetOptional))
+	UPlayerPauseMenu* PauseMenu;
 	
 	virtual void NativeConstruct() override;
 	
@@ -69,4 +84,8 @@ public:
 	
 	UFUNCTION(BlueprintCallable)
 	void UpdateExpBar(float CurExp, float ExpForNextLevel);
+	
+	UFUNCTION(BlueprintCallable)
+	void UpdateHealthBar(float CurHealth,float CurMaxHealth);
+	
 };

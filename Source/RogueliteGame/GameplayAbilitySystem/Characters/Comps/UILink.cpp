@@ -2,6 +2,7 @@
 #include "RogueliteGame/Game/CustomGameInstance.h"
 #include "RogueliteGame/UI/PlayerUI/CrosshairWidget.h"
 #include "RogueliteGame/UI/PlayerUI/PlayerHudUI.h"
+#include "RogueliteGame/UI/PlayerUI/PlayerPauseMenu.h"
 
 UUILink::UUILink()
 {
@@ -29,14 +30,14 @@ void UUILink::UpdateAmmoUI(bool HasInfReserves,int NewCurAmmo, int NewReserveAmm
 	PlayerHudUi->UpdateAmmoCounterText(HasInfReserves,NewCurAmmo, NewReserveAmmo);
 }
 
-void UUILink::ShowAmmoUI(bool bHide)
+void UUILink::ShowAmmoUI(bool bIsVisible)
 {
-	PlayerHudUi->ShowAmmoUI(bHide);
+	PlayerHudUi->ShowAmmoUI(bIsVisible);
 }
 
-void UUILink::ShowAmmoCounterText(bool bHide)
+void UUILink::ShowAmmoCounterText(bool bIsVisible)
 {
-	PlayerHudUi->ShowAmmoCounterText(bHide);
+	PlayerHudUi->ShowAmmoCounterText(bIsVisible);
 }
 
 
@@ -80,6 +81,16 @@ UTexture2D* UUILink::GetCrosshairSprite(FString SpriteName)
 void UUILink::UpdateExpBar(float CurExp, float ExpForNextLevel)
 {
 	PlayerHudUi->UpdateExpBar(CurExp, ExpForNextLevel);
+}
+
+void UUILink::UpdateHealthBar(float CurHealth, float CurMaxHealth)
+{
+	PlayerHudUi->UpdateHealthBar(CurHealth, CurMaxHealth);
+}
+
+void UUILink::ShowPauseMenu(bool bHide)
+{
+	PlayerPauseMenu -> ShowPauseMenu(bHide);
 }
 
 

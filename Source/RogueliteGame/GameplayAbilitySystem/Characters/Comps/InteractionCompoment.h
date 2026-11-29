@@ -3,11 +3,11 @@
 
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
-#include "RogueliteGame/Interactables/InteractableBase.h"
 #include "RogueliteGame/Game/CustomGameInstance.h"
 #include "InteractionCompoment.generated.h"
 
 
+class AInteractableBase;
 class APlayerCharacterBase;
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FCheckForClosestInteractableDelegate);
@@ -30,6 +30,9 @@ public:
 	
 	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
 	AInteractableBase* ClosestInteractable;
+	
+	UPROPERTY(BlueprintReadOnly, VisibleAnywhere)
+	AInteractableBase* PreviousClosestInteractable;
 
 	void Delay();
 

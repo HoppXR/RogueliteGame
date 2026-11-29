@@ -1,5 +1,6 @@
 #include "EnemyBase.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "RogueliteGame/Game/CustomGameInstance.h"
 #include "RogueliteGame/HealthSystem/HealthBarWidget.h"
 
 AEnemyBase::AEnemyBase()
@@ -114,6 +115,7 @@ void AEnemyBase::HandleDeath_Implementation()
 {
 	GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Yellow, TEXT("Default Enemy Death"));
 	
+	UCustomGameInstance::GetMainPlayer()->WeaponsManager->CurWeapon->FOnExpGained.Broadcast(100);
 	// temp death logic
 	Destroy();
 }

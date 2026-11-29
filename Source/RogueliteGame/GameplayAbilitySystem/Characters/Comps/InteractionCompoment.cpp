@@ -1,5 +1,6 @@
 ﻿#include "InteractionCompoment.h"
 
+#include "RogueliteGame/Interactables/Base/InteractableBase.h"
 
 
 UInteractionCompoment::UInteractionCompoment()
@@ -35,33 +36,33 @@ void UInteractionCompoment::TickComponent(float DeltaTime, ELevelTick TickType,
 
 void UInteractionCompoment::NewClosestInteractable()
 {
-	if (Interactables.Num() > 1)
+	if (ClosestInteractable != nullptr) PreviousClosestInteractable = ClosestInteractable;
+	if (Interactables.Num() > 0)
 	{
 		ClosestInteractable = Interactables[Interactables.Num() - 1];
 		
 		for (int i = 0; i < Interactables.Num(); i++)
 		{
-				if (Owner->GetDistanceTo(ClosestInteractable) < Owner->GetDistanceTo(Interactables[i]))
-				{
-					Interactables[i]->HideInteractPrompt();
-					break;
-				}
-				if (Owner->GetDistanceTo(Interactables[i]) < Owner->GetDistanceTo(ClosestInteractable)){
-					ClosestInteractable = Interactables[i];
-				}
-				else
-				{
-					Interactables[i]->HideInteractPrompt();
-				}
+			auto CurrentInteractable = Interactables[i];
+			if (Owner->GetDistanceTo(CurrentInteractable) < Owner->GetDistanceTo(ClosestInteractable))
+			{
+				ClosestInteractable = CurrentInteractable;
+			}
+		}
+		if (PreviousClosestInteractable && PreviousClosestInteractable != ClosestInteractable)
+		{
+			PreviousClosestInteractable->HideInteractPrompt();
+		}
+		if (ClosestInteractable->CurInteractType == EInteractType::Press || ClosestInteractable->CurInteractType == EInteractType::Hold)
+		{
+			ClosestInteractable->ShowInteractPrompt();
+		}
+		else
+		{
+			ClosestInteractable->Interact_Implementation(Owner);
 		}
 	}
-	else if (Interactables.Num() == 1 )
-	{
-		ClosestInteractable = Interactables[Interactables.Num() - 1];
-		ClosestInteractable->ShowInteractPrompt();
-	}
-	ClosestInteractable->ShowInteractPrompt();
-	
+	PreviousClosestInteractable = nullptr;
 }
 
 void UInteractionCompoment::AddInteractable(AInteractableBase* Interactable)
@@ -87,6 +88,7 @@ bool UInteractionCompoment::HasMultipleInteractables()
 
 void UInteractionCompoment::ClearClosestInteractable()
 {
+	if (ClosestInteractable == nullptr) return;
 	ClosestInteractable->HideInteractPrompt();
 	ClosestInteractable = nullptr;
 }

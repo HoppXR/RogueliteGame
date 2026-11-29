@@ -2,6 +2,10 @@
 
 #include "PlayerHudUI.h"
 
+#include "Components/CanvasPanel.h"
+#include "Components/Image.h"
+#include "Components/ProgressBar.h"
+#include "Components/TextBlock.h"
 #include "RogueliteGame/Game/CustomGameInstance.h"
 
 
@@ -12,7 +16,7 @@ void UPlayerHudUI::NativeConstruct()
 	{
 		WeaponDetailPanel -> SetVisibility(ESlateVisibility::Collapsed);
 	}
-	NameBlocks = {NameBlock1, NameBlock2, NameBlock3};
+	SelectionBlocks = {SelectionBlock_1, SelectionBlock_2, SelectionBlock_3};
 
 	
 	
@@ -52,32 +56,26 @@ void UPlayerHudUI::UpdateAmmoCounterText(bool bHasInfReserves,int NewCurAmmo, in
 
 void UPlayerHudUI::UpdateEquippedWeaponHighlight(int EquippedWeapon, bool bIsUnEquipping)
 {
-	if (NameBlocks[EquippedWeapon])
+	if (SelectionBlocks[EquippedWeapon])
 	{
-		FSlateFontInfo FontInfo = NameBlocks[EquippedWeapon]->GetFont();
-	
-		FontInfo.OutlineSettings.OutlineColor = FColor::Blue;
-		FontInfo.OutlineSettings.OutlineSize = 2 ;
+		SelectionBlocks[EquippedWeapon]->SetColorAndOpacity(FLinearColor(1.0f,0.871f,0.0f, 0.66));
 		if (bIsUnEquipping)
 		{
-			FontInfo.OutlineSettings.OutlineColor = FColor::Black;
-			FontInfo.OutlineSettings.OutlineSize = 1;
+			SelectionBlocks[EquippedWeapon]->SetColorAndOpacity(FLinearColor(0.0f,0.0f,0.0f, 0.278));
 		}
-		NameBlocks[EquippedWeapon]-> SetFont(FontInfo);
 	}
-	
 }
 
 void UPlayerHudUI::ShowAmmoCounterText(bool bIsVisible)
 {
-	ESlateVisibility bIsHidden = ESlateVisibility::Collapsed;
+	ESlateVisibility SlateVisibility = ESlateVisibility::Collapsed;
 	if (bIsVisible)
 	{
-		bIsHidden = ESlateVisibility::Visible;
+		SlateVisibility = ESlateVisibility::Visible;
 	}
 	if (!CurAmmoText || !ReserveAmmoText ) return;
-	CurAmmoText->SetVisibility(bIsHidden);
-	ReserveAmmoText->SetVisibility(bIsHidden);
+	CurAmmoText->SetVisibility(SlateVisibility);
+	ReserveAmmoText->SetVisibility(SlateVisibility);
 }
 
 void UPlayerHudUI::UpdateExpBar(float CurExp, float ExpForNextLevel)
@@ -94,6 +92,12 @@ void UPlayerHudUI::UpdateExpBar(float CurExp, float ExpForNextLevel)
 	}
 	ExpBar->SetPercent(CurPercent);
 	
+}
+
+void UPlayerHudUI::UpdateHealthBar(float CurHealth, float CurMaxHealth)
+{
+	HealthNumber->SetText(FText::Format(NSLOCTEXT("Game", "CurrentHealth", "{0} / {1}") , CurHealth, CurMaxHealth));
+	HealthBar->SetPercent(CurHealth / CurMaxHealth);
 }
 
 

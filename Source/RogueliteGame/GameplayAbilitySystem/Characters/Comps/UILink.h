@@ -7,6 +7,7 @@
 #include "UILink.generated.h"
 
 
+class UPlayerPauseMenu;
 class UCrosshairWidget;
 class UPlayerHudUI;
 class ULevelUpUI;
@@ -35,7 +36,8 @@ protected:
 	UPROPERTY(Blueprintable, VisibleAnywhere,BlueprintReadWrite)    
 	UCrosshairWidget* PlayerCrosshair;
 	
-	
+	UPROPERTY(Blueprintable, VisibleAnywhere,BlueprintReadWrite)    
+	UPlayerPauseMenu* PlayerPauseMenu;
 	
 public:
 
@@ -48,10 +50,13 @@ public:
 	void UpdateAmmoUI(bool HasInfReserves, int NewCurAmmo, int NewReserveAmmo);
 	
 	UFUNCTION(BlueprintCallable)
-	void ShowAmmoUI(bool bHide);
+	void ShowAmmoUI(bool bIsVisible);
 	
 	UFUNCTION(BlueprintCallable)
 	void ShowAmmoCounterText(bool bHide);
+	
+	UFUNCTION(BlueprintCallable)
+	void ShowPauseMenu(bool bHide);
 	
 	UFUNCTION(BlueprintCallable)
 	void UpdateHoveredObjectCount(bool bIsRemoving);
@@ -74,4 +79,6 @@ public:
 	UFUNCTION(BlueprintCallable)
 	void UpdateExpBar(float CurExp, float ExpForNextLevel);
 
+	void UpdateHealthBar(float CurHealth, float CurMaxHealth);
+	
 };

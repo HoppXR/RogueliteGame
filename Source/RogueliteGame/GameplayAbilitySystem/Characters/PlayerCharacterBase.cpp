@@ -8,8 +8,9 @@
 #include "RogueliteGame/Game/CustomGameInstance.h"
 #include "RogueliteGame/Interfaces/RangedWeaponInterface.h"
 #include "Comps/InteractionCompoment.h"
-#include "Kismet/GameplayStatics.h"
 #include "RogueliteGame/Game/ObjectPool/ObjectPoolManager.h"
+#include "RogueliteGame/HealthSystem/HealthSystemComponent.h"
+#include "RogueliteGame/Interactables/Base/InteractableBase.h"
 #include "RogueliteGame/Interfaces/MeleeWeaponInterface.h"
 
 APlayerCharacterBase::APlayerCharacterBase()
@@ -26,7 +27,7 @@ APlayerCharacterBase::APlayerCharacterBase()
 	AbilitySystemComponent = CreateDefaultSubobject<UAbilitySystemComponent>(TEXT("AbilitySystemComponent"));
 	UpgradeComponent = CreateDefaultSubobject<UUpgradeComponent>(TEXT("UpgradeComponent"));
 	AudioComponent = CreateDefaultSubobject<UAudioComponent>(TEXT("AudioComponent"));
-	
+	HealthSystemComponent = CreateDefaultSubobject<UHealthSystemComponent>("HealthSystemComponent");
 	AudioComponent->SetupAttachment(RootComponent);
 
 }
@@ -53,7 +54,7 @@ void APlayerCharacterBase::BeginPlay()
 	
 	ObjectPoolManagerRef = Cast<AObjectPoolManager>(GetWorld()->SpawnActor<AObjectPoolManager>(ObjectPoolManagerClass));  
 	GetAbilitySystemComponent()->RegisterGameplayTagEvent(FGameplayTag::RequestGameplayTag(FName("CD.Reload")), EGameplayTagEventType::NewOrRemoved).AddUObject(this, &APlayerCharacterBase::UpdateReloadingCursor);
-
+	GetWorld()->GetTimerManager().SetTimerForNextTick(this,&APlayerCharacterBase::Delay);
 	/*if (WeaponsManager)
 	{
 		GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Cyan, "WeaponsManager");
@@ -89,24 +90,34 @@ void APlayerCharacterBase::NotifyActorBeginOverlap(AActor* OtherActor)
 
 //	GEngine->AddOnScreenDebugMessage(-1, 1.0f,FColor::Cyan,"Overlapping");
 
-	if (AInteractableBase* Interactable = Cast<AInteractableBase>(OtherActor))
+	if (OtherActor->Implements<UInteractableInterface>() )
 	{	
-	    InteractionComponent->AddInteractable(Interactable);
-		
-		if (InteractionComponent->HasMultipleInteractables() && !GetWorldTimerManager().IsTimerActive(ClosestCheckTimer))
+		AInteractableBase* Interactable = Cast<AInteractableBase>(OtherActor);
+		if (Interactable->CurInteractType != EInteractType::Collide)
 		{
-			const float DeltaTime = GetWorld()->GetDeltaSeconds();
-			GetWorldTimerManager().SetTimer(
-				ClosestCheckTimer, 
-				this ,
-				&APlayerCharacterBase::AlertCheckForClosest, 
-				DeltaTime, 
-				true );
+			InteractionComponent->AddInteractable(Interactable);
+			if (InteractionComponent->HasMultipleInteractables() && !GetWorldTimerManager().IsTimerActive(ClosestCheckTimer))
+			{
+				const float DeltaTime = GetWorld()->GetDeltaSeconds();
+				GetWorldTimerManager().SetTimer(
+					ClosestCheckTimer, 
+					this ,
+					&APlayerCharacterBase::AlertCheckForClosest, 
+					DeltaTime, 
+					true );
+			}
+			else
+			{
+				AlertCheckForClosest();
+			}
 		}
 		else
 		{
-			AlertCheckForClosest();
+			Interactable->Interact_Implementation(this);
 		}
+		
+		
+		
 	}
 }
 
@@ -133,6 +144,11 @@ void APlayerCharacterBase::AlertCheckForClosest()
 	if (!InteractionComponent->HasMultipleInteractables()) GetWorldTimerManager().ClearTimer(ClosestCheckTimer);
 	InteractionComponent->CheckForClosestInteractableDelegate.Broadcast();
 //	GEngine->AddOnScreenDebugMessage(-1, 1.0f,FColor::Cyan,"Checking for closest");
+}
+
+void APlayerCharacterBase::Delay()
+{
+	UILink->UpdateHealthBar(HealthSystemComponent->GetCurrentHealth(), HealthSystemComponent->GetMaxHealth());
 }
 
 
@@ -244,8 +260,8 @@ void APlayerCharacterBase::SetupPlayerInputComponent(UInputComponent* PlayerInpu
 	EnhancedInputComponent->BindAction(InputDataAsset->Interact, ETriggerEvent::Triggered, this, &APlayerCharacterBase::Interact);
 	EnhancedInputComponent->BindAction(InputDataAsset->Move, ETriggerEvent::Triggered, this, &APlayerCharacterBase::Move);
 	EnhancedInputComponent->BindAction(InputDataAsset->Move, ETriggerEvent::Completed, this, &APlayerCharacterBase::StopMove);
-
 	EnhancedInputComponent->BindAction(InputDataAsset->Dash, ETriggerEvent::Started, this, &APlayerCharacterBase::Dash);
+	EnhancedInputComponent->BindAction(InputDataAsset->Pause, ETriggerEvent::Triggered, this, &APlayerCharacterBase::Pause);
 	
 	PlayerController->SetShowMouseCursor(true);
 	PlayerController-> bEnableMouseOverEvents = true;
@@ -360,4 +376,12 @@ void APlayerCharacterBase::Dash()
 	FGameplayEventData EventData;
 	EventData.EventTag = FGameplayTag::RequestGameplayTag(FName("GameAbility.Player.Dash"));
 	AbilitySystemComponent->HandleGameplayEvent(EventData.EventTag, &EventData);
+}
+
+void APlayerCharacterBase::Pause()
+{
+	bIsPaused = !bIsPaused;
+	UILink-> ChangeCrosshairSprite(bIsPaused ? UILink->GetCrosshairSprite("Default") : WeaponsManager->CurWeapon->WeaponData->WeaponCursor,true);
+	GetWorldSettings()->SetTimeDilation(bIsPaused ?  0 : 1);
+	UILink-> ShowPauseMenu(bIsPaused);
 }

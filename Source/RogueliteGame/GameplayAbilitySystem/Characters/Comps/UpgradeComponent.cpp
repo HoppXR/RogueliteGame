@@ -51,6 +51,7 @@ void UUpgradeComponent::CalculateUpgradeModifiers(FWeaponUpgradeDataValues CurWe
 				RangedWeapon->CurReserveAmmo = RangedWeapon->RangedWeaponData->ReserveAmmo + CurWeaponUpgradeData.ReserveAmmoIncrease;
 			}
 			RangedWeapon->MaxReserveAmmo = RangedWeapon->RangedWeaponData->ReserveAmmo + CurWeaponUpgradeData.ReserveAmmoIncrease;
+			UCustomGameInstance::GetMainPlayer()->UpdateAmmo.Broadcast(RangedWeapon->RangedWeaponData->bHasInfiniteReserves,RangedWeapon->CurAmmo,RangedWeapon->CurReserveAmmo);
 		}
 		if (!bShouldReload) return;
 		RangedWeapon->ReloadController->ReloadMag(RangedWeapon);

@@ -18,6 +18,7 @@
 #include "GameFramework/Character.h"
 #include "PlayerCharacterBase.generated.h"
 
+class UHealthSystemComponent;
 class UInteractionCompoment;
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FUpdateAmmoDelegate, bool, HasInfReserves, int, NewCurAmmo, int, NewReserveAmmo);
 
@@ -40,7 +41,7 @@ class ROGUELITEGAME_API APlayerCharacterBase : public ACharacter, public IAbilit
 
 public:
 	APlayerCharacterBase();
-	
+
 	UFUNCTION()
 	virtual void BeginPlay() override;
 	
@@ -79,12 +80,6 @@ public:
 	//This is temp
 	FVector LastValidPos; 
 	
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Enhanced Input System")
-	UInputMappingContext* InputMappingContext;
-	
-	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Enhanced Input System")
-	UInputDataConfig* InputDataAsset;
-	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Weapons")
 	UWeaponManager* WeaponsManager;
 	
@@ -100,6 +95,9 @@ public:
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Interaction")
 	UInteractionCompoment* InteractionComponent;
 	
+	UPROPERTY(VisibleAnywhere,BlueprintReadOnly)
+	UHealthSystemComponent* HealthSystemComponent;
+
 	UPROPERTY(VisibleAnywhere, BlueprintReadWrite, Category = "Interaction")
 	FTimerHandle ClosestCheckTimer;
 	
@@ -108,10 +106,22 @@ public:
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Sound")
 	USoundWave* WalkingSound;
+	
+protected:
+	
 	UPROPERTY()
 	APlayerController* PlayerController;
 	
-
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Enhanced Input System")
+	UInputMappingContext* InputMappingContext;
+	
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Enhanced Input System")
+	UInputDataConfig* InputDataAsset;
+	
+	UPROPERTY()
+	bool bIsPaused = false;
+	
+public:
 	UFUNCTION(BlueprintCallable, Category = "Cursor")
 	FVector ReturnCursorPosition();
 	
@@ -124,6 +134,9 @@ protected:
 	UFUNCTION()
 	void AlertCheckForClosest();
 	
+	UFUNCTION()
+	void Delay();
+
 	UFUNCTION()
 	void Attack(const FInputActionValue& Value);
 	
@@ -142,7 +155,9 @@ protected:
 	UFUNCTION()
 	void Dash();
 	
-	
+	UFUNCTION()
+	void Pause();
+
 	
 public:	
 	
