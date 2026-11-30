@@ -17,6 +17,10 @@ public:
 	float AmmoPercentageToAdd;
 	
 protected:
+	
+	UPROPERTY(BlueprintReadOnly)
+	int AddedAmmo;
+	
 	virtual void BeginPlay() override;
 
 public:

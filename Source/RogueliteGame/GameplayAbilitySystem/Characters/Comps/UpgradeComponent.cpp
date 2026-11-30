@@ -3,6 +3,8 @@
 #include "UpgradeComponent.h"
 #include "RogueliteGame/Game/CustomGameInstance.h"
 #include "RogueliteGame/Game/UpgradeSystem/UpgradeSystemManager.h"
+#include "RogueliteGame/Interfaces/MeleeWeaponInterface.h"
+#include "RogueliteGame/Weapons/Bases/MeleeWeaponComp.h"
 #include "RogueliteGame/Weapons/Controller/WeaponReloadController.h"
 
 
@@ -29,7 +31,6 @@ void UUpgradeComponent::CalculateUpgradeModifiers(FWeaponUpgradeDataValues CurWe
 {
 	CurWeapon->CurDamage = CurWeapon->WeaponData->Damage + CurWeaponUpgradeData.AttackDamageIncrease; 
 	
-	CurWeapon->CurAttackRate = 1 / FMath::Abs(CurWeapon->WeaponData-> AttackSpeed + CurWeaponUpgradeData.AttackSpeedIncrease);
 	
 	CurWeapon->CurCritRate = CurWeapon-> WeaponData-> CritRate + CurWeaponUpgradeData.CritRateIncrease;
 	
@@ -38,6 +39,7 @@ void UUpgradeComponent::CalculateUpgradeModifiers(FWeaponUpgradeDataValues CurWe
 	if (CurWeapon->Implements<URangedWeaponInterface>())
 	{
 		auto RangedWeapon = Cast<ARangedWeaponComp>(CurWeapon);
+		CurWeapon->CurAttackRate = 1 / FMath::Abs(CurWeapon->WeaponData-> AttackSpeed + CurWeaponUpgradeData.AttackSpeedIncrease);
 		bool bShouldReload = false;
 		if (RangedWeapon->CurMagSize < RangedWeapon->RangedWeaponData->MagSize + CurWeaponUpgradeData.MagazineSizeIncrease)
 		{
@@ -56,5 +58,13 @@ void UUpgradeComponent::CalculateUpgradeModifiers(FWeaponUpgradeDataValues CurWe
 		if (!bShouldReload) return;
 		RangedWeapon->ReloadController->ReloadMag(RangedWeapon);
 	}
+	if (CurWeapon->Implements<UMeleeWeaponInterface>())
+	{
+		auto MeleeWeapon = Cast<AMeleeWeaponComp>(CurWeapon);
+		
+		MeleeWeapon->CurAttackRate = MeleeWeapon->CurAttackMontages[MeleeWeapon->AttackComboIndex]->GetPlayLength() / MeleeWeapon->MeleeWeaponData->AttackSpeed * (1 + CurWeaponUpgradeData.AttackSpeedIncrease);
+		
+	}
+
 }
 
