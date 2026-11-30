@@ -6,6 +6,7 @@
 AEnemyBase::AEnemyBase()
 {
 	PrimaryActorTick.bCanEverTick = false;
+	AutoPossessAI = EAutoPossessAI::PlacedInWorldOrSpawned;
 	
 	HealthSystemComponent = CreateDefaultSubobject<UHealthSystemComponent>(TEXT("HealthSystemComponent"));
 	
