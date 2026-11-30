@@ -142,7 +142,23 @@ void UWeaponManager::SetCurWeaponData(ABaseWeaponComp* Weapon)
 		CurWeaponMesh->SetVisibility(true, true);
 		CurGrantedAbilities = CurOwner->GrantAbilites(Weapon->WeaponData->AbilitiesToGrant);	
 		CurOwner->UILink->UpdateExpBar(CurWeapon->CurWeaponExp, CurWeapon->CurExpForNextLevel);
-
+		
+		/** For Weapon Pose Animations **/
+		switch (CurWeapon->CurWeaponType)
+		{
+		case EWeaponType::Primary:
+			CurOwner->EquippedWeaponType = EWeaponType::Primary;
+			break;
+		case EWeaponType::Secondary:
+			CurOwner->EquippedWeaponType = EWeaponType::Secondary;
+			break;
+		case EWeaponType::Melee:
+			CurOwner->EquippedWeaponType = EWeaponType::Melee;
+			break;
+		default:
+			GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Cyan,
+											 "Weapon Type is null on this weapon, check the data asset");
+		}
 	}
 	else
 	{

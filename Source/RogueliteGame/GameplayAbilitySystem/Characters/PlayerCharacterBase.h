@@ -160,6 +160,8 @@ protected:
 
 	
 public:	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)
+	EWeaponType EquippedWeaponType;
 	
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly)
 	TSubclassOf<AObjectPoolManager> ObjectPoolManagerClass;
