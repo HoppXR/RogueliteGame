@@ -48,18 +48,18 @@ struct FRarityModiferValues
 UENUM(Blueprintable,BlueprintType)
 enum class EPassiveUpgradeType : uint8
 {
-	None UMETA(Hidden),
-	AttackDamage,
-	AttackSpeed,
-	ReloadSpeed,
-	MagazineSize,
-	ReserveAmmo,
-	CritRate,
-	CritDamage,
-	PassiveUpgradeTypeCount UMETA(Hidden),
+	None UMETA(Hidden, DisplayName = "None") ,
+	AttackDamage UMETA(DisplayName = "AttackDamage"),
+	AttackSpeed UMETA(DisplayName = "AttackSpeed"),
+	ReloadSpeed UMETA(DisplayName = "ReloadSpeed"),
+	MagazineSize UMETA(DisplayName = "MagazineSize"),
+	ReserveAmmo UMETA(DisplayName = "ReserveAmmo"),
+	CritRate UMETA(DisplayName = "CritRate"),
+	CritDamage UMETA(DisplayName = "CritDamage"),
+	Count UMETA(Hidden,DisplayName = "Count"),
 	
 };
-ENUM_RANGE_BY_COUNT(EPassiveUpgradeType,EPassiveUpgradeType::PassiveUpgradeTypeCount)
+ENUM_RANGE_BY_FIRST_AND_LAST(EPassiveUpgradeType,1,7)
 
 
 USTRUCT(BlueprintType)

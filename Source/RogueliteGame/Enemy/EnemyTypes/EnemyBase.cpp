@@ -116,7 +116,7 @@ void AEnemyBase::HandleDeath_Implementation()
 {
 	GEngine->AddOnScreenDebugMessage(-1, 5.f, FColor::Yellow, TEXT("Default Enemy Death"));
 	
-	UCustomGameInstance::GetMainPlayer()->WeaponsManager->CurWeapon->FOnExpGained.Broadcast(100);
+	UCustomGameInstance::GetMainPlayer()->ReturnCurWeapon()->FOnExpGained.Broadcast(100);
 	// temp death logic
 	Destroy();
 }

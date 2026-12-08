@@ -4,8 +4,6 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "RogueliteGame/Interfaces/InteractableInterface.h"
-
-
 #include "InteractableBase.generated.h"
 
 class UBoxComponent;

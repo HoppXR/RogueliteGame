@@ -2,10 +2,12 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "ObjectPool.h"
-#include "PooledActor.h"
+
 #include "GameFramework/Actor.h"
 #include "ObjectPoolManager.generated.h"
+
+class APooledActor;
+class UObjectPool;
 
 UCLASS(Blueprintable)
 class ROGUELITEGAME_API AObjectPoolManager : public AActor

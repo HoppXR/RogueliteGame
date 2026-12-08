@@ -1,6 +1,5 @@
-﻿
-
-#include "Bullet.h"
+﻿#include "Bullet.h"
+#include "GameFramework/ProjectileMovementComponent.h"
 
 
 ABullet::ABullet()

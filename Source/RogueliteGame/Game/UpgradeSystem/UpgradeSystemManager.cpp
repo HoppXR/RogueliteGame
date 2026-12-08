@@ -1,5 +1,5 @@
 ﻿#include "UpgradeSystemManager.h"
-
+#include "GameplayTagsManager.h"
 #include "RogueliteGame/Game/CustomGameInstance.h"
 
 

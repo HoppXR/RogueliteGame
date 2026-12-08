@@ -9,6 +9,7 @@
  */
 
 
+class UWeaponStatsUI;
 class UPlayerPauseMenu;
 class ULevelUpUI;
 class UProgressBar;
@@ -66,10 +67,13 @@ public:
 	UPROPERTY(BlueprintReadOnly, meta = (BindWidgetOptional))
 	UPlayerPauseMenu* PauseMenu;
 	
+	UPROPERTY(BlueprintReadOnly, meta = (BindWidget))
+	UWeaponStatsUI* WeaponStatsUI;
+	
+	
 	virtual void NativeConstruct() override;
 	
-	UFUNCTION()
-	void ShowAmmoUI(bool bIsVisible);
+	
 	
 	UFUNCTION(BlueprintCallable, meta=(AdvancedDisplay = 2))
 	void UpdateAmmoCounterText(bool bHasInfReserves, int NewCurAmmo, int NewReserveAmmo);
@@ -79,13 +83,17 @@ public:
 	UFUNCTION(BlueprintCallable)
 	void UpdateEquippedWeaponHighlight(int EquippedWeapon, bool bIsUnEquipping);
 	
-	UFUNCTION(BlueprintCallable)
 	void ShowAmmoCounterText(bool bIsVisible);
-	
+
 	UFUNCTION(BlueprintCallable)
 	void UpdateExpBar(float CurExp, float ExpForNextLevel);
 	
 	UFUNCTION(BlueprintCallable)
 	void UpdateHealthBar(float CurHealth,float CurMaxHealth);
+
+	UFUNCTION(BlueprintCallable)
+	void ShowStatsDisplay(bool bIsVisible);
 	
+	UFUNCTION(BlueprintCallable)
+	void UpdateAllDisplays(ABaseWeaponComp* CurWeapon);
 };

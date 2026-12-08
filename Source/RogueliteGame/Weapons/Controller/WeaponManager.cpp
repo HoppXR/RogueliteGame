@@ -1,11 +1,12 @@
 ﻿#include "WeaponManager.h"
 #include "RogueliteGame/Game/CustomGameInstance.h"
 #include "RogueliteGame/Weapons/Bases/RangedWeaponComp.h"
-#include "Kismet/GameplayStatics.h"
 #include "RogueliteGame/Game/ObjectPool/ObjectPoolManager.h"
 #include "RogueliteGame/GameplayAbilitySystem/Characters/PlayerCharacterBase.h"
 #include "RogueliteGame/Interfaces/MeleeWeaponInterface.h"
 #include "RogueliteGame/Weapons/Bases/MeleeWeaponComp.h"
+#include "RogueliteGame/Weapons/Data/Base/BaseWeaponDataAsset.h"
+#include "RogueliteGame/Weapons/Data/Base/RangedWeaponDataAsset.h"
 
 UWeaponManager::UWeaponManager()
 {
@@ -127,16 +128,16 @@ void UWeaponManager::SetCurWeaponData(ABaseWeaponComp* Weapon)
 	{
 		CurOwner->LevelUpHandler->LinkCurWeapon.Broadcast(CurWeapon);
 		CurOwner->UpdateModifiers.Broadcast(CurWeapon->WeaponUpgradeData, CurWeapon);
-		CurOwner->UILink-> ShowAmmoUI(true);
+		CurOwner->UILink->ShowAmmoCounter.Broadcast(true);
 		if (CurWeapon->Implements<URangedWeaponInterface>())
 		{
 			ARangedWeaponComp* CurRangedWeapon = Cast<ARangedWeaponComp>(CurWeapon);
-			CurOwner->UILink->ShowAmmoCounterText(true);
-			CurOwner->UILink->UpdateAmmoUI(CurRangedWeapon->RangedWeaponData->bHasInfiniteReserves,CurRangedWeapon->CurAmmo,CurRangedWeapon->CurReserveAmmo );
+			CurOwner->UILink->ShowAmmoCounter.Broadcast(true);
+			CurOwner->UpdateAmmo.Broadcast(CurRangedWeapon->RangedWeaponData->bHasInfiniteReserves,CurRangedWeapon->CurAmmo,CurRangedWeapon->CurReserveAmmo );
 		}
 		else
 		{
-			CurOwner->UILink->ShowAmmoCounterText(false);
+			CurOwner->UILink->ShowAmmoCounter.Broadcast(false);
 		}
 		
 		CurWeaponMesh->SetVisibility(true, true);
@@ -159,6 +160,7 @@ void UWeaponManager::SetCurWeaponData(ABaseWeaponComp* Weapon)
 			GEngine->AddOnScreenDebugMessage(-1, 1.0f, FColor::Cyan,
 											 "Weapon Type is null on this weapon, check the data asset");
 		}
+		
 	}
 	else
 	{
@@ -188,6 +190,7 @@ void UWeaponManager::Delay()
 		AddWeapon(ShotgunClass);
 		BulletPool = UCustomGameInstance::GetPoolManager();
 		EquipSelectedWeapon(PrimarySlot);
+		CurOwner->UILink->SetUpStatDisplay();
 	}
 }
 

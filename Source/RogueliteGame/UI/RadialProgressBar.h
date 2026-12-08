@@ -7,9 +7,7 @@
 #include "RadialProgressBar.generated.h"
 
 class UImage;
-/**
- * 
- */
+
 UCLASS()
 class ROGUELITEGAME_API URadialProgressBar : public UUserWidget
 {

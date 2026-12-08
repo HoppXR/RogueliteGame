@@ -7,10 +7,14 @@
 #include "UILink.generated.h"
 
 
+class ABaseWeaponComp;
 class UPlayerPauseMenu;
 class UCrosshairWidget;
 class UPlayerHudUI;
 class ULevelUpUI;
+
+
+DECLARE_MULTICAST_DELEGATE_OneParam(FShowAmmoCounterText, bool);
 //This class is to link UI to the player, all UI connected to the player should be found here 
 UCLASS(Blueprintable)
 class ROGUELITEGAME_API UUILink : public UActorComponent
@@ -19,6 +23,8 @@ class ROGUELITEGAME_API UUILink : public UActorComponent
 
 public:
 	UUILink();
+	
+	FShowAmmoCounterText ShowAmmoCounter;
 	
 	UPROPERTY(Blueprintable, VisibleAnywhere,BlueprintReadWrite)
 	int HoveredOverObjectCount; 
@@ -46,17 +52,11 @@ public:
 	UFUNCTION(BlueprintCallable,BlueprintNativeEvent)
 	void BlockCursorChange(bool bIsBlocking);
 	
-	UFUNCTION(BlueprintCallable,meta=(AdvancedDisplay = 2))
-	void UpdateAmmoUI(bool HasInfReserves, int NewCurAmmo, int NewReserveAmmo);
-	
-	UFUNCTION(BlueprintCallable)
-	void ShowAmmoUI(bool bIsVisible);
-	
-	UFUNCTION(BlueprintCallable)
-	void ShowAmmoCounterText(bool bHide);
-	
 	UFUNCTION(BlueprintCallable)
 	void ShowPauseMenu(bool bHide);
+	
+	UFUNCTION(BlueprintCallable)
+	void ShowStatsDisplay(bool bHide);
 	
 	UFUNCTION(BlueprintCallable)
 	void UpdateHoveredObjectCount(bool bIsRemoving);
@@ -79,6 +79,13 @@ public:
 	UFUNCTION(BlueprintCallable)
 	void UpdateExpBar(float CurExp, float ExpForNextLevel);
 
+	UFUNCTION(BlueprintCallable)
 	void UpdateHealthBar(float CurHealth, float CurMaxHealth);
+
+	UFUNCTION(BlueprintCallable)
+	void SetUpStatDisplay();
+	
+	UFUNCTION(BlueprintCallable)
+	void UpdateAllDisplays(ABaseWeaponComp* CurWeapon);
 	
 };

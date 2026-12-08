@@ -1,8 +1,5 @@
 #include "UpgradeSystemStruct.h"
 
-#include "GameplayTagsManager.h"
-
-
 
 bool FPassiveUpgradeModifiers::FindModiferValues(ERarity Rarity, EPassiveUpgradeType Type,FWeaponUpgradeData& NewWeaponUpgradeData)
 {

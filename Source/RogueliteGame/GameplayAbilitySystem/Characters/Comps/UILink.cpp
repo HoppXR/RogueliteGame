@@ -3,6 +3,7 @@
 #include "RogueliteGame/UI/PlayerUI/CrosshairWidget.h"
 #include "RogueliteGame/UI/PlayerUI/PlayerHudUI.h"
 #include "RogueliteGame/UI/PlayerUI/PlayerPauseMenu.h"
+#include "RogueliteGame/UI/PlayerUI/WeaponStatsUI.h"
 
 UUILink::UUILink()
 {
@@ -13,8 +14,7 @@ void UUILink::BeginPlay()
 {
 	Super::BeginPlay();
 	
-	UCustomGameInstance::GetMainPlayer()->UpdateAmmo.AddUniqueDynamic(this, &UUILink::UpdateAmmoUI);
-	UCustomGameInstance::GetMainPlayer()->UpdateHoverObjCount.AddUniqueDynamic(this, &UUILink::UUILink::UpdateHoveredObjectCount);
+	UCustomGameInstance::GetMainPlayer()->UpdateHoverObjCount.AddUniqueDynamic(this, &UUILink::UpdateHoveredObjectCount);
 
 	// create widget classes in here and bind delegates
 }
@@ -25,20 +25,6 @@ void UUILink::BlockCursorChange_Implementation(bool bIsBlocking)
 }
 
 
-void UUILink::UpdateAmmoUI(bool HasInfReserves,int NewCurAmmo, int NewReserveAmmo)
-{
-	PlayerHudUi->UpdateAmmoCounterText(HasInfReserves,NewCurAmmo, NewReserveAmmo);
-}
-
-void UUILink::ShowAmmoUI(bool bIsVisible)
-{
-	PlayerHudUi->ShowAmmoUI(bIsVisible);
-}
-
-void UUILink::ShowAmmoCounterText(bool bIsVisible)
-{
-	PlayerHudUi->ShowAmmoCounterText(bIsVisible);
-}
 
 
 void UUILink::UpdateHoveredObjectCount(bool bIsRemoving)
@@ -88,9 +74,25 @@ void UUILink::UpdateHealthBar(float CurHealth, float CurMaxHealth)
 	PlayerHudUi->UpdateHealthBar(CurHealth, CurMaxHealth);
 }
 
+void UUILink::SetUpStatDisplay()
+{
+	PlayerHudUi->WeaponStatsUI->SetUpDisplaySlots();
+}
+
+void UUILink::UpdateAllDisplays(ABaseWeaponComp* CurWeapon)
+{
+	PlayerHudUi-> UpdateAllDisplays(CurWeapon);
+}
+
 void UUILink::ShowPauseMenu(bool bHide)
 {
 	PlayerPauseMenu -> ShowPauseMenu(bHide);
+}
+
+void UUILink::ShowStatsDisplay(bool bIsVisible)
+{
+	PlayerHudUi->ShowStatsDisplay(bIsVisible);
+
 }
 
 

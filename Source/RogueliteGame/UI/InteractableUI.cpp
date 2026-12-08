@@ -1,7 +1,5 @@
-﻿
-
-#include "InteractableUI.h"
-
+﻿#include "InteractableUI.h"
+#include "Components/TextBlock.h"
 
 void UInteractableUI::SetInteractionPromptText(FName PromptText)
 {

@@ -1,6 +1,5 @@
 ﻿
 #include "InteractableBase.h"
-
 #include "Components/BoxComponent.h"
 #include "Components/WidgetComponent.h"
 #include "RogueliteGame/UI/InteractableUI.h"

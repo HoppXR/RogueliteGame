@@ -5,6 +5,8 @@
 #include "RogueliteGame/GameplayAbilitySystem/Characters/PlayerCharacterBase.h"
 #include "WeaponController.generated.h"
 
+class UGameplayEffect;
+
 UCLASS(BlueprintType, Blueprintable)
 class ROGUELITEGAME_API UWeaponController : public UActorComponent
 {

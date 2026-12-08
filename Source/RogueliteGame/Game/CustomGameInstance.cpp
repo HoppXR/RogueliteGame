@@ -1,6 +1,6 @@
 ﻿#include "CustomGameInstance.h"
 #include "Kismet/GameplayStatics.h"
-#include "ObjectPool/ObjectPoolManager.h"
+#include "RogueliteGame/GameplayAbilitySystem/Characters/PlayerCharacterBase.h"
 #include "UpgradeSystem/UpgradeSystemManager.h"
 
 UCustomGameInstance::UCustomGameInstance() 

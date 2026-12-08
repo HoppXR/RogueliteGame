@@ -1,13 +1,13 @@
 ﻿#pragma once
 
 #include "CoreMinimal.h"
-#include "GameFramework/ProjectileMovementComponent.h"
-#include "Components/BoxComponent.h"
 #include "RogueliteGame/Game/ObjectPool/PooledActor.h"
 #include "RogueliteGame/HealthSystem/HealthSystemTypes.h"
 #include "ProjectileBase.generated.h"
 
 
+class UBoxComponent;
+class UProjectileMovementComponent;
 
 UCLASS()
 class ROGUELITEGAME_API AProjectileBase : public APooledActor

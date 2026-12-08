@@ -2,6 +2,7 @@
 
 #include "PlayerHudUI.h"
 
+#include "WeaponStatsUI.h"
 #include "Components/CanvasPanel.h"
 #include "Components/Image.h"
 #include "Components/ProgressBar.h"
@@ -12,29 +13,13 @@
 void UPlayerHudUI::NativeConstruct()
 {
 	Super::NativeConstruct();
-	if (WeaponDetailPanel)
-	{
-		WeaponDetailPanel -> SetVisibility(ESlateVisibility::Collapsed);
-	}
 	SelectionBlocks = {SelectionBlock_1, SelectionBlock_2, SelectionBlock_3};
 
-	
-	
+	UCustomGameInstance::GetMainPlayer()->UILink->ShowAmmoCounter.AddUObject(this,&UPlayerHudUI::ShowAmmoCounterText);
+	UCustomGameInstance::GetMainPlayer()->UpdateAmmo.AddUObject(this,&UPlayerHudUI::UpdateAmmoCounterText);
+
 }
 
-
-void UPlayerHudUI::ShowAmmoUI(bool bIsVisible)
-{
-	//Note making custom subclass would allow this, and Show ammo counter text to be merged 
-	ESlateVisibility bIsHidden = ESlateVisibility::Collapsed;
-
-	if (bIsVisible)
-	{
-		bIsHidden = ESlateVisibility::Visible;
-	}
-	WeaponDetailPanel -> SetVisibility(bIsHidden);
-}
-	
 void UPlayerHudUI::UpdateAmmoCounterText(bool bHasInfReserves,int NewCurAmmo, int NewReserveAmmo)
 {
 	if (!CurAmmoText || !ReserveAmmoText)
@@ -82,9 +67,9 @@ void UPlayerHudUI::UpdateExpBar(float CurExp, float ExpForNextLevel)
 {
 	if (UCustomGameInstance::GetMainPlayer() == nullptr) return;
 	if (UCustomGameInstance::GetMainPlayer()->WeaponsManager == nullptr) return;
-	if (UCustomGameInstance::GetMainPlayer()->WeaponsManager->CurWeapon == nullptr) return;
-	float CurPercent = FMath::GetRangePct(UCustomGameInstance::GetMainPlayer()->WeaponsManager->CurWeapon->PreviousWeaponExp, ExpForNextLevel, CurExp);
-	PlayerLevelText->SetText(FText::AsNumber(UCustomGameInstance::GetMainPlayer()->WeaponsManager->CurWeapon->CurWeaponLevel));
+	if (UCustomGameInstance::GetMainPlayer()->ReturnCurWeapon()== nullptr) return;
+	float CurPercent = FMath::GetRangePct(UCustomGameInstance::GetMainPlayer()->ReturnCurWeapon()->PreviousWeaponExp, ExpForNextLevel, CurExp);
+	PlayerLevelText->SetText(FText::AsNumber(UCustomGameInstance::GetMainPlayer()->ReturnCurWeapon()->CurWeaponLevel));
 	ExpProgressText->SetText(FText::Format(NSLOCTEXT("Game", "ExpProgress", "{0} / {1}") , CurExp, ExpForNextLevel));
 	if (CurPercent == 1)
 	{
@@ -98,6 +83,26 @@ void UPlayerHudUI::UpdateHealthBar(float CurHealth, float CurMaxHealth)
 {
 	HealthNumber->SetText(FText::Format(NSLOCTEXT("Game", "CurrentHealth", "{0} / {1}") , CurHealth, CurMaxHealth));
 	HealthBar->SetPercent(CurHealth / CurMaxHealth);
+}
+
+void UPlayerHudUI::ShowStatsDisplay(bool bIsVisible)
+{
+	ESlateVisibility bIsHidden = ESlateVisibility::Collapsed;
+
+	if (bIsVisible)
+	{
+		bIsHidden = ESlateVisibility::Visible;
+		for (auto PassiveUpgrade : TEnumRange<EPassiveUpgradeType>())
+		{
+			UCustomGameInstance::GetMainPlayer()->UpdateStatsDisplay.Broadcast(PassiveUpgrade,UCustomGameInstance::GetMainPlayer()->ReturnCurWeapon());
+		}
+	}
+	WeaponStatsUI -> SetVisibility(bIsHidden);
+}
+
+void UPlayerHudUI::UpdateAllDisplays(ABaseWeaponComp* CurWeapon)
+{
+	WeaponStatsUI->UpdateAllDisplays(CurWeapon);
 }
 
 

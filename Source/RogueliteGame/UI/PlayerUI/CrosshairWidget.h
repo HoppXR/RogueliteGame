@@ -1,4 +1,3 @@
-// Fill out your copyright notice in the Description page of Project Settings.
 
 #pragma once
 
@@ -8,9 +7,7 @@
 
 class URadialProgressBar;
 class UImage;
-/**
- * 
- */
+
 UCLASS()
 class ROGUELITEGAME_API UCrosshairWidget : public UUserWidget
 {

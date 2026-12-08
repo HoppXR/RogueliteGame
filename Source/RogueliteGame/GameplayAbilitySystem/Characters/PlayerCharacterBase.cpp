@@ -1,5 +1,4 @@
 #include "PlayerCharacterBase.h"
-
 #include "Abilities/Async/AbilityAsync_WaitGameplayTagCountChanged.h"
 #include "Components/AudioComponent.h"
 #include "Kismet/KismetMathLibrary.h"
@@ -11,7 +10,11 @@
 #include "RogueliteGame/Game/ObjectPool/ObjectPoolManager.h"
 #include "RogueliteGame/HealthSystem/HealthSystemComponent.h"
 #include "RogueliteGame/Interactables/Base/InteractableBase.h"
-#include "RogueliteGame/Interfaces/MeleeWeaponInterface.h"
+#include "RogueliteGame/Interfaces/MeleeWeaponInterface.h" 
+#include "EnhancedInputSubsystems.h"
+#include "EnhancedInputComponent.h"
+#include "RogueliteGame/Input/InputDataConfig.h"
+
 
 APlayerCharacterBase::APlayerCharacterBase()
 {
@@ -72,7 +75,7 @@ void APlayerCharacterBase::BeginPlay()
 void APlayerCharacterBase::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
-	if (WeaponsManager->CurWeapon)
+	if (ReturnCurWeapon())
 	{
 		FVector CharacterPos = GetActorLocation();
 		CharacterPos.Z = 0;
@@ -262,10 +265,16 @@ void APlayerCharacterBase::SetupPlayerInputComponent(UInputComponent* PlayerInpu
 	EnhancedInputComponent->BindAction(InputDataAsset->Move, ETriggerEvent::Completed, this, &APlayerCharacterBase::StopMove);
 	EnhancedInputComponent->BindAction(InputDataAsset->Dash, ETriggerEvent::Started, this, &APlayerCharacterBase::Dash);
 	EnhancedInputComponent->BindAction(InputDataAsset->Pause, ETriggerEvent::Triggered, this, &APlayerCharacterBase::Pause);
-	
+	EnhancedInputComponent->BindAction(InputDataAsset->DisplayStats, ETriggerEvent::Triggered, this, &APlayerCharacterBase::DisplayStats);
+
 	PlayerController->SetShowMouseCursor(true);
 	PlayerController-> bEnableMouseOverEvents = true;
 	PlayerController-> bEnableClickEvents = true;
+}
+
+ABaseWeaponComp* APlayerCharacterBase::ReturnCurWeapon()
+{
+	return WeaponsManager->CurWeapon;
 }
 
 FVector APlayerCharacterBase::ReturnCursorPosition()
@@ -289,11 +298,12 @@ FVector APlayerCharacterBase::ReturnCursorPosition()
 void APlayerCharacterBase::Equip(const FInputActionValue& Value)
 {
 	WeaponsManager->EquipWeaponFromInv(Value.Get<float>() - 1);
-	UpdateModifiers.Broadcast(WeaponsManager->CurWeapon->WeaponUpgradeData, WeaponsManager->CurWeapon);
+	UpdateModifiers.Broadcast(ReturnCurWeapon()->WeaponUpgradeData, ReturnCurWeapon());
 	
 	FGameplayTagContainer tagsToCancel;
 	tagsToCancel.AddTag(FGameplayTag::RequestGameplayTag(FName("CD.Reload")));
 	GetAbilitySystemComponent()->RemoveActiveEffectsWithGrantedTags(tagsToCancel);
+	UILink->UpdateAllDisplays(ReturnCurWeapon());
 }
 
 void APlayerCharacterBase::CancelAllAbilites()
@@ -305,7 +315,7 @@ void APlayerCharacterBase::CancelAllAbilites()
 
 void APlayerCharacterBase::Attack(const FInputActionValue& Value)
 {
-	if (ABaseWeaponComp* CurWeapon = WeaponsManager->CurWeapon)
+	if (ABaseWeaponComp* CurWeapon = ReturnCurWeapon())
 	{
 		if (CurWeapon->Implements<URangedWeaponInterface>())
 		{
@@ -320,10 +330,11 @@ void APlayerCharacterBase::Attack(const FInputActionValue& Value)
 
 void APlayerCharacterBase::Reload()
 {
-	if (ABaseWeaponComp* CurWeapon = WeaponsManager->CurWeapon)
+	if (ABaseWeaponComp* CurWeapon = ReturnCurWeapon())
 	{
 		if (CurWeapon->Implements<URangedWeaponInterface>())
 		{
+			
 			IRangedWeaponInterface::Execute_Reload(CurWeapon);
 		}
 	}
@@ -381,8 +392,22 @@ void APlayerCharacterBase::Dash()
 void APlayerCharacterBase::Pause()
 {
 	bIsPaused = !bIsPaused;
-	UILink-> ChangeCrosshairSprite(bIsPaused ? UILink->GetCrosshairSprite("Default") : WeaponsManager->CurWeapon->WeaponData->WeaponCursor,!bIsPaused);
+	
+	if (bIsPaused)
+	{
+		FInputModeUIOnly InputModeUIOnly;
+		InputModeUIOnly.SetLockMouseToViewportBehavior(EMouseLockMode::LockAlways);
+		PlayerController->FlushPressedKeys();
+		PlayerController->SetInputMode(InputModeUIOnly);
+	}
+	UILink-> ChangeCrosshairSprite(bIsPaused ? UILink->GetCrosshairSprite("Default") : ReturnCurWeapon()->WeaponData->WeaponCursor,!bIsPaused);
 	GetWorldSettings()->SetTimeDilation(bIsPaused ?  0 : 1);
 	SetActorTickEnabled(!bIsPaused);
 	UILink-> ShowPauseMenu(bIsPaused);
+}
+
+void APlayerCharacterBase::DisplayStats()
+{
+	bStatsShown = !bStatsShown;
+	UILink->ShowStatsDisplay(bStatsShown);
 }

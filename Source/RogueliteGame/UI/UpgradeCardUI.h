@@ -1,5 +1,4 @@
-﻿// Fill out your copyright notice in the Description page of Project Settings.
-
+﻿
 #pragma once
 
 #include "CoreMinimal.h"
@@ -8,9 +7,7 @@
 
 struct FWeaponUpgradeDataValues;
 class UTextBlock;
-/**
- * 
- */
+
 UCLASS()
 class ROGUELITEGAME_API UUpgradeCardUI : public UUserWidget
 {

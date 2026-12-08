@@ -1,5 +1,6 @@
 ﻿#include "ProjectileBase.h"
-
+#include "Components/BoxComponent.h"
+#include "GameFramework/ProjectileMovementComponent.h"
 #include "RogueliteGame/HealthSystem/DamageableInterface.h"
 
 void AProjectileBase::OnOverlapBegin(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,

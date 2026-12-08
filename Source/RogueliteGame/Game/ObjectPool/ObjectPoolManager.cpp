@@ -1,4 +1,6 @@
 ﻿#include "ObjectPoolManager.h"
+#include "ObjectPool.h"
+#include "PooledActor.h"
 
 
 AObjectPoolManager::AObjectPoolManager()

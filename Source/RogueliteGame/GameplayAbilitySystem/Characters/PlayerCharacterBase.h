@@ -1,26 +1,23 @@
 #pragma once
-
+#include "CoreMinimal.h"
 #include "AbilitySystemComponent.h"
 #include "AbilitySystemInterface.h"
-
-#include "EnhancedInputSubsystems.h"
-#include "EnhancedInputComponent.h"
 #include "InputActionValue.h"
-#include "RogueliteGame/Input/InputDataConfig.h"
 
 #include "Comps/LevelUpHandler.h"
 #include "Comps/UILink.h"
 #include "RogueliteGame/Weapons/Controller/WeaponManager.h"
-
-#include "CoreMinimal.h"
-#include "Abilities/Async/AbilityAsync_WaitGameplayTagCountChanged.h"
 #include "Comps/UpgradeComponent.h"
 #include "GameFramework/Character.h"
 #include "PlayerCharacterBase.generated.h"
 
+class UAbilityAsync_WaitGameplayTagCountChanged;
+class UInputDataConfig;
+class UInputMappingContext;
 class UHealthSystemComponent;
 class UInteractionCompoment;
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FUpdateAmmoDelegate, bool, HasInfReserves, int, NewCurAmmo, int, NewReserveAmmo);
+
+DECLARE_MULTICAST_DELEGATE_ThreeParams(FUpdateAmmoDelegate, bool,  int , int );
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FUpdateModifers,FWeaponUpgradeDataValues, NewWeaponUpgradeDataValues, ABaseWeaponComp*, CurWeapon);
 
@@ -29,6 +26,9 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FUpdateCursor, FLinearColor, NewCol
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FUpdateHoverObjCount,bool , b_IsRemoving);
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FUpdateReloadUI,float , UIPercentage );
+
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FUpdateStatsDisplay,EPassiveUpgradeType, UpgradeType,ABaseWeaponComp*, CurWeapon );
+
 
 
 class UUILink;
@@ -60,12 +60,14 @@ public:
 	UFUNCTION(BlueprintCallable)
 	void CancelAllAbilites();
 	
-	UPROPERTY(BlueprintAssignable, Category = "Events", BlueprintCallable)
 	FUpdateAmmoDelegate UpdateAmmo;
 	
 	UPROPERTY(BlueprintAssignable, Category = "Events", BlueprintCallable)
 	FUpdateModifers UpdateModifiers;
 
+	UPROPERTY(BlueprintAssignable, Category = "Events", BlueprintCallable)
+	FUpdateStatsDisplay UpdateStatsDisplay;
+	
 	UPROPERTY(BlueprintAssignable, Category = "Events", BlueprintCallable)
 	FUpdateCursor UpdateCursor;
 	
@@ -121,7 +123,14 @@ protected:
 	UPROPERTY()
 	bool bIsPaused = false;
 	
+	UPROPERTY()
+	bool bStatsShown = false;
+	
 public:
+	
+	UFUNCTION(BlueprintCallable)
+	ABaseWeaponComp* ReturnCurWeapon();
+	
 	UFUNCTION(BlueprintCallable, Category = "Cursor")
 	FVector ReturnCursorPosition();
 	
@@ -158,6 +167,8 @@ protected:
 	UFUNCTION()
 	void Pause();
 
+	UFUNCTION()
+	void DisplayStats();
 	
 public:	
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly)

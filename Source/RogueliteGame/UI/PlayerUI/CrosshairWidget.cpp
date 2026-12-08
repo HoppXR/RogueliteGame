@@ -1,10 +1,9 @@
-// Fill out your copyright notice in the Description page of Project Settings.
 
 
 #include "CrosshairWidget.h"
-
 #include "Components/Image.h"
 #include "RogueliteGame/Game/CustomGameInstance.h"
+#include "RogueliteGame/Weapons/Controller/WeaponManager.h"
 
 void UCrosshairWidget::ChangeCrosshairColor(FLinearColor NewColor)
 {
@@ -37,7 +36,7 @@ UTexture2D* UCrosshairWidget::GetCrosshairSprite(FString SpriteName)
 
 void UCrosshairWidget::SetCrosshairSprite()
 {
-	CurCrosshairSprite = UCustomGameInstance::GetMainPlayer()->WeaponsManager->CurWeapon->WeaponData->WeaponCursor;
+	CurCrosshairSprite = UCustomGameInstance::GetMainPlayer()->ReturnCurWeapon()->WeaponData->WeaponCursor;
 }
 
 

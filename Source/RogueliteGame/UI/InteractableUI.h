@@ -3,12 +3,10 @@
 
 #include "CoreMinimal.h"
 #include "Blueprint/UserWidget.h"
-#include "Components/TextBlock.h"
 #include "InteractableUI.generated.h"
 
-/**
- *       
- */
+class UTextBlock;
+
 UCLASS()
 class ROGUELITEGAME_API UInteractableUI : public UUserWidget
 {
