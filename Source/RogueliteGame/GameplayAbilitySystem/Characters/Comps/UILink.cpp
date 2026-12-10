@@ -19,13 +19,31 @@ void UUILink::BeginPlay()
 	// create widget classes in here and bind delegates
 }
 
+ULevelUpUI* UUILink::ReturnLevelUpUI()
+{
+	return PlayerHudUi->LevelUpUI;
+}
+
+UPlayerHudUI* UUILink::ReturnPlayerHudUi()
+{
+	return PlayerHudUi;
+}
+
+UCrosshairWidget* UUILink::ReturnCrosshairWidget()
+{
+	return PlayerCrosshair;
+}
+
+UPlayerPauseMenu* UUILink::ReturnPlayerPauseMenu()
+{
+	return PlayerPauseMenu;
+}
+
+
 void UUILink::BlockCursorChange_Implementation(bool bIsBlocking)
 {
 	bIsBlockingCursorChange = bIsBlocking;
 }
-
-
-
 
 void UUILink::UpdateHoveredObjectCount(bool bIsRemoving)
 {
@@ -39,10 +57,6 @@ void UUILink::UpdateHoveredObjectCount(bool bIsRemoving)
 	}
 }
 
-void UUILink::UpdateEquippedHighlight(int EquippedHighlight, bool bIsUnEquipping)
-{
-	PlayerHudUi->UpdateEquippedWeaponHighlight(EquippedHighlight, bIsUnEquipping);
-}
 
 void UUILink::SetCrosshairSprite()
 {
@@ -64,36 +78,10 @@ UTexture2D* UUILink::GetCrosshairSprite(FString SpriteName)
  return	PlayerCrosshair-> GetCrosshairSprite(SpriteName);
 }
 
-void UUILink::UpdateExpBar(float CurExp, float ExpForNextLevel)
-{
-	PlayerHudUi->UpdateExpBar(CurExp, ExpForNextLevel);
-}
 
-void UUILink::UpdateHealthBar(float CurHealth, float CurMaxHealth)
-{
-	PlayerHudUi->UpdateHealthBar(CurHealth, CurMaxHealth);
-}
 
-void UUILink::SetUpStatDisplay()
-{
-	PlayerHudUi->WeaponStatsUI->SetUpDisplaySlots();
-}
 
-void UUILink::UpdateAllDisplays(ABaseWeaponComp* CurWeapon)
-{
-	PlayerHudUi-> UpdateAllDisplays(CurWeapon);
-}
 
-void UUILink::ShowPauseMenu(bool bHide)
-{
-	PlayerPauseMenu -> ShowPauseMenu(bHide);
-}
-
-void UUILink::ShowStatsDisplay(bool bIsVisible)
-{
-	PlayerHudUi->ShowStatsDisplay(bIsVisible);
-
-}
 
 
 

@@ -15,11 +15,17 @@ class ROGUELITEGAME_API UCustomGameInstance : public UGameInstance
 	UCustomGameInstance();
 
 private:
-	UPROPERTY(VisibleAnywhere)
+	UPROPERTY()
 	APlayerCharacterBase* MainPlayer;
 
+	UPROPERTY()
+	AUpgradeSystemManager* UpgradeSystemManager;
+
+	
 
 public:
+	UPROPERTY(EditDefaultsOnly)
+	TSubclassOf<AObjectPoolManager> ObjectPoolManager;
 	
 	static inline UCustomGameInstance* CustomGameInstance;
 	
@@ -38,7 +44,7 @@ public:
 	
 	UFUNCTION()
 	void SetMainPlayer(APlayerCharacterBase* TargetCharacter);
-	
-	void Init() override;
+
+	virtual void Init() override;
 	
 };

@@ -149,9 +149,14 @@ void APlayerCharacterBase::AlertCheckForClosest()
 //	GEngine->AddOnScreenDebugMessage(-1, 1.0f,FColor::Cyan,"Checking for closest");
 }
 
+void APlayerCharacterBase::UpdatePause(bool bIsPausedState)
+{
+	bIsPaused = bIsPausedState;
+}
+
 void APlayerCharacterBase::Delay()
 {
-	UILink->UpdateHealthBar(HealthSystemComponent->GetCurrentHealth(), HealthSystemComponent->GetMaxHealth());
+	UILink->UpdateHealthBar.Broadcast(HealthSystemComponent->GetCurrentHealth(), HealthSystemComponent->GetMaxHealth());
 }
 
 
@@ -303,7 +308,7 @@ void APlayerCharacterBase::Equip(const FInputActionValue& Value)
 	FGameplayTagContainer tagsToCancel;
 	tagsToCancel.AddTag(FGameplayTag::RequestGameplayTag(FName("CD.Reload")));
 	GetAbilitySystemComponent()->RemoveActiveEffectsWithGrantedTags(tagsToCancel);
-	UILink->UpdateAllDisplays(ReturnCurWeapon());
+	UILink->UpdateAllDisplays.Broadcast(ReturnCurWeapon());
 }
 
 void APlayerCharacterBase::CancelAllAbilites()
@@ -392,22 +397,14 @@ void APlayerCharacterBase::Dash()
 void APlayerCharacterBase::Pause()
 {
 	bIsPaused = !bIsPaused;
-	
-	if (bIsPaused)
-	{
-		FInputModeUIOnly InputModeUIOnly;
-		InputModeUIOnly.SetLockMouseToViewportBehavior(EMouseLockMode::LockAlways);
-		PlayerController->FlushPressedKeys();
-		PlayerController->SetInputMode(InputModeUIOnly);
-	}
 	UILink-> ChangeCrosshairSprite(bIsPaused ? UILink->GetCrosshairSprite("Default") : ReturnCurWeapon()->WeaponData->WeaponCursor,!bIsPaused);
 	GetWorldSettings()->SetTimeDilation(bIsPaused ?  0 : 1);
 	SetActorTickEnabled(!bIsPaused);
-	UILink-> ShowPauseMenu(bIsPaused);
+	UILink-> ShowPauseMenu.Broadcast(bIsPaused);
 }
 
 void APlayerCharacterBase::DisplayStats()
 {
 	bStatsShown = !bStatsShown;
-	UILink->ShowStatsDisplay(bStatsShown);
+	UILink->ShowStatsDisplay.Broadcast(bStatsShown);
 }

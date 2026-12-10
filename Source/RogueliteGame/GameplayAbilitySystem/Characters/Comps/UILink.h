@@ -14,17 +14,38 @@ class UPlayerHudUI;
 class ULevelUpUI;
 
 
-DECLARE_MULTICAST_DELEGATE_OneParam(FShowAmmoCounterText, bool);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FShowPauseMenu, bool, bVisible);
+DECLARE_MULTICAST_DELEGATE_OneParam(FShowStatsDisplay, bool);
+DECLARE_MULTICAST_DELEGATE_TwoParams(FUpdateEquippedHighlight,int,bool);
+DECLARE_MULTICAST_DELEGATE_TwoParams(FUpdateExpBar,float,float);
+DECLARE_MULTICAST_DELEGATE_TwoParams(FUpdateHealthBar,float,float);
+DECLARE_MULTICAST_DELEGATE(FSetUpStatDisplay);
+DECLARE_MULTICAST_DELEGATE_OneParam(FUpdateAllDisplays,ABaseWeaponComp* CurWeapon)
+DECLARE_MULTICAST_DELEGATE_OneParam(FShowAmmoCounter,bool);
 //This class is to link UI to the player, all UI connected to the player should be found here 
-UCLASS(Blueprintable)
+UCLASS(Blueprintable,BlueprintType)
 class ROGUELITEGAME_API UUILink : public UActorComponent
 {
 	GENERATED_BODY()
 
 public:
 	UUILink();
+	FShowAmmoCounter ShowAmmoCounterText;
 	
-	FShowAmmoCounterText ShowAmmoCounter;
+	FUpdateHealthBar UpdateHealthBar;
+
+	FSetUpStatDisplay SetUpStatDisplay;
+	
+	FUpdateAllDisplays UpdateAllDisplays;
+	
+	FUpdateExpBar UpdateExpBar;
+	
+	FShowStatsDisplay ShowStatsDisplay;
+	
+	FUpdateEquippedHighlight UpdateEquippedHighlight;
+	
+	UPROPERTY(BlueprintCallable)
+	FShowPauseMenu ShowPauseMenu;
 	
 	UPROPERTY(Blueprintable, VisibleAnywhere,BlueprintReadWrite)
 	int HoveredOverObjectCount; 
@@ -53,16 +74,7 @@ public:
 	void BlockCursorChange(bool bIsBlocking);
 	
 	UFUNCTION(BlueprintCallable)
-	void ShowPauseMenu(bool bHide);
-	
-	UFUNCTION(BlueprintCallable)
-	void ShowStatsDisplay(bool bHide);
-	
-	UFUNCTION(BlueprintCallable)
 	void UpdateHoveredObjectCount(bool bIsRemoving);
-
-	UFUNCTION(BlueprintCallable)
-	void UpdateEquippedHighlight(int EquippedHighlight, bool bIsUnEquipping);
 	
 	UFUNCTION(BlueprintCallable)
 	void SetCrosshairSprite();
@@ -77,15 +89,14 @@ public:
 	UTexture2D* GetCrosshairSprite(FString SpriteName);
 	
 	UFUNCTION(BlueprintCallable)
-	void UpdateExpBar(float CurExp, float ExpForNextLevel);
-
-	UFUNCTION(BlueprintCallable)
-	void UpdateHealthBar(float CurHealth, float CurMaxHealth);
-
-	UFUNCTION(BlueprintCallable)
-	void SetUpStatDisplay();
+	ULevelUpUI* ReturnLevelUpUI();
 	
 	UFUNCTION(BlueprintCallable)
-	void UpdateAllDisplays(ABaseWeaponComp* CurWeapon);
+	UPlayerHudUI* ReturnPlayerHudUi();
 	
+	UFUNCTION(BlueprintCallable)
+	UCrosshairWidget* ReturnCrosshairWidget();
+	
+	UFUNCTION(BlueprintCallable)
+	UPlayerPauseMenu* ReturnPlayerPauseMenu();
 };

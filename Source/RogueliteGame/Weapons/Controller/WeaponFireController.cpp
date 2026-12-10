@@ -92,4 +92,6 @@ void UWeaponFireController::TriggerComponent()
 
 		if (CurRangedWeapon->CurAmmo == 0) OwnerPlayer->Reload();
 	}
+	if (CurRangedWeapon->CurAmmo == 0) OwnerPlayer->Reload();
+
 }

@@ -9,7 +9,12 @@ UCLASS()
 class ROGUELITEGAME_API UPlayerPauseMenu : public UUserWidget
 {
 	GENERATED_BODY()
+protected:
+	virtual void NativeConstruct() override;
 
 public:
-	void ShowPauseMenu(bool bHide);
+	
+	UFUNCTION()
+	void DisplayPauseMenu(bool bVisible);
+	
 };

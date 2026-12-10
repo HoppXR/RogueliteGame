@@ -15,9 +15,12 @@ void UPlayerHudUI::NativeConstruct()
 	Super::NativeConstruct();
 	SelectionBlocks = {SelectionBlock_1, SelectionBlock_2, SelectionBlock_3};
 
-	UCustomGameInstance::GetMainPlayer()->UILink->ShowAmmoCounter.AddUObject(this,&UPlayerHudUI::ShowAmmoCounterText);
 	UCustomGameInstance::GetMainPlayer()->UpdateAmmo.AddUObject(this,&UPlayerHudUI::UpdateAmmoCounterText);
-
+	UCustomGameInstance::GetMainPlayer()->UILink->ShowStatsDisplay.AddUObject(this,&UPlayerHudUI::ShowStatsDisplay);
+	UCustomGameInstance::GetMainPlayer()->UILink->UpdateEquippedHighlight.AddUObject(this,&UPlayerHudUI::UpdateEquippedWeaponHighlight);
+	UCustomGameInstance::GetMainPlayer()->UILink->UpdateExpBar.AddUObject(this,&UPlayerHudUI::UpdateExpBar);
+	UCustomGameInstance::GetMainPlayer()->UILink->UpdateHealthBar.AddUObject(this,&UPlayerHudUI::UpdateHealthBar);
+	UCustomGameInstance::GetMainPlayer()->UILink->ShowAmmoCounterText.AddUObject(this,&UPlayerHudUI::ShowAmmoCounterText);
 }
 
 void UPlayerHudUI::UpdateAmmoCounterText(bool bHasInfReserves,int NewCurAmmo, int NewReserveAmmo)

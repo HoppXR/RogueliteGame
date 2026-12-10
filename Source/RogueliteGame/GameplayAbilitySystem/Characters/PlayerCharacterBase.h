@@ -29,7 +29,7 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FUpdateReloadUI,float , UIPercentage
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FUpdateStatsDisplay,EPassiveUpgradeType, UpgradeType,ABaseWeaponComp*, CurWeapon );
 
-
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FUpdatePauseState,bool , bIsPaused );
 
 class UUILink;
 
@@ -61,6 +61,9 @@ public:
 	void CancelAllAbilites();
 	
 	FUpdateAmmoDelegate UpdateAmmo;
+	
+	UPROPERTY(BlueprintAssignable, Category = "Events", BlueprintCallable)
+	FUpdatePauseState UpdatePauseState;
 	
 	UPROPERTY(BlueprintAssignable, Category = "Events", BlueprintCallable)
 	FUpdateModifers UpdateModifiers;
@@ -142,6 +145,9 @@ public:
 protected:
 	UFUNCTION()
 	void AlertCheckForClosest();
+
+	UFUNCTION()
+	void UpdatePause(bool bIsPausedState);
 	
 	UFUNCTION()
 	void Delay();

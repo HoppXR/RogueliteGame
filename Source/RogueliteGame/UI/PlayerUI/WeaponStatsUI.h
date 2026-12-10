@@ -19,8 +19,7 @@ class ROGUELITEGAME_API UWeaponStatsUI : public UUserWidget
 	GENERATED_BODY()
 	
 protected:
-	
-	void NativeConstruct() override;
+	virtual void NativeConstruct() override;
 	
 public:
 	UPROPERTY(BlueprintReadOnly,meta = (BindWidgetOptional))

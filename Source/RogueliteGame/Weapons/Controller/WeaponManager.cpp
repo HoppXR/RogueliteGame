@@ -30,7 +30,7 @@ void UWeaponManager::EquipSelectedWeapon(ABaseWeaponComp* SelectedWeapon)
 	{
 		UnequipWeapon();
 		SetCurWeaponData(SelectedWeapon);
-		CurOwner->UILink->UpdateEquippedHighlight(SelectedWeapon->WeaponData->IndexVal, false);
+		CurOwner->UILink->UpdateEquippedHighlight.Broadcast(SelectedWeapon->WeaponData->IndexVal, false);
 		CurOwner->UILink-> SetCrosshairSprite();
 		CurOwner->UILink-> ChangeCrosshairSprite(SelectedWeapon->WeaponData->WeaponCursor,true);
 	}
@@ -128,21 +128,21 @@ void UWeaponManager::SetCurWeaponData(ABaseWeaponComp* Weapon)
 	{
 		CurOwner->LevelUpHandler->LinkCurWeapon.Broadcast(CurWeapon);
 		CurOwner->UpdateModifiers.Broadcast(CurWeapon->WeaponUpgradeData, CurWeapon);
-		CurOwner->UILink->ShowAmmoCounter.Broadcast(true);
+		CurOwner->UILink->ShowAmmoCounterText.Broadcast(true);
 		if (CurWeapon->Implements<URangedWeaponInterface>())
 		{
 			ARangedWeaponComp* CurRangedWeapon = Cast<ARangedWeaponComp>(CurWeapon);
-			CurOwner->UILink->ShowAmmoCounter.Broadcast(true);
+			CurOwner->UILink->ShowAmmoCounterText.Broadcast(true);
 			CurOwner->UpdateAmmo.Broadcast(CurRangedWeapon->RangedWeaponData->bHasInfiniteReserves,CurRangedWeapon->CurAmmo,CurRangedWeapon->CurReserveAmmo );
 		}
 		else
 		{
-			CurOwner->UILink->ShowAmmoCounter.Broadcast(false);
+			CurOwner->UILink->ShowAmmoCounterText.Broadcast(false);
 		}
 		
 		CurWeaponMesh->SetVisibility(true, true);
 		CurGrantedAbilities = CurOwner->GrantAbilites(Weapon->WeaponData->AbilitiesToGrant);	
-		CurOwner->UILink->UpdateExpBar(CurWeapon->CurWeaponExp, CurWeapon->CurExpForNextLevel);
+		CurOwner->UILink->UpdateExpBar.Broadcast(CurWeapon->CurWeaponExp, CurWeapon->CurExpForNextLevel);
 		
 		/** For Weapon Pose Animations **/
 		switch (CurWeapon->CurWeaponType)
@@ -172,7 +172,7 @@ void UWeaponManager::UnequipWeapon()
 {
 	if (CurWeaponMesh)
 	{
-		CurOwner->UILink->UpdateEquippedHighlight(CurWeapon->WeaponData->IndexVal, true);
+		CurOwner->UILink->UpdateEquippedHighlight.Broadcast(CurWeapon->WeaponData->IndexVal, true);
 		CurWeaponMesh->SetVisibility(false, true);
 		CurWeapon = nullptr;
 		CurWeaponMesh = nullptr;
@@ -190,7 +190,7 @@ void UWeaponManager::Delay()
 		AddWeapon(ShotgunClass);
 		BulletPool = UCustomGameInstance::GetPoolManager();
 		EquipSelectedWeapon(PrimarySlot);
-		CurOwner->UILink->SetUpStatDisplay();
+		CurOwner->UILink->SetUpStatDisplay.Broadcast();
 	}
 }
 

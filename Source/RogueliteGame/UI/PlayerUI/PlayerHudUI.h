@@ -73,12 +73,8 @@ public:
 	
 	virtual void NativeConstruct() override;
 	
-	
-	
 	UFUNCTION(BlueprintCallable, meta=(AdvancedDisplay = 2))
 	void UpdateAmmoCounterText(bool bHasInfReserves, int NewCurAmmo, int NewReserveAmmo);
-
-	
 	
 	UFUNCTION(BlueprintCallable)
 	void UpdateEquippedWeaponHighlight(int EquippedWeapon, bool bIsUnEquipping);

@@ -1,19 +1,21 @@
 #include "UpgradeSystemStruct.h"
 
+#include "UpgradeData/PassiveUpgradeValues.h"
+
 
 bool FPassiveUpgradeModifiers::FindModiferValues(ERarity Rarity, EPassiveUpgradeType Type,FWeaponUpgradeData& NewWeaponUpgradeData)
 {
 	NewWeaponUpgradeData = FWeaponUpgradeData();
-	if (UpgradeTypeModiferValues.Contains(Type))
+	if (PassiveUpgradeValues->UpgradeTypeModiferValues.Contains(Type))
 	{
-	   FArrayFRarityModiferValues FRarityArray = UpgradeTypeModiferValues[Type] ; 
+	   FArrayFRarityModiferValues FRarityArray = PassiveUpgradeValues->UpgradeTypeModiferValues[Type] ; 
 		if (FRarityArray.RarityModiferValues.Contains(Rarity))
 		{
 			NewWeaponUpgradeData.Rarity = Rarity;
 			
 			NewWeaponUpgradeData.UpgradeType = Type;
 			
-			FRarityModiferValues MinMaxValues = UpgradeTypeModiferValues[Type].RarityModiferValues[Rarity];
+			FRarityModiferValues MinMaxValues = PassiveUpgradeValues-> UpgradeTypeModiferValues[Type].RarityModiferValues[Rarity];
 			if (MinMaxValues.MaxValue == 0 ) return false;
 			float GeneratedValue = FMath::RandRange(MinMaxValues.MinValue, MinMaxValues.MaxValue);
 			

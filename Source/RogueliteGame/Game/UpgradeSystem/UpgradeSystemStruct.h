@@ -6,6 +6,7 @@
 #include "UpgradeSystemStruct.generated.h"
 
 
+class UPassiveUpgradeValues;
 class UBaseWeaponDataAsset;
 
 UENUM(Blueprintable,BlueprintType)
@@ -56,7 +57,6 @@ enum class EPassiveUpgradeType : uint8
 	ReserveAmmo UMETA(DisplayName = "ReserveAmmo"),
 	CritRate UMETA(DisplayName = "CritRate"),
 	CritDamage UMETA(DisplayName = "CritDamage"),
-	Count UMETA(Hidden,DisplayName = "Count"),
 	
 };
 ENUM_RANGE_BY_FIRST_AND_LAST(EPassiveUpgradeType,1,7)
@@ -140,19 +140,10 @@ struct FPassiveUpgradeModifiers
 {
 	GENERATED_BODY()
 	
-	FPassiveUpgradeModifiers()
-	{
-		for (EPassiveUpgradeType UType : TEnumRange<EPassiveUpgradeType>())
-		{
-			UpgradeTypeModiferValues.Add(UType, FArrayFRarityModiferValues());
-		}
-	}
-
-	
-	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	TMap<EPassiveUpgradeType,FArrayFRarityModiferValues> UpgradeTypeModiferValues;
-	
 	bool FindModiferValues(ERarity Rarity,EPassiveUpgradeType Type,FWeaponUpgradeData&);
+	
+	 UPROPERTY(EditDefaultsOnly)
+	 UPassiveUpgradeValues* PassiveUpgradeValues;
 };
 
 
